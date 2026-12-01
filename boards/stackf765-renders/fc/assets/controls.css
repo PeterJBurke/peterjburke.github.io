@@ -1,0 +1,17 @@
+/* Compact, separate controls for the Drone and Board pages. */
+.page-links{position:fixed;top:14px;left:14px;z-index:5;display:flex;gap:6px;align-items:center}
+.page-links a,.page-links button,.viewer-controls button,.viewer-controls summary,.viewer-controls select{box-sizing:border-box;font:12px system-ui;color:var(--fg,#18232c);background:var(--panel,#fff);border:1px solid var(--line,#a8b5c0);padding:7px 10px;border-radius:6px;text-decoration:none;cursor:pointer}
+.page-links a[aria-current=page]{font-weight:700;border-color:#176ba5;background:#e4f1fa;color:#163950}
+.page-links #legendButton{position:static}
+nav.viewer-controls{position:fixed;top:14px;right:14px;left:auto;max-width:none;z-index:5;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.viewer-controls label{font-size:12px;display:flex;align-items:center;gap:5px}
+.viewer-controls select{padding:6px;max-width:125px}
+.options{position:relative}.options summary{list-style:none}.options summary::-webkit-details-marker{display:none}.options summary::after{content:' ▾'}
+.options>div{position:absolute;right:0;top:40px;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line,#a8b5c0);border-radius:7px;background:var(--panel,#fff);min-width:135px}
+#legend{z-index:6;top:60px;bottom:auto;max-height:calc(100vh - 110px)}
+@media(max-width:850px){nav.viewer-controls{top:57px;left:14px;right:14px;justify-content:flex-start;gap:6px}.viewer-controls label{font-size:11px}.viewer-controls button,.viewer-controls summary,.viewer-controls select{font-size:11px;padding:6px}.viewer-controls select{max-width:100px}#legend{top:105px;max-height:calc(100vh - 160px)}}
+/* Five page links plus Details do not fit one row on a phone: wrap to two rows and move what sits below down by one row (34px). */
+@media(max-width:560px){.page-links{left:8px;right:8px;flex-wrap:wrap;gap:4px}.page-links a,.page-links button{padding:7px;white-space:nowrap}nav.viewer-controls{top:91px}html body #legend{top:166px}html body #fcOptions{top:138px}}
+
+/* Between 851 and 1060px the page links and the controls no longer fit side by side: put the controls on a second row. */
+@media(min-width:851px) and (max-width:1060px){nav.viewer-controls{top:57px;left:14px;right:14px;justify-content:flex-start}html body #legend{top:100px}html body #fcOptions{top:104px}}

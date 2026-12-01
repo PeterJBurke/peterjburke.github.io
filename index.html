@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drone Projects</title>
-<meta name="description" content="Index of drone hardware project sites: quad render gallery, StackF765 open flight controller, and flight controller design viewers.">
+<meta name="description" content="Quadcopter design renders, the StackF765 open flight controller, and flight controller design viewers.">
 <style>
 :root { --bg:#f7f8f9; --fg:#15181c; --muted:#5b636e; --card:#ffffff; --line:#dde1e5; --link:#1f5fa8; --tag:#e8f1e9; --tagfg:#1f6b34; --old:#f1ece2; --oldfg:#7a5a12; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1d2024; --fg:#e6e8eb; --muted:#9aa3ad; --card:#25292e; --line:#3a3f46; --link:#8cb8ff; --tag:#213526; --tagfg:#8fd3a0; --old:#3a3324; --oldfg:#e0c27a; color-scheme: dark } }
@@ -33,23 +33,23 @@ h2 { font-size:14px; font-weight:600; color:var(--muted); margin:32px 0 10px; te
 <body>
 <div class="wrap">
 <header><h1>Drone Projects</h1><button id="theme" type="button">Dark</button></header>
-<p class="lede">Index of the project sites: quadcopter design renders, an open-hardware ArduPilot flight controller, and flight controller design viewers.</p>
+<p class="lede">Quadcopter design renders, an open-hardware ArduPilot flight controller, and flight controller design viewers, in one place.</p>
 
 <h2>Quadcopter designs</h2>
 <div class="grid">
-<article class="card"><span class="tag">Current</span><h3><a href="/dronerendersdev/">Quad render gallery</a></h3><p>Interactive 3D renders of the 5-inch and 4-inch quads, flight controller and companion computer options, and flight controller studies.</p><div class="sub"><a href="/dronerendersdev/quad4_ref_render_options.html">4-inch options</a> &middot; <a href="/dronerendersdev/fc_ardupilot_list.html">ArduPilot autopilot list</a> &middot; <a href="/dronerendersdev/fc_blitz_wiring.html">Wiring</a></div></article>
-<article class="card"><span class="tag old">Snapshot, 2026-11-09</span><h3><a href="/dronerenders/">Quad render gallery, earlier snapshot</a></h3><p>The render gallery as it stood on 2026-11-09. Kept unchanged so existing links keep working. Use the current gallery for anything new.</p></article>
+<article class="card"><h3><a href="renders/">Quad render gallery</a></h3><p>Interactive 3D renders of the 5-inch and 4-inch quads, with flight controller and companion computer options.</p><div class="sub"><a href="renders/quad5_render.html">5-inch quad</a> &middot; <a href="renders/quad4_ref_render_options.html">4-inch options</a> &middot; <a href="renders/quad4_vs_quad5_render.html">4-inch vs 5-inch</a></div></article>
+<article class="card"><h3><a href="renders/fc_ardupilot_list.html">Flight controller studies</a></h3><p>Surveys and reports behind the flight controller choice: connectors, buzzer tunes, price and stock.</p><div class="sub"><a href="renders/fc_ardupilot_list.html">ArduPilot autopilot list</a> &middot; <a href="renders/fc_iflight_options.html">iFlight survey</a> &middot; <a href="renders/fc_blitz_vs_aet_report.html">BLITZ vs AET</a> &middot; <a href="renders/fc_blitz_wiring.html">BLITZ wiring</a> &middot; <a href="renders/fc_comparison_render.html">Side by side</a></div></article>
 </div>
 
 <h2>StackF765 flight controller</h2>
 <div class="grid">
-<article class="card"><span class="tag">Current</span><h3><a href="/stackf765/">StackF765 project page</a></h3><p>Open-hardware ArduPilot flight controller: 3D view, pinout, board files, verification and build guide.</p><div class="sub"><a href="/stackf765/drone/">Drone view</a></div></article>
-<article class="card"><span class="tag">Current</span><h3><a href="/dronerenders-claude/fc/">StackF765 renders and test plan</a></h3><p>Board renders, test plan, hand-solder guide and header options for StackF765.</p><div class="sub"><a href="/dronerenders-claude/fc/board.html">Board</a> &middot; <a href="/dronerenders-claude/fc/testplan.html">Test plan</a></div></article>
+<article class="card"><h3><a href="boards/stackf765/">StackF765 project page</a></h3><p>Open-hardware ArduPilot flight controller: 3D view, pinout, board files, verification and build guide.</p><div class="sub"><a href="boards/stackf765/drone/">Drone view</a> &middot; <a href="boards/stackf765/drone/board.html">Board view</a></div></article>
+<article class="card"><h3><a href="boards/stackf765-renders/fc/">StackF765 renders and test plan</a></h3><p>Board renders, test plan, hand-solder guide and header options for StackF765.</p><div class="sub"><a href="boards/stackf765-renders/fc/board.html">Board</a> &middot; <a href="boards/stackf765-renders/fc/testplan.html">Test plan</a> &middot; <a href="boards/stackf765-renders/fc/handsolder.html">Hand solder</a> &middot; <a href="boards/stackf765-renders/fc/header-options.html">Header options</a></div></article>
 </div>
 
 <h2>Flight controller design viewer</h2>
 <div class="grid">
-<article class="card"><span class="tag old">Last published 2026-11-16</span><h3><a href="/dronerenders/fc/">FC viewer</a></h3><p>Interactive 3D viewer of a custom stacked flight controller design mounted on the 4-inch frame, with board and comparison views.</p><div class="sub"><a href="/dronerenders/fc/board.html">Board</a> &middot; <a href="/dronerenders/fc/compare-lower.html">Lower comparison</a> &middot; <a href="/dronerenders/fc/compare-upper.html">Upper comparison</a></div></article>
+<article class="card"><h3><a href="renders/fc/">FC viewer</a></h3><p>Interactive 3D viewer of a custom stacked flight controller design mounted on the 4-inch frame, with board and comparison views.</p><div class="sub"><a href="renders/fc/board.html">Board</a> &middot; <a href="renders/fc/compare-lower.html">Lower comparison</a> &middot; <a href="renders/fc/compare-upper.html">Upper comparison</a> &middot; <a href="renders/fc/notes.html">Design notes</a></div></article>
 </div>
 </div>
 <script>

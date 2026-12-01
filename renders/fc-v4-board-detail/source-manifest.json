@@ -1,0 +1,38 @@
+{
+  "cad_checkpoint": "abe43c2",
+  "source": "design/V4/routing/review/stack-study/FC-V4-stack-provisional.glb",
+  "source_sha256": "d33745cd5d6ea08eac1ae47b10e082842609ed52d58f52430a0210267435e417",
+  "mesh_count": 286,
+  "board_size_nominal_mm": [
+    22,
+    32
+  ],
+  "penny_diameter_mm": 19.05,
+  "penny_thickness_mm": 1.52,
+  "penny_texture_sha256": "3b12cd077a05c5802491b898e55b2f4e27a22ed338d26d8ce3630ea4e9132cdb",
+  "penny_texture_credit": "United States Mint, 2010 cent obverse, via Wikimedia Commons; public-domain US government work. Reused from Peter Burke reference gallery.",
+  "rendering": "Native V4 components; native Gerber artwork/drills; drawing-derived J20/J21 display geometry; presentation materials.",
+  "missing_models": [
+    "Native CAD binding: UpperLogic J20 (drawing-derived display model added)",
+    "Native CAD binding: LowerPower J21 (drawing-derived display model added)"
+  ],
+  "limitations": [
+    "Native library shapes and drawing-derived connector contact details are not certified fit models.",
+    "Exposed-pad gold finish is a presentation assumption.",
+    "Native slab thickness differs from fabrication stack.",
+    "8.64 mm stack gap provisional; screw supports/carrier unfinished; Service board omitted."
+  ],
+  "studio_render": {
+    "engine": "Blender 4.0.2 Cycles CPU",
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples_max": 48,
+    "adaptive_threshold": 0.06,
+    "denoising": "Intel Open Image Denoise 2.5.1 CPU; LDR, sRGB, quality high; raw Cycles images preserved."
+  },
+  "surface_manifest": "surface-manifest.json",
+  "geometry_recipe": "design/V4/mechanical/board-detail-2026-11-12/build-realistic-geometry.py",
+  "date": "2026-11-12"
+}

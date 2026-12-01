@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/UpperLogic/UpperLogic-current-native.obj": "76b384c00f8553a4e483a4973647477b1aa588d030d1e807d5d7b8bfbfc2c347",
+    "design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/LowerPower/LowerPower-current-native.obj": "cc13e329bb119f72fb760ae1e4e6020ef98dd191774a72049c33ed927e3c0c5f",
+    "design/V6/mechanical/interboard-FTSH02-library-rebase-2026-11-15/J20-status-finish-inherited-v5/after.epcb": "04bcdbe1ccb6b2db9ec902fa84c79809d58b486ee32cac50b79d2a75659e5492",
+    "design/V6/mechanical/interboard-FTSH02-library-rebase-2026-11-15/Lower-metadata-sync-v2/native-apply/LowerPower-reopened.source": "1877a43a6f03ca206ab6b1cc87b50ecfda7b8ecfcc3a881f1475782f2d6bf8b2",
+    "design/V6/mechanical/interboard-FTSH02-library-rebase-2026-11-15/Lower-metadata-sync-v2/native-apply/after.epro": "7649173ba913e471007370a8a7f31bdca40035b9693a16f31f792ca74f4b5471",
+    "design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/UpperLogic/UpperLogic-components.json": "3d437f937a9a2cbc19e7995532457300d6ac1710ca3da51ff428c34f10d9eb4a",
+    "design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/LowerPower/LowerPower-components.json": "975ad6f253f0a5cebbf339742f13163431222b6c19672904727dac0846e13cdc"
+  },
+  "boards": {
+    "UpperLogic": {
+      "native_component_count": 81,
+      "mapped_refs": 81,
+      "missing_model_refs": [],
+      "large_classification_offsets": [],
+      "native_nodes": 274,
+      "current_holes": 40,
+      "silk_strings": 80
+    },
+    "LowerPower": {
+      "native_component_count": 65,
+      "mapped_refs": 65,
+      "missing_model_refs": [],
+      "large_classification_offsets": [],
+      "native_nodes": 246,
+      "current_holes": 28,
+      "silk_strings": 47
+    }
+  },
+  "placement_only": true,
+  "artwork": "Current native pad geometry and STRING pin labels; no tracks, vias or pours; display font approximates native strokes.",
+  "tops_mm": {
+    "LowerPower": 6.683362966725933,
+    "UpperLogic": 15.734084328168656
+  },
+  "thickness_mm": {
+    "UpperLogic": 1.580721361442723,
+    "LowerPower": 1.5833629667259335
+  },
+  "known_model_limitations": [
+    "Connector and mounting models are drawing-derived and simplify spring contacts, bends and screw threads.",
+    "Incoming assembly acceptance specifies fully seated connector/support fit, >=2.5mm effective full-thread overlap and >=0.3mm opposed-tip gap; actual dimensions must be inspected against those limits.",
+    "Prototype vibration, contact retention and load performance are not hardware-validated. Exact Matek connector MPN is unconfirmed."
+  ],
+  "revision": "V6 current native FTSH-02/FLE connector stack, 2026-11-15",
+  "floor_z": 0,
+  "provisional_face_gap_mm": 7.47,
+  "frame_roof_conflict": false,
+  "frame_geometry_changed": true,
+  "frame_coordinate_shift_mm": [
+    0,
+    0,
+    -7
+  ],
+  "frame_post_length_mm": 30,
+  "board_dimensions_mm": [
+    31.5,
+    48
+  ],
+  "fastening": "Drawing-derived M2 socket-head screws with simple through bores; fit unqualified",
+  "native_mesh_review": {
+    "UpperLogic": {
+      "status": "PASS_ACTUAL_NATIVE_TRIANGLES_ALL_COMPONENTS",
+      "component_count": 81,
+      "proof": "/root/fc/design/V6/mechanical/native-thickness-audit-2026-11-15/upper-patched-geometry-proof/verification.json",
+      "proof_sha256": "33b70fa1fe619548677650c90ee4ad6ca390830215a6dc76f0463140112c22d7",
+      "native_obj": "/root/fc/design/V6/mechanical/native-thickness-audit-2026-11-15/upper-patched-geometry-proof/FC-V6-UpperLogic-native-patched.obj",
+      "native_obj_sha256": "fab5bec9cff15d74c20e22e3bb423d4cd8cb798ce0f5ae4f97aabfed04f221bd",
+      "all_triangle_coordinates_preserved": true,
+      "complete_multiset_precision_mm": 1e-06,
+      "matched_other_component_triangles": 69206,
+      "independently_verified_J20_triangles": 372,
+      "remaining": "Final metadata source/EPRO rebind and inspected-view manifests; candidate remains local."
+    },
+    "LowerPower": {
+      "status": "PASS_ACTUAL_NATIVE_TRIANGLES_ALL_COMPONENTS",
+      "component_count": 65,
+      "proof": "/root/fc/design/V6/mechanical/native-thickness-audit-2026-11-15/lower-patched-geometry-proof/verification.json",
+      "proof_sha256": "4fd58487692a4f6fe10cf755ecf131f58ec5984eaf9520d1a8a0b4e1c5a47423",
+      "native_obj": "/root/fc/design/V6/mechanical/native-thickness-audit-2026-11-15/lower-patched-geometry-proof/FC-V6-LowerPower-native-patched.obj",
+      "native_obj_sha256": "f347a4728ea8bde8c5544b3222be6ad7e60c39be18acd794b73a07135de88ed7",
+      "all_triangle_coordinates_preserved": true,
+      "complete_multiset_precision_mm": 1e-06,
+      "matched_other_component_triangles": 90441,
+      "independently_verified_J20_triangles": 0,
+      "remaining": "Final metadata source/EPRO rebind and inspected-view manifests; candidate remains local."
+    }
+  },
+  "drawing_replacements": [],
+  "hardware_sources": [
+    {
+      "path": "design/V6/mechanical/native-thickness-audit-2026-11-15/FTSH02-web-hardware/geometry-assembly.json",
+      "sha256": "fe969711fc699c6d394eb62c85892eec4b2bedaa798b9fa660fe86395dcc9baa"
+    }
+  ],
+  "assembly_status": "Nominal7.47mm fully-mated catalog reference. Matched supports and incoming effective-thread/tip-gap dimensional acceptance required. Drawing-derived native connectors; prototype hardware validation separate. Not fabrication release.",
+  "frame_source": {
+    "path": "tools/github-dronerenders-2026-11-12/fc/assets/drone-model.js",
+    "sha256": "5b5e49f35c80252ea5f95a467c3103df955119ce94e52d0d3eea747ce461e1e6",
+    "retained_records": 13,
+    "transformation": "none"
+  },
+  "upper_countersink_geometry": "Not used: simple \u00d82.2 mm through bores and ordinary socket-head screws",
+  "public_shell_revision": "323f7599609e9d0b025e6c5c04f63629051d517c",
+  "connector_pair": {
+    "LowerPower/J21": "FLE-110-01-G-DV female",
+    "UpperLogic/J20": "FTSH-110-02-L-DV male",
+    "pitch_mm": 1.27,
+    "contacts": 20,
+    "exact_Matek_MPN_confirmed": false
+  },
+  "native_view_inspections": {
+    "UpperLogic": "/root/fc/design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/final-binding/UpperLogic-inspection-rebound.json",
+    "LowerPower": "/root/fc/design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/final-binding/LowerPower-inspection-rebound.json"
+  },
+  "final_geometry_rebind_proofs": {
+    "UpperLogic": "/root/fc/design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/final-binding/UpperLogic-geometry-rebind.json",
+    "LowerPower": "/root/fc/design/V6/review/FTSH02-web-native-segmented-v3-2026-11-15/final-binding/LowerPower-geometry-rebind.json"
+  },
+  "assembly_acceptance": {
+    "nominal_reference_gap_mm": 7.47,
+    "process": "Fully seat selected connector pair, measure actual facing gap, match all four roundOD4 brass M2 supports. Verify effective full-thread overlap>=2.5mm for each screw and opposed tip gap>=.3mm. Hardware dimensional acceptance is distinct from prototype vibration/retention validation.",
+    "screws": "M2x5",
+    "head_washers": 0,
+    "grommet_fit": "Existing render retained; final groove/material specification not resolved by this viewer."
+  },
+  "fabrication_ready": false,
+  "website_copper_routing_shown": false,
+  "mounted_generic_grommets": {
+    "description": "Generic mounted elastomer visualization; exact stock part and incoming fit pending. Not a model of the 4.35 mm candidate.",
+    "lower_board_underside_mm": 5.1,
+    "individual_lift_mm": 2.0,
+    "lower_flange_mm": 3.1,
+    "mounted_groove_mm": 1.5833629667259335,
+    "upper_flange_mm": 2.0,
+    "overall_mounted_height_mm": 6.683362966725934,
+    "rebind": "Only upper groove/top-flange vertices lowered by 0.28001016002032 mm after corrected native board thickness. No board/component/frame/header movement."
+  }
+}
