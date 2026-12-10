@@ -4,63 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drone Projects</title>
-<meta name="description" content="Quadcopter design renders, the StackF765 open flight controller, and flight controller design viewers.">
+<meta name="description" content="Main page linking the quadcopter render galleries and flight controller design sites.">
 <style>
-:root { --bg:#f7f8f9; --fg:#15181c; --muted:#5b636e; --card:#ffffff; --line:#dde1e5; --link:#1f5fa8; --tag:#e8f1e9; --tagfg:#1f6b34; --old:#f1ece2; --oldfg:#7a5a12; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1d2024; --fg:#e6e8eb; --muted:#9aa3ad; --card:#25292e; --line:#3a3f46; --link:#8cb8ff; --tag:#213526; --tagfg:#8fd3a0; --old:#3a3324; --oldfg:#e0c27a; color-scheme: dark } }
-:root[data-theme="dark"] { --bg:#1d2024; --fg:#e6e8eb; --muted:#9aa3ad; --card:#25292e; --line:#3a3f46; --link:#8cb8ff; --tag:#213526; --tagfg:#8fd3a0; --old:#3a3324; --oldfg:#e0c27a; color-scheme: dark }
+:root { --bg:#f7f8f9; --fg:#15181c; --muted:#5b636e; --card:#ffffff; --line:#dde1e5; --link:#1f5fa8; --ph:#eef0f2; }
+:root[data-theme="dark"] { --bg:#1d2024; --fg:#e6e8eb; --muted:#9aa3ad; --card:#25292e; --line:#3a3f46; --link:#8cb8ff; --ph:#2c3137; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-.wrap { max-width:980px; margin:0 auto; padding:28px 16px 48px; }
+html, body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+body { overflow-x:hidden; }
+.wrap { max-width:1400px; margin:0 auto; padding:20px 16px 40px; }
 header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-h1 { font-size:24px; font-weight:650; margin:0; }
-.lede { color:var(--muted); margin:6px 0 0; max-width:65ch; }
-#theme { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; flex:none; }
-h2 { font-size:14px; font-weight:600; color:var(--muted); margin:32px 0 10px; text-transform:uppercase; letter-spacing:.05em; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:14px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px 16px; min-width:0; display:flex; flex-direction:column; gap:6px; }
-.card h3 { font-size:17px; font-weight:600; margin:0; }
-.card h3 a { color:var(--link); text-decoration:none; }
-.card h3 a:hover { text-decoration:underline; }
-.card p { margin:0; color:var(--muted); font-size:14.5px; }
-.sub { font-size:14px; margin-top:auto; padding-top:6px; }
-.sub a { color:var(--link); text-decoration:none; }
-.sub a:hover { text-decoration:underline; }
-.tag { align-self:flex-start; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; background:var(--tag); color:var(--tagfg); }
-.tag.old { background:var(--old); color:var(--oldfg); }
+h1 { font-size:18px; font-weight:600; margin:0; }
+#theme { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:3px 9px; font:inherit; font-size:12px; cursor:pointer; flex:none; }
+h2 { font-size:15px; font-weight:600; color:var(--muted); margin:28px 0 10px; text-transform:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; min-width:0; }
+.pic { display:block; aspect-ratio:4 / 3; background:var(--ph); }
+.pic img { display:block; width:100%; height:100%; object-fit:cover; }
+.pic.fit { background:#ffffff; }
+.pic.fit img { object-fit:contain; }
+.pic.none { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; text-decoration:none; }
+.body { padding:8px 12px 10px; }
+.title { font-weight:600; margin:0; overflow-wrap:anywhere; }
+.links { font-size:12px; color:var(--muted); margin-top:2px; }
+.links a { color:var(--link); text-decoration:none; }
+.links a:hover { text-decoration:underline; }
+.arch { margin:32px 0 0; font-size:15px; }
+.arch a { color:var(--link); }
+.pubnote { margin:0 0 10px; font-size:13px; color:var(--muted); }
+.tag { display:inline-block; font-size:11px; font-weight:600; padding:1px 8px; border-radius:10px; margin-top:4px; background:#e8f1e9; color:#1f6b34; }
+.tag.frozen { background:#e6ecf5; color:#27508a; }
+.desc { font-size:13px; color:var(--muted); margin:3px 0 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Drone Projects</h1><button id="theme" type="button">Dark</button></header>
-<p class="lede">Quadcopter design renders, an open-hardware ArduPilot flight controller, and flight controller design viewers, in one place.</p>
-
-<h2>Quadcopter designs</h2>
+<header><h1>Drone projects - click a picture to open the website</h1><button id="theme" type="button">Dark</button></header>
+<h2>Quadcopter render galleries</h2>
 <div class="grid">
-<article class="card"><span class="tag">Current, changes</span><h3><a href="dev/">Quad render gallery (dev)</a></h3><p>Interactive 3D renders of the 5-inch and 4-inch quads, with flight controller and companion computer options.</p><div class="sub"><a href="dev/quad5_render.html">5-inch quad</a> &middot; <a href="dev/quad4_ref_render_options.html">4-inch options</a> &middot; <a href="dev/quad4_vs_quad5_render.html">4-inch vs 5-inch</a></div></article>
-<article class="card"><h3><a href="dev/fc_ardupilot_list.html">Flight controller studies</a></h3><p>Surveys and reports behind the flight controller choice: connectors, buzzer tunes, price and stock.</p><div class="sub"><a href="dev/fc_ardupilot_list.html">ArduPilot autopilot list</a> &middot; <a href="dev/fc_iflight_options.html">iFlight survey</a> &middot; <a href="dev/fc_blitz_vs_aet_report.html">BLITZ vs AET</a> &middot; <a href="dev/fc_blitz_wiring.html">BLITZ wiring</a> &middot; <a href="dev/fc_comparison_render.html">Side by side</a></div></article>
-<article class="card"><span class="tag old">Frozen, 2026-11-09</span><h3><a href="renders/">Quad render gallery, 2026-11-09</a></h3><p>The render gallery exactly as it stood on 2026-11-09. It does not change.</p></article>
+<article class="card"><a class="pic" href="dev/"><img src="thumbs/gallery-dev.jpg" alt="Quad render gallery (current)" loading="lazy"></a><div class="body"><p class="title">Quad render gallery (current)</p><p class="desc">3D renders of the 5-inch and 4-inch quads, flight controller options and studies. Updated as the design changes.</p><span class="tag">Changing</span><div class="links"><a href="dev/quad4_ref_render_options.html">4-inch options</a> &middot; <a href="dev/fc_ardupilot_list.html">ArduPilot autopilot list</a> &middot; <a href="dev/fc_blitz_wiring.html">wiring</a></div></div></article>
+<article class="card"><a class="pic" href="renders/"><img src="thumbs/gallery-2026-11-09.jpg" alt="Quad render gallery, 2026-11-09" loading="lazy"></a><div class="body"><p class="title">Quad render gallery, 2026-11-09</p><p class="desc">The gallery exactly as it stood on 2026-11-09. It does not change.</p><span class="tag frozen">Frozen</span></div></article>
 </div>
-
-<h2>StackF765 flight controller</h2>
+<h2>Flight controller designs</h2>
 <div class="grid">
-<article class="card"><h3><a href="boards/stackf765/">StackF765 project page</a></h3><p>Open-hardware ArduPilot flight controller: 3D view, pinout, board files, verification and build guide.</p><div class="sub"><a href="boards/stackf765/drone/">Drone view</a> &middot; <a href="boards/stackf765/drone/board.html">Board view</a></div></article>
-<article class="card"><h3><a href="boards/stackf765-renders/fc/">StackF765 renders and test plan</a></h3><p>Board renders, test plan, hand-solder guide and header options for StackF765.</p><div class="sub"><a href="boards/stackf765-renders/fc/board.html">Board</a> &middot; <a href="boards/stackf765-renders/fc/testplan.html">Test plan</a> &middot; <a href="boards/stackf765-renders/fc/handsolder.html">Hand solder</a> &middot; <a href="boards/stackf765-renders/fc/header-options.html">Header options</a></div></article>
-</div>
-
-<h2>Flight controller design viewer</h2>
-<div class="grid">
-<article class="card"><h3><a href="renders/fc/">FC viewer</a></h3><p>Interactive 3D viewer of a custom stacked flight controller design mounted on the 4-inch frame, with board and comparison views.</p><div class="sub"><a href="renders/fc/board.html">Board</a> &middot; <a href="renders/fc/compare-lower.html">Lower comparison</a> &middot; <a href="renders/fc/compare-upper.html">Upper comparison</a> &middot; <a href="renders/fc/notes.html">Design notes</a></div></article>
+<article class="card"><a class="pic" href="/stackf765/"><img src="thumbs/stackf765.jpg" alt="StackF765 project page" loading="lazy"></a><div class="body"><p class="title">StackF765 project page</p><p class="desc">Open-hardware ArduPilot flight controller: 3D view, pinout, board files, verification and build guide.</p><span class="tag">Changing</span><div class="links"><a href="/stackf765/drone/">drone view</a></div></div></article>
+<article class="card"><a class="pic" href="/dronerenders-claude/fc/"><img src="thumbs/stackf765-renders.jpg" alt="StackF765 renders and test plan" loading="lazy"></a><div class="body"><p class="title">StackF765 renders and test plan</p><p class="desc">Drone and board renders, test plan, hand-solder guide and header options.</p><span class="tag">Changing</span><div class="links"><a href="/dronerenders-claude/fc/board.html">board</a> &middot; <a href="/dronerenders-claude/fc/testplan.html">test plan</a></div></div></article>
+<article class="card"><a class="pic" href="/fc/"><img src="thumbs/fc.jpg" alt="FC viewer" loading="lazy"></a><div class="body"><p class="title">FC viewer</p><p class="desc">3D viewer of a stacked flight controller design on the 4-inch frame, with board and comparison views.</p><span class="tag">Changing</span><div class="links"><a href="/fc/board.html">board</a> &middot; <a href="/fc/compare-lower.html">lower comparison</a> &middot; <a href="/fc/compare-upper.html">upper comparison</a></div></div></article>
 </div>
 </div>
 <script>
 (function () {
   var root = document.documentElement, btn = document.getElementById('theme');
-  function cur() { var t = root.getAttribute('data-theme'); if (t) return t; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-  function label() { btn.textContent = cur() === 'dark' ? 'Light' : 'Dark'; }
-  try { var s = localStorage.getItem('hub-theme'); if (s) root.setAttribute('data-theme', s); } catch (e) {}
-  label();
-  btn.addEventListener('click', function () { var t = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', t); label(); try { localStorage.setItem('hub-theme', t); } catch (e) {} });
+  function apply(t) { root.setAttribute('data-theme', t); btn.textContent = t === 'dark' ? 'Light' : 'Dark'; }
+  var saved = null;
+  try { saved = localStorage.getItem('quad5-gallery-theme'); } catch (e) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+  btn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem('quad5-gallery-theme', t); } catch (e) {}
+  });
 })();
 </script>
 </body>
