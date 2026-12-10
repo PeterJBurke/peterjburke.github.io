@@ -6,3 +6,5 @@
 - `boards/` forwards only, to the StackF765 sites at their own addresses.
 
 Other websites linked from the main page live in their own repos: `stackf765`, `dronerenders-claude`, `fc`.
+
+Names (2026-12-10): `dev/` = Current gallery; `renders/` = November snapshot (frozen, deliberately not linked from the main page).
