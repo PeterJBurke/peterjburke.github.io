@@ -42,13 +42,13 @@
   <h1>4-inch reference quad: FC and companion options</h1>
   <div class="sub">Standalone model of the reference quad as the build photos show it; nose toward the orange arrow. V = verified from a design file or the maker's page; A = assumed or estimated from photos.</div>
   <ol>
-    <li><span class="sw" style="background:#16181b"></span><b>Frame</b> - CNC Drones MOD-L (Dave_C / ledroneclub, CC BY), 4" Arm v1-1 (3 mm) + HD_CARGO plates and cross plate (2 mm), 4x M2 x 25 standoffs drawn (the as-built drone has 6); <b>180.0 mm wheelbase, 147.2 x 103.6 mm</b> stretched X (DXF, V).</li>
+    <li><span class="sw" style="background:#16181b"></span><b>Frame</b> - CNC Drones MOD-L (Dave_C / ledroneclub, CC BY), 4" Arm v1-1 (3 mm) + HD_CARGO plates and cross plate (2 mm), 4x M2 standoffs drawn, 25 mm as built (the as-built drone has 6); Options panel: 25 to 45 mm; <b>180.0 mm wheelbase, 147.2 x 103.6 mm</b> stretched X (DXF, V).</li>
     <li><span class="sw" style="background:#2756a8"></span><b>Matek F405-WMO</b> FC + PDB, <b>32 x 22 x 12.7 mm</b>, STM32F405 (mateksys.com, V); 8x3 and 5x3 blocks with right-angle headers and Dupont housings, arrow forward, VHB on the bottom plate; USB-C / buzzer extender at the tail (photos 167-186).</li>
     <li><span class="sw" style="background:#f28c28"></span><b>Orange Pi Zero 3W</b> - <b>65 x 32 x 1.2 mm</b> (orangepi.org, V), flat on a riser above the top plate, long axis on the roll axis, ports right, 40-pin left, fan rear (photos 167-170); PCB drawn orange for contrast; heatsink case (opaque, 40-pin strip left open, case edge ASSUMED) hidden by default so the board shows; Pi case button shows it.</li>
     <li><span class="sw" style="background:#1f6fe0"></span><b>Battery</b> - Zeee 2S 2200 mAh (BOM) under the cross plate, drawn as a blue wrap with a white label band; strap not drawn.</li>
     <li><span class="sw" style="background:#2e9e9a"></span><b>Motors, props, ESCs</b> - XING2 1404 3800KV (gunmetal bell, teal top), Gemfan 4024 translucent blue (3 + 4 CW, 1 + 2 CCW), 20 A ESCs taped on the arms.</li>
     <li><span class="sw" style="background:#2b2d31"></span><b>Other</b> - M100-PRO GPS on a tail mast, AKK A11T camera at the nose, EP2 RX rear-left, XIAO ESP32-C3 under the top plate.</li>
-    <li><span class="sw" style="background:#1f7a3a"></span><b>Options</b> (panel, top right) - one flight controller and one companion computer at a time. As built: Matek F405-WMO and Orange Pi Zero 3W. The other boards are the 5-inch page's models placed on this frame. Lucid H7 Wing, Lucid H7 V2 + PDB and ARKV6X + PAB need the 5-inch quad bottom plate v2 (30.5 x 30.5 M3 press nuts, same HD_CARGO outline); Every option is drawn with four standoffs (nose and tail pairs; the as-built drone has six). Wing: right-angle headers only (25 mm stack). AeroEggTech AET-H743-Basic: stock plate, foam tape, four standoffs (no middle pair), board centred; not NDAA (PRC), battery / ESC power on solder pads. iFlight BLITZ Wing H743: plate v2, four standoffs (no middle pair), board centred, right-angle pins; 16.8 mm stack; not NDAA (PRC), battery / ESC power on solder pads. Cube Orange+ and Raspberry Pi 5 do not fit and are drawn to show why. Wiring and the USB-C extender are drawn for the Matek only. Option mounts are a proposal (ASSUMED).</li>
+    <li><span class="sw" style="background:#1f7a3a"></span><b>Options</b> (panel, top right) - one flight controller and one companion computer at a time. As built: Matek F405-WMO and Orange Pi Zero 3W. The other boards are the 5-inch page's models placed on this frame. Lucid H7 Wing, Lucid H7 V2 + PDB and ARKV6X + PAB need the 5-inch quad bottom plate v2 (30.5 x 30.5 M3 press nuts, same HD_CARGO outline); Every option is drawn with four standoffs (nose and tail pairs; the as-built drone has six). Lucid H7 Wing: photo-based model (retailer photos of the Triumph US build, manual p.51), shipped without headers; Wing connectors option adds Dupont housings on right-angle headers (top 25.3 mm: needs 30 mm standoffs) or upright on straight headers (wire top 43.5 mm: needs 45 mm standoffs). Standoffs option: 25 mm as built, 30 to 45 mm. AeroEggTech AET-H743-Basic: stock plate, foam tape, four standoffs (no middle pair), board centred; not NDAA (PRC), battery / ESC power on solder pads. iFlight BLITZ Wing H743: plate v2, four standoffs (no middle pair), board centred, right-angle pins; 16.8 mm stack; not NDAA (PRC), battery / ESC power on solder pads. Cube Orange+ and Raspberry Pi 5 do not fit and are drawn to show why. Wiring and the USB-C extender are drawn for the Matek only. Option mounts are a proposal (ASSUMED).</li>
   </ol>
   <div class="va"><b>Verified:</b> frame outlines, holes, thicknesses (DXF/STL); FC envelope, MCU, pad names (Matek); Pi PCB size (Orange Pi); kit parts (BOM). <b>Assumed:</b> FC holes 18.1 x 12.0 mm and part positions (from Matek's layout image, +/-0.3 mm); Pi part positions, holes and riser; battery, ESC, GPS, RX sizes; wiring; the Pi FPC antenna (not in the photos).</div>
   <div class="scale">1 unit = 1 mm; grid 10 / 50 mm; 6 in bar (1 in = 25.4 mm) ahead of the nose, under the drone in the side view; exact on the grid, the perspective top view reads 4-9 percent large. Drag to orbit, wheel to zoom, right-drag to pan.</div>
@@ -74,12 +74,24 @@
     <label><input type="radio" name="fc" value="aet"> AET-H743-Basic (not NDAA)</label>
     <label><input type="radio" name="fc" value="blitz"> iFlight BLITZ Wing H743 (not NDAA)</label>
   </fieldset>
+  <fieldset><legend>Wing connectors</legend>
+    <label><input type="radio" name="wc" value="none"> None (as shipped)</label>
+    <label><input type="radio" name="wc" value="ra"> Dupont, right-angle</label>
+    <label><input type="radio" name="wc" value="up"> Dupont, upright</label>
+  </fieldset>
   <fieldset><legend>Companion computer</legend>
     <label><input type="radio" name="pc" value="opi"> Orange Pi Zero 3W (as built)</label>
     <label><input type="radio" name="pc" value="zero"> Pi Zero 2 W</label>
     <label><input type="radio" name="pc" value="pi5"> Pi 5 (does not fit)</label>
     <label><input type="radio" name="pc" value="uno"> Arduino UNO Q</label>
     <label><input type="radio" name="pc" value="none"> None</label>
+  </fieldset>
+  <fieldset><legend>Standoffs</legend>
+    <label><input type="radio" name="so" value="25"> 25 mm (as built)</label>
+    <label><input type="radio" name="so" value="30"> 30 mm</label>
+    <label><input type="radio" name="so" value="35"> 35 mm</label>
+    <label><input type="radio" name="so" value="40"> 40 mm</label>
+    <label><input type="radio" name="so" value="45"> 45 mm</label>
   </fieldset>
   <div id="optsN"></div>
   </div>
@@ -229,6 +241,8 @@
   var ref4 = new THREE.Group(); scene.add(ref4);
   var GM = new THREE.Group(), GMP = new THREE.Group(), XT = new THREE.Group(), XR = new THREE.Group(), MIDS = [], PIG = null; ref4.add(GM); ref4.add(GMP); ref4.add(XT); ref4.add(XR);   // options page (gen_ref4_options.py): Matek-only parts, Pi -> Matek leads, middle standoffs, Orange Pi
   var UF = U.frame;
+  var SO_OPTS = [25, 30, 35, 40, 45], SO_BUILT = UF.standoffH;   // options page (gen_ref4_options.py): standoff height from the hash
+  (function () { var m = (location.hash || '').toLowerCase().match(/(?:^|[#&,;])so-(\d+)/); if (m && SO_OPTS.indexOf(+m[1]) >= 0) UF.standoffH = +m[1]; })();
   var uBrace = 0, uArm = uBrace + UF.braceT, uBottom = uArm + UF.armT, uBottomTop = uBottom + UF.plateT;
   var uTop = uBottomTop + UF.standoffH, uTopFace = uTop + UF.plateT, uArmTop = uArm + UF.armT;
   ref4.position.set(0, U.batt.H + 0.6, 0);
@@ -738,7 +752,7 @@
   // Flight-controller and companion-computer options, one of each shown at a time (Options panel, top right). The as-built
   // Matek F405-WMO and Orange Pi Zero 3W are this page's own models; the others are the 5-inch page's models (Wing, H7 V2 + PDB,
   // ARK copied from quad5_render.html; Cube from fc_blocks.py; Pis and UNO Q from onboard.py) placed on the 4-inch frame.
-  var OPT = { fc: 'matek', pc: 'opi' }, FCS = {}, COMP = {}, OPTC = [];
+  var OPT = { fc: 'matek', pc: 'opi', wc: 'none' }, FCS = {}, COMP = {}, OPTC = [], WCON = {}, WFIT = {};
   var botV2 = new THREE.Group(), MIDALT = new THREE.Group();
   (function (M0) {
     var M = Object.create(M0);
@@ -778,108 +792,365 @@
       ref4.add(MIDALT);
     })();
 
-    // ---- Lucid H7 Wing (copied from quad5_render.html). Right-angle headers only on this frame: bases + 1.5 mm pin stubs.
-    (function (D) {
-      //   // TBS Lucid H7 Wing: two-board sandwich inside the stack, on the bottom plate (5-inch quad plate v2: 30.5 x 30.5 M3 press nuts).
-      // Layout of the top (FC) board follows the TBS Lucid manual p.51 "Top Plate - Top" diagram (read 2026-11-08):
-      //   front (-Z) edge: an outer 13-hole row and an inner 3 + 5 hole row; left (-X) edge: 8 rows x 3 (G / VS / S3..S10);
-      //   rear (+Z) edge: three 13-hole rows (S11..S13, UARTs, I2C, 5V/G). All 2.54 mm pitch plated through-holes;
-      //   the TBS kit ships a 2.54 mm header strip, so the holes are modelled with headers fitted.
-      //   microSD holder front-centre, two JST-SH (VTX, USB board) on the right (+X) edge, LEDs rear-right.
-      // ---------------------------------------------------------------------
-      (function () {
-        var fc = D.fc, hd = D.hdr, g = new THREE.Group();
-        var yBase = yDeck + F.fcNutH;   // grommets on the M3 press-nut heads (5-inch quad plate v2)
-        var h = F.stack30 / 2;
-        // 4 nylon mount spacers on the 30.5 pattern centred on the bottom-plate stack centre (0, 0) (5-inch quad plate v2 press nuts)
-        [[h, h], [-h, h], [h, -h], [-h, -h]].forEach(function (p) {
-          var so = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.3, fc.mountH, 24), new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.95, metalness: 0.0 })));   // M3 rubber grommet
-          so.position.set(p[0], fc.mountH / 2, p[1]); g.add(so);
-        });
-        var y0 = fc.mountH;
-        // board outline centred offZ aft of the hole pattern, so holes stay on the 30.5 pattern
-        function pcb(y) {
-          var s = roundedRectShape(fc.L, fc.W, 2.5);
-          [[h, h], [-h, h], [h, -h], [-h, -h]].forEach(function (p) { s.holes.push(hole(p[0], p[1] - fc.offZ, 1.6)); });
-          var m = plate(s, fc.pcbT, y, M.pcb);
-          m.position.z = fc.offZ;
-          return m;
-        }
-        var zFront = fc.offZ - fc.L / 2, zRear = fc.offZ + fc.L / 2;   // board edges in pattern coords
-        var gapBoards = fc.H - 2 * fc.pcbT;
-        // bottom board: PDB
-        g.add(pcb(y0));
-        var shunt = shadowed(new THREE.Mesh(new THREE.BoxGeometry(4, 1.2, 7), M.usb)); shunt.position.set(10, y0 + fc.pcbT + 0.6, 14); g.add(shunt);
-        var reg = shadowed(new THREE.Mesh(new THREE.BoxGeometry(6, 1.8, 6), M.chip)); reg.position.set(-9, y0 + fc.pcbT + 0.9, 14); g.add(reg);
-        var ind = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 3, 24), M.chipSm)); ind.position.set(-9, y0 + fc.pcbT + 1.5, -10); g.add(ind);
-        // board-to-board pin headers at the ends
-        for (var i = -3; i <= 3; i++) {
-          var pin = new THREE.Mesh(new THREE.BoxGeometry(0.6, gapBoards, 0.6), M.pin);
-          pin.position.set(i * 2.54, y0 + fc.pcbT + gapBoards / 2, zFront + 3); g.add(pin);
-          var pin2 = pin.clone(); pin2.position.z = zRear - 3; g.add(pin2);
-        }
-        var hdrB = shadowed(new THREE.Mesh(new THREE.BoxGeometry(20, gapBoards - 1.6, 2.6), M.chip)); hdrB.position.set(0, y0 + fc.pcbT + (gapBoards - 1.6) / 2, zFront + 3); g.add(hdrB);
-        var hdrB2 = hdrB.clone(); hdrB2.position.z = zRear - 3; g.add(hdrB2);
-        // top board: FC
-        var yF = y0 + fc.pcbT + gapBoards;
-        g.add(pcb(yF));
-        var yC = yF + fc.pcbT;
+    // ---- Lucid H7 Wing (wing_real.py: photo-real, Dupont connector groups WCON.ra / WCON.up), Lucid H7 V2 + PDB and ARKV6X + PAB
+    // (copied from quad5_render.html), Cube Orange+, AET-H743-Basic and BLITZ Wing H743 (fc_blocks.py)
+    // Triumph Lucid H7 Wing (wing_real.py), on the plate v2 press nuts
+    (function () {
 
-        // --- 2.54 mm pin headers ---------------------------------------------------------
-        // header(n, x0, z0, alongX): n positions starting at (x0, z0), stepping +pitch along X or Z.
-        var pinH = hd.above + hd.base + hd.below;
-        var pinGeo = new THREE.BoxGeometry(hd.pin, pinH, hd.pin);
-        var headerCount = 0;
-        function header(n, x0, z0, alongX) {
-          var len = n * hd.pitch - (hd.pitch - hd.base);
-          var base = shadowed(new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : hd.base, hd.base, alongX ? hd.base : len), M.hdrBase));
-          var cx = x0 + (alongX ? (n - 1) * hd.pitch / 2 : 0), cz = z0 + (alongX ? 0 : (n - 1) * hd.pitch / 2);
-          base.position.set(cx, yC + hd.base / 2, cz); g.add(base);
-          for (var k = 0; k < n; k++) {
-            var pn = shadowed(new THREE.Mesh(pinGeo, M.hdrPin));
-            pn.position.set(x0 + (alongX ? k * hd.pitch : 0), yC + pinH / 2 - hd.below, z0 + (alongX ? 0 : k * hd.pitch)); g.add(pn);
+      var hd = D.hdr, g = new THREE.Group(), yBase = yDeck, PCB_T = 1.0;
+      var MX = {
+        pcbBlack: new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.6, metalness: 0.15 }),
+        pcbBlue:  new THREE.MeshStandardMaterial({ color: 0x1f4f9a, roughness: 0.65, metalness: 0.1 }),
+        pcbWhite: new THREE.MeshStandardMaterial({ color: 0xe6e6df, roughness: 0.7, metalness: 0.05 }),
+        pcbFc:    new THREE.MeshStandardMaterial({ color: 0x1f7a3a, roughness: 0.6, metalness: 0.1 }),   // FC boards green except Matek (blue) and Cube (orange), designer 2026-11-09
+        shell:    new THREE.MeshStandardMaterial({ color: 0x1b1c1f, roughness: 0.75, metalness: 0.05 }),
+        orange:   new THREE.MeshStandardMaterial({ color: 0xf26b1d, roughness: 0.55, metalness: 0.1 }),
+        chipTxt:  new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.4, metalness: 0.3 }),
+        jstGrey:  new THREE.MeshStandardMaterial({ color: 0xc9c9c4, roughness: 0.7, metalness: 0.0 }),
+        molex:    new THREE.MeshStandardMaterial({ color: 0xf7f7f2, roughness: 0.65, metalness: 0.0 }),
+        pad:      new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.35, metalness: 0.9 }),
+        brass:    new THREE.MeshStandardMaterial({ color: 0xb5a642, roughness: 0.4, metalness: 0.8 }),
+        rubber:   new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.95, metalness: 0.0 }),
+        cap:      new THREE.MeshStandardMaterial({ color: 0x8a6d3b, roughness: 0.5, metalness: 0.3 }),
+        ind:      new THREE.MeshStandardMaterial({ color: 0x4a4d52, roughness: 0.5, metalness: 0.5 }),
+        fet:      new THREE.MeshStandardMaterial({ color: 0x202226, roughness: 0.4, metalness: 0.3 }),
+        ledB: new THREE.MeshStandardMaterial({ color: 0x2255ff, emissive: 0x1133cc, emissiveIntensity: 0.6 }),
+        ledG: new THREE.MeshStandardMaterial({ color: 0x33dd55, emissive: 0x11aa33, emissiveIntensity: 0.6 }),
+        ledR: new THREE.MeshStandardMaterial({ color: 0xff3333, emissive: 0xcc1111, emissiveIntensity: 0.6 })
+      };
+      function box(w, h, d, mat, x, y, z) { var m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); m.position.set(x, y, z); g.add(m); return m; }
+      function cyl(r, h, mat, x, y, z, seg) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 24), mat)); m.position.set(x, y, z); g.add(m); return m; }
+      // PCB: W along X, L along Z, mount holes at [x, z]
+      function pcbB(W, L, cornerR, holes, holeR, y, mat, thick) {
+        var s = roundedRectShape(L, W, cornerR);
+        holes.forEach(function (p) { s.holes.push(hole(p[0], p[1], holeR)); });
+        var m = plate(s, thick || PCB_T, y, mat); g.add(m); return m;
+      }
+      function standoffs(holes, r, h, mat, y0) { holes.forEach(function (p) { cyl(r, h, mat, p[0], (y0 || 0) + h / 2, p[1], 6); }); }
+      function bolts(holes, y, mat) { holes.forEach(function (p) { cyl(1.9, 1.2, mat, p[0], y + 0.6, p[1], 12); }); }
+      var pinH = hd.above + hd.base + hd.below;
+      var pinGeo = new THREE.BoxGeometry(hd.pin, pinH, hd.pin);
+      var headerCount = 0;
+      // 2.54 mm header identical to the base page: n positions from (x0, z0) stepping along X or Z, base on surface yC
+      function header(n, x0, z0, alongX, yC) {
+        var len = n * hd.pitch - (hd.pitch - hd.base);
+        var base = shadowed(new THREE.Mesh(new THREE.BoxGeometry(alongX ? len : hd.base, hd.base, alongX ? hd.base : len), M.hdrBase));
+        var cx = x0 + (alongX ? (n - 1) * hd.pitch / 2 : 0), cz = z0 + (alongX ? 0 : (n - 1) * hd.pitch / 2);
+        base.position.set(cx, yC + hd.base / 2, cz); g.add(base);
+        for (var k = 0; k < n; k++) {
+          var pn = shadowed(new THREE.Mesh(pinGeo, M.hdrPin));
+          pn.position.set(x0 + (alongX ? k * hd.pitch : 0), yC + pinH / 2 - hd.below, z0 + (alongX ? 0 : k * hd.pitch)); g.add(pn);
+          headerCount++;
+        }
+      }
+      var padGeo = new THREE.BoxGeometry(1.5, 0.12, 1.5);
+      function pads(n, x0, z0, alongX, yC, pitch) {      // flat SMD pads (wire, not headers)
+        for (var k = 0; k < n; k++) { var p = new THREE.Mesh(padGeo, MX.pad); p.position.set(x0 + (alongX ? k * pitch : 0), yC + 0.06, z0 + (alongX ? 0 : k * pitch)); g.add(p); }
+      }
+      function chevron(x, yC, z, s) { var a = new THREE.Mesh(new THREE.ConeGeometry(s * 0.55, s, 3), M.usb); a.rotation.x = -Math.PI / 2; a.position.set(x, yC + 0.1, z); g.add(a); }
+      function jstGH(n, x, y, z, alongX) {               // JST-GH 1.25 mm: 1.25 * (n - 1) + 3.5 mm long, 4.25 wide, 4.4 tall (beige)
+        var len = 1.25 * (n - 1) + 3.5; return box(alongX ? len : 4.25, 4.4, alongX ? 4.25 : len, M.jst, x, y + 2.2, z);
+      }
+      function jstSH(n, x, y, z, alongX) {               // JST-SH 1.0 mm: 1.0 * (n - 1) + 3.0 mm long, 2.9 wide, 4.3 tall... modelled 3 x 4.3
+        var len = 1.0 * (n - 1) + 3.0; return box(alongX ? len : 3.0, 4.3, alongX ? 3.0 : len, M.jst, x, y + 2.15, z);
+      }
+      function finish(labelLines, topY, zRear, leadFrom) {
+        if (typeof FC_PAGE_LABEL !== 'undefined' && FC_PAGE_LABEL) {   // Source One V5 pages: the page owns the callout (per-view positions)
+          FC_LABEL = labelLines; FC_LEAD = [leadFrom.x, leadFrom.y + yBase, leadFrom.z];
+        } else {
+          var spr = makeLabelMulti(labelLines);
+          var labelX = -22, labelY = topY + 24 + (labelLines.length - 2) * 2, labelZ = zRear + 52;   // -22 mm in X moves the label toward screen-right in the 3/4 view, clear of the legend panel
+          spr.position.set(labelX, labelY, labelZ); g.add(spr);
+          var lead = new THREE.Line(new THREE.BufferGeometry().setFromPoints([leadFrom, new THREE.Vector3(labelX, labelY, labelZ - 42)]),
+            new THREE.LineBasicMaterial({ color: 0xaab2bc, transparent: true, opacity: 0.8 }));
+          g.add(lead);
+        }
+        g.position.y = yBase;
+        window.__fcGroup = g; window.__fcBaseY = yBase;
+        quad.add(g);
+        window.__headerPins = headerCount;
+      }
+
+      // ---- photo-realism helpers (fc_blocks.py REAL) ----
+      function rstd(c, r, m, o) { var p = { color: c, roughness: r, metalness: m }; if (o) for (var k in o) p[k] = o[k]; return new THREE.MeshStandardMaterial(p); }
+      var RM = {
+        enig: rstd(0xdcb95e, 0.42, 0.45), tin: rstd(0xcfd2d6, 0.36, 0.6), steel: rstd(0xc6c9cd, 0.4, 0.45), sd: rstd(0xbdc0c4, 0.4, 0.5),
+        pinGold: rstd(0xdcc27a, 0.32, 0.6), ic: rstd(0x1b1c1f, 0.5, 0.1), res: rstd(0x1d1e21, 0.6, 0.05), beige: rstd(0xd8d2c2, 0.7, 0.0),
+        natural: rstd(0xf1eee4, 0.65, 0.0), cavity: rstd(0x6c675b, 0.9, 0.0), tantO: rstd(0xc97b22, 0.6, 0.05), tantY: rstd(0xebbb1c, 0.6, 0.05),
+        mlcc: rstd(0xa98660, 0.6, 0.05), grey: rstd(0x8d8f92, 0.6, 0.1), ferrite: rstd(0x9c9e9f, 0.62, 0.25), rubber: rstd(0x141516, 0.9, 0.0),
+        screw: rstd(0xc9ccd1, 0.35, 0.45), screwBlk: rstd(0x1b1c1f, 0.42, 0.45), ledOff: rstd(0xf1f1ea, 0.4, 0.0), sink: rstd(0x25272b, 0.45, 0.4),
+        hole: new THREE.MeshBasicMaterial({ color: 0x060606 })
+      };
+      var IQ = {}, unitBox = new THREE.BoxGeometry(1, 1, 1), unitCyl = new THREE.CylinderGeometry(1, 1, 1, 20);
+      function inst(kind, mat, sx, sy, sz, x, y, z) { var k = kind + mat.uuid; (IQ[k] || (IQ[k] = { kind: kind, mat: mat, a: [] })).a.push([sx, sy, sz, x, y, z]); }
+      function sb(w, h, d, mat, x, y, z) { inst('b', mat, w, h, d, x, y, z); }      // small box, y = centre (as box())
+      function sc(r, h, mat, x, y, z) { inst('c', mat, r, h, r, x, y, z); }         // small upright cylinder, y = centre
+      function flush() {
+        var m4 = new THREE.Matrix4();
+        for (var k in IQ) {
+          var q = IQ[k], im = new THREE.InstancedMesh(q.kind === 'b' ? unitBox : unitCyl, q.mat, q.a.length);
+          for (var i = 0; i < q.a.length; i++) { var t = q.a[i]; m4.makeScale(t[0], t[1], t[2]); m4.setPosition(t[3], t[4], t[5]); im.setMatrixAt(i, m4); }
+          im.castShadow = true; im.receiveShadow = true; g.add(im);
+        }
+        IQ = {};
+      }
+      function rrPath(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+      // One board face as a canvas texture. draw(T) paints in board millimetres: +X right, nose (-Z) at the top, origin = board centre.
+      function face(W, L, base, silk, draw, rough) {
+        var ppm = 20, cv = document.createElement('canvas'); cv.width = Math.round(W * ppm); cv.height = Math.round(L * ppm);
+        var c = cv.getContext('2d'); c.fillStyle = base; c.fillRect(0, 0, cv.width, cv.height);
+        function X(x) { return (x + W / 2) * ppm; } function Z(z) { return (z + L / 2) * ppm; }
+        var T = {
+          rect: function (x, z, w, d, col, r) { c.fillStyle = col; rrPath(c, X(x - w / 2), Z(z - d / 2), w * ppm, d * ppm, (r || 0) * ppm); c.fill(); },
+          box: function (x, z, w, d, lw, col, r) { c.strokeStyle = col || silk; c.lineWidth = lw * ppm; rrPath(c, X(x - w / 2), Z(z - d / 2), w * ppm, d * ppm, (r || 0) * ppm); c.stroke(); },
+          dot: function (x, z, r, col) { c.fillStyle = col; c.beginPath(); c.arc(X(x), Z(z), r * ppm, 0, 6.2832); c.fill(); },
+          line: function (pts, lw, col, dash) { c.strokeStyle = col || silk; c.lineWidth = lw * ppm; c.lineJoin = 'round'; c.lineCap = 'round'; c.setLineDash(dash ? dash.map(function (v) { return v * ppm; }) : []);
+            c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(X(p[0]), Z(p[1])); else c.moveTo(X(p[0]), Z(p[1])); }); c.stroke(); c.setLineDash([]); },
+          // text: size = font size in mm, rot in degrees clockwise, o = { col, align, bold, italic, maxW (mm) }
+          text: function (s, x, z, size, rot, o) { o = o || {}; c.save(); c.translate(X(x), Z(z)); c.rotate((rot || 0) * Math.PI / 180);
+            c.font = (o.italic ? 'italic ' : '') + (o.bold ? '700 ' : '500 ') + (size * ppm) + 'px Arial, Helvetica, sans-serif'; c.fillStyle = o.col || silk; c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+            if (o.maxW) c.fillText(s, 0, 0, o.maxW * ppm); else c.fillText(s, 0, 0); c.restore(); }
+        };
+        draw(T);
+        var t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(1 / W, -1 / L); t.offset.set(0.5, 0.5);
+        return new THREE.MeshStandardMaterial({ map: t, roughness: rough, metalness: 0.05 });
+      }
+      function polyShape(pts, r) {                       // closed outline from [x, z] points, corners rounded by r
+        var s = new THREE.Shape(), n = pts.length;
+        for (var i = 0; i < n; i++) {
+          var a = pts[(i + n - 1) % n], b = pts[i], e = pts[(i + 1) % n];
+          var d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(e[0] - b[0], e[1] - b[1]), q = Math.min(r, d1 / 2, d2 / 2);
+          var p1 = [b[0] + (a[0] - b[0]) * q / d1, b[1] + (a[1] - b[1]) * q / d1], p2 = [b[0] + (e[0] - b[0]) * q / d2, b[1] + (e[1] - b[1]) * q / d2];
+          if (i) s.lineTo(p1[0], p1[1]); else s.moveTo(p1[0], p1[1]);
+          s.quadraticCurveTo(b[0], b[1], p2[0], p2[1]);
+        }
+        s.closePath(); return s;
+      }
+      // PCB from a Shape drawn as [x, z]: underside at y0, materials = top face (texture), FR4 edge, underside
+      function board(shape, mountHoles, holeR, thick, y0, topMat, edgeMat, botMat) {
+        mountHoles.forEach(function (p) { shape.holes.push(hole(p[0], p[1], holeR)); });
+        var geo = new THREE.ExtrudeGeometry(shape, { depth: thick, bevelEnabled: false, curveSegments: 10 });
+        geo.rotateX(Math.PI / 2);                        // shape y -> world Z, extrusion -> down; the z = 0 lid (first half of group 0) is the top face
+        var lid = geo.groups[0].count, side = geo.groups[1];
+        geo.clearGroups(); geo.addGroup(0, lid / 2, 0); geo.addGroup(lid / 2, lid / 2, 2); geo.addGroup(side.start, side.count, 1);
+        var m = shadowed(new THREE.Mesh(geo, [topMat, edgeMat, botMat])); m.position.y = y0 + thick; g.add(m); return m;
+      }
+      // Printed or laser-marked top of a part: plane w x d at height y, canvas with nose up. o = { bg, fg, size (mm), rot, bold, rough, metal, draw(c) in mm }
+      function mark(x, y, z, w, d, lines, o) {
+        o = o || {}; var k = 24, cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(w * k)); cv.height = Math.max(16, Math.round(d * k));
+        var c = cv.getContext('2d'); c.fillStyle = o.bg || '#1b1c1f'; c.fillRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height / 2);
+        if (o.draw) { c.save(); c.scale(k, k); o.draw(c); c.restore(); }
+        c.rotate((o.rot || 0) * Math.PI / 180); c.fillStyle = o.fg || '#8b8e94'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        var fs = (o.size || 1) * k; c.font = (o.bold ? '700 ' : '500 ') + fs + 'px Arial, Helvetica, sans-serif';
+        lines.forEach(function (s, i) { c.fillText(s, 0, (i - (lines.length - 1) / 2) * fs * 1.2); });
+        var t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.5 : o.rough, metalness: o.metal == null ? 0.1 : o.metal }));
+        m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.03, z); m.receiveShadow = true; g.add(m); return m;
+      }
+      // Two-terminal SMD part with tinned ends: length Lp along X (along Z if vert), on surface yS (up = -1: underside)
+      function pas(x, z, yS, Lp, Wd, H, vert, mat, up) {
+        up = up || 1; var y = yS + up * H / 2, e = Math.min(0.35, Lp * 0.22);
+        sb(vert ? Wd : Lp - 2 * e, H * 0.94, vert ? Lp - 2 * e : Wd, mat, x, y, z);
+        [-1, 1].forEach(function (s) { var o = s * (Lp - e) / 2; sb(vert ? Wd * 1.04 : e, H, vert ? e : Wd * 1.04, RM.tin, x + (vert ? 0 : o), y, z + (vert ? o : 0)); });
+      }
+      function parts(yS, up, list) { list.forEach(function (q) { pas(q[0], q[1], yS, q[2], q[3], q[4], q[5], RM[q[6]], up); }); }   // [x, z, length, width, height, vert, RM key]
+      // IC body w (X) x d (Z) x h with gull-wing leads: o = { nz: leads per side on the two X-facing sides, nx: on the two Z-facing sides, pitch, ll, up, mat }
+      function ic(x, z, yS, w, d, h, o) {
+        o = o || {}; var up = o.up || 1, p = o.pitch || 0.5, ll = o.ll || 1.0, lw = p * 0.5, k;
+        sb(w, h, d, o.mat || RM.ic, x, yS + up * (h / 2 + 0.05), z);
+        for (k = 0; k < (o.nz || 0); k++) [-1, 1].forEach(function (s) { sb(ll, 0.2, lw, RM.tin, x + s * (w / 2 + ll / 2 - 0.1), yS + up * 0.14, z + (k - (o.nz - 1) / 2) * p); });
+        for (k = 0; k < (o.nx || 0); k++) [-1, 1].forEach(function (s) { sb(lw, 0.2, ll, RM.tin, x + (k - (o.nx - 1) / 2) * p, yS + up * 0.14, z + s * (d / 2 + ll / 2 - 0.1)); });
+      }
+      // JST side-entry socket (SH 1.0 mm: 2.95 tall, 4.0 deep; GH 1.25 mm: 4.05 tall, 4.25 deep), housing centre (x, z), mouth toward dir = '+x' | '-x' | '+z' | '-z'
+      function jstSide(n, pitch, x, z, yS, dir, up, mat) {
+        var gh = pitch > 1.1, len = pitch * (n - 1) + (gh ? 3.5 : 3.0), dp = gh ? 4.25 : 4.0, ht = gh ? 4.05 : 2.95;
+        var ax = dir.charAt(1) === 'x', s = dir.charAt(0) === '+' ? 1 : -1, y = yS + up * ht / 2, o = s * (dp / 2 + 0.02), b = -s * (dp / 2 + 0.35);
+        sb(ax ? dp : len, ht, ax ? len : dp, mat || RM.beige, x, y, z);
+        sb(ax ? 0.08 : len - 1.0, ht - 1.1, ax ? len - 1.0 : 0.08, RM.cavity, x + (ax ? o : 0), y, z + (ax ? 0 : o));                    // mating cavity
+        for (var k = 0; k < n; k++) {
+          var a = (k - (n - 1) / 2) * pitch;
+          sb(ax ? 0.1 : 0.3, 0.3, ax ? 0.3 : 0.1, RM.tin, x + (ax ? o + s * 0.03 : a), y, z + (ax ? a : o + s * 0.03));                  // contact
+          sb(ax ? 0.9 : 0.3, 0.2, ax ? 0.3 : 0.9, RM.tin, x + (ax ? b : a), yS + up * 0.14, z + (ax ? a : b));                           // solder tail
+        }
+        [-1, 1].forEach(function (e) { var a = e * (len / 2 + 0.2), f = s * (dp / 2 - 1.1); sb(ax ? 1.7 : 0.5, 0.3, ax ? 0.5 : 1.7, RM.tin, x + (ax ? f : a), yS + up * 0.17, z + (ax ? a : f)); });   // hold-down tabs
+      }
+      // Right-angle 2.54 mm header: n pins along the edge from a0, rows from e0 (outermost) stepping inward, out = +1 / -1 along the other axis.
+      // Same pins as the first models (row r bends at 1.5 + r * 2.54 mm and reaches r * 2.54 + 8.5 mm outward); the plastic body now stands
+      // outboard of the legs (1.15 .. 3.65 mm past the outer row), where the pins pass through it, and ends 0.4 mm above the top pins.
+      // straight(r, k) -> height makes that pin a straight one.
+      function raBlockR(n, rows, a0, e0, alongX, out, yC, straight) {
+        var P = hd.pitch, across = (n - 1) * P, ac = a0 + across / 2, hb = 1.5 + (rows - 1) * P + 0.7, ec = e0 + out * 2.4;
+        box(alongX ? across + 2.5 : 2.5, hb, alongX ? 2.5 : across + 2.5, M.hdrBase, alongX ? ac : ec, yC + hb / 2, alongX ? ec : ac);
+        for (var r = 0; r < rows; r++) for (var k = 0; k < n; k++) {
+          var a = a0 + k * P, e = e0 - out * r * P, hh = 1.5 + r * P, len = r * P + 8.5, ec2 = e + out * len / 2, st = straight ? straight(r, k) : 0;
+          sc(0.5, 0.3, RM.tin, alongX ? a : e, yC + 0.15, alongX ? e : a);                                                                // solder fillet
+          if (st) sb(hd.pin, st, hd.pin, RM.pinGold, alongX ? a : e, yC + st / 2, alongX ? e : a);
+          else {
+            sb(hd.pin, hh + hd.pin / 2, hd.pin, RM.pinGold, alongX ? a : e, yC + (hh + hd.pin / 2) / 2, alongX ? e : a);
+            sb(alongX ? hd.pin : len, hd.pin, alongX ? len : hd.pin, RM.pinGold, alongX ? a : ec2, yC + hh, alongX ? ec2 : a);
+          }
+          headerCount++;
+        }
+      }
+      var LABEL = [];
+
+      // Triumph Lucid H7 Wing, photo-real version (tools/render/wing_real.py). Origin = board centre, nose = -Z, board right = +X.
+      var P = hd.pitch, W = 36, L = 54, OFF = 4, BT = 1.6, Y0 = F.fcNutH + 3, GAP = 13 - 2 * BT, k;
+      var hzN = -OFF - 15.25, hzT = -OFF + 15.25, holes = [[15.25, hzN], [-15.25, hzN], [15.25, hzT], [-15.25, hzT]];
+      var BLK = '#121315', SILK = '#ecece7', PADC = '#c9a650';
+      var edgeM = rstd(0xb9b596, 0.8, 0), botM = rstd(0x121315, 0.6, 0.05);
+      function colX(i) { return -0.8 + (i - 6) * P; }
+      function seq(a0, n) { var a = []; for (var i = 0; i < n; i++) a.push(a0 + i * P); return a; }
+      function rings(T, xs, zs) { xs.forEach(function (x) { zs.forEach(function (z) { T.dot(x, z, 0.95, PADC); T.dot(x, z, 0.48, '#070707'); }); }); }
+      var zF1 = -L / 2 + 1.9, zF2 = zF1 + P, zC = L / 2 - 2.3, zB = zC - P, zA = zC - 2 * P;
+      var CX = seq(colX(0), 13), LZ = seq(-7.1, 6), SZ = [zA - 2 * P, zA - P], C3 = [colX(0), colX(1), colX(2)];
+      holes.forEach(function (p) { cyl(3.3, 3, MX.rubber, p[0], F.fcNutH + 1.5, p[1], 24); });   // M3 rubber grommets on the press nuts
+
+      // ---- power board (bottom)
+      var yP = Y0, yPc = yP + BT;
+      board(roundedRectShape(L, W, 1.5), holes, 1.6, BT, yP, face(W, L, BLK, SILK, function (T) {
+        holes.forEach(function (p) { T.dot(p[0], p[1], 2.5, PADC); });
+        [[-14.2, 'G'], [-8.6, 'BAT'], [14.0, 'BAT']].forEach(function (q) { T.rect(q[0], -24.6, 4.6, 3.8, PADC, 0.3); });
+        T.text('P1', -15.6, 24.6, 1.5, 0, { bold: true });
+        ['Vservo', 'Def 5V', '6V2', '8V4'].forEach(function (s, i) { T.text(s, 11.2 + i * 1.5, 23.2, 0.9, -90, { bold: true }); });
+        for (k = 0; k < 3; k++) T.rect(11.2 + k * 1.5 + 1.5, 20.0, 0.9, 0.9, PADC);
+        T.box(-8.5, 2.0, 9.4, 9.4, 0.15); T.box(-8.0, 15.5, 11.0, 11.0, 0.15);
+      }, 0.6), edgeM, botM);
+      box(19, GAP, 4.8, RM.ic, -2.0, yPc + GAP / 2, -14.2);                                   // 2 x 12 board-to-board link
+      sb(8.8, 5.6, 8.8, RM.ferrite, -8.5, yPc + 2.8, 2.0); sb(10.4, 6.4, 10.4, RM.ferrite, -8.0, yPc + 3.2, 15.5);   // BEC inductors (ESTIMATED)
+      sb(6.0, 1.6, 6.0, RM.ic, 6.5, yPc + 0.8, -2.0); sb(4.2, 1.2, 4.2, RM.ic, 8.5, yPc + 0.6, 5.5);
+      sb(7.0, 1.4, 3.4, RM.tin, 2.5, yPc + 0.7, -24.4);                                       // current shunt
+      ic(6.0, 13.0, yPc, 4.0, 4.0, 1.0, { nx: 6, nz: 6, pitch: 0.5, ll: 0.5 });
+      parts(yPc, 1, [[-14.0, -9.5, 3.4, 1.9, 1.8, 1, 'tantO'], [-11.4, -9.5, 3.4, 1.9, 1.8, 1, 'tantO'], [4.0, 9.5, 3.4, 1.9, 1.8, 0, 'tantO'],
+        [10.5, 16.5, 4.4, 3.4, 3.0, 1, 'ferrite'], [10.5, 21.0, 4.4, 3.4, 3.0, 1, 'ferrite'], [13.5, -9.0, 3.2, 1.7, 1.7, 1, 'tantY'],
+        [2.0, 2.0, 1.2, 0.6, 0.5, 0, 'mlcc'], [2.0, 3.2, 1.2, 0.6, 0.5, 0, 'grey'], [2.0, 4.4, 1.2, 0.6, 0.5, 0, 'mlcc'], [12.0, 1.0, 1.6, 0.8, 0.7, 1, 'mlcc'],
+        [13.6, 1.0, 1.6, 0.8, 0.7, 1, 'mlcc'], [0.5, 18.0, 1.6, 0.8, 0.7, 0, 'mlcc'], [0.5, 20.0, 1.6, 0.8, 0.7, 0, 'grey']]);
+      holes.forEach(function (p) { cyl(2.75, GAP, RM.natural, p[0], yPc + GAP / 2, p[1], 6); });   // white nylon hex spacers
+
+      // ---- FC board (top)
+      var yM = yPc + GAP, yC = yM + BT;
+      board(roundedRectShape(L, W, 1.5), holes, 1.6, BT, yM, face(W, L, BLK, SILK, function (T) {
+        holes.forEach(function (p) { T.dot(p[0], p[1], 2.6, PADC); });
+        rings(T, CX, [zF1]); rings(T, C3, [zF2]); rings(T, seq(colX(8), 5), [zF2]);
+        rings(T, C3, LZ); rings(T, C3, SZ); rings(T, CX, [zA, zB, zC]);
+        'G VS S1 CS1 CS2 MISO MOSI SCK Rx8 Tx8 VBAT2 AirS RSSI'.split(' ').forEach(function (s, i) { T.text(s, CX[i], zF1 + 1.27, 0.62, 180, { maxW: 2.3 }); });
+        'G VS S2'.split(' ').forEach(function (s, i) { T.text(s, CX[i], zF2 + 1.35, 0.62, 180, { maxW: 2.3 }); });
+        'BUZZ G VFC 5V CUR2'.split(' ').forEach(function (s, i) { T.text(s, CX[8 + i], zF2 + 1.35, 0.62, 180, { maxW: 2.3 }); });
+        LZ.forEach(function (z, i) { T.text('G', C3[0] + 1.27, z, 0.6, 90); T.text('VS', C3[1] + 1.27, z, 0.6, 90); T.text('S' + (i + 3), C3[2] + 1.45, z, 0.7, 90); });
+        SZ.forEach(function (z, i) { T.text('S' + (i + 9), C3[2] + 1.9, z, 0.7, 0, { maxW: 2.2 }); });
+        T.text('G', C3[0], SZ[0] - 1.3, 0.62, 0); T.text('VS', C3[1], SZ[0] - 1.3, 0.62, 0);
+        [['', '', 'S11', 'C2', 'Vsw', 'G', 'Tx1', 'Rx1', 'Cts7', 'Rts7', 'Tx7', 'Rx7', 'VFC'], ['', '', 'S12', 'C1', 'VFC', 'G', 'DA1', 'CL1', 'DA1', 'CL1', 'Tx2', 'Rx2', '5V'],
+          ['', '', 'S13', 'VTx', 'VFC', 'G', 'Tx3', 'Rx3', 'Tx4', 'Rx4', 'Tx6', 'Rx6', 'G']].forEach(function (r, j) { r.forEach(function (s, i) { if (s) T.text(s, CX[i], zA + j * P - 1.27, 0.62, 0, { maxW: 2.3 }); }); });
+        T.text('P1', -15.3, hzN + 3.4, 0.9, 0);
+        T.line([[-1.3, -0.6], [0, -2.2], [1.3, -0.6]], 0.55, '#f4f4f0');                       // nose chevron
+        T.text('VTX', 11.6, -7.6, 1.0, 0, { align: 'right', bold: true }); T.text('USB', 11.6, 1.6, 1.0, 0, { align: 'right', bold: true });
+        ['L3V3', 'LED1', 'LED2'].forEach(function (s, i) { T.text(s, 15.0, 3.6 + i * 1.35, 0.75, 0, { align: 'right' }); });
+        [[5.7, -3.3], [5.7, -0.4], [-4.5, 2.0], [-6.5, 4.0], [-6.5, 6.1], [-6.5, 8.1], [-6.5, 10.1], [-4.5, 12.2], [-2.5, 12.2]].forEach(function (q) { T.dot(q[0], q[1], 0.8, PADC); });   // test pads
+        T.box(1.6, -13.7, 12.0, 13.6, 0.12);
+        for (k = 0; k < 24; k++) T.dot(-9.2, -5.0 + k * 0.7, 0.14, '#2c2e32');                 // via fence
+      }, 0.6), edgeM, botM);
+      sb(11.3, 1.9, 12.9, RM.sd, 1.6, yC + 0.95, -13.7);                                      // microSD holder
+      mark(1.6, yC + 1.9, -13.7, 11.3, 12.9, [], { bg: '#bdc0c4', rough: 0.4, metal: 0.5, draw: function (c) {
+        c.fillStyle = '#8e9195'; c.fillRect(-5.65, -6.45, 11.3, 0.5); c.fillRect(-5.65, 5.95, 11.3, 0.5); c.fillRect(5.15, -6.45, 0.5, 12.9);
+        c.fillStyle = '#2a2b2e'; for (var i = 0; i < 7; i++) { c.beginPath(); c.ellipse(2.6, -4.6 + i * 1.25, 0.75, 0.33, 0, 0, 6.2832); c.fill(); }
+        c.fillStyle = '#6f7276'; c.fillRect(-5.65, -4.5, 1.6, 9.0);
+      } });
+      jstSide(6, 1.0, W / 2 - 2.05, -11.0, yC, '+x', 1);                                      // JST-SH 6-pin HD VTX
+      jstSide(6, 1.0, W / 2 - 2.05, -1.8, yC, '+x', 1);                                       // JST-SH 6-pin to the USB / buzzer board
+      [[3.6, MX.ledB], [4.95, MX.ledG], [6.3, null]].forEach(function (d) { pas(W / 2 - 1.5, d[0], yC, 1.4, 0.7, 0.45, false, RM.ledOff); if (d[1]) sb(0.7, 0.2, 0.6, d[1], W / 2 - 1.5, yC + 0.5, d[0]); });   // colours ASSUMED
+      (function () {
+        var a = [], i, j;
+        for (i = 0; i < 6; i++) a.push([-7.0 + i * 1.1, zF2 - 0.1, 1.0, 0.5, 0.4, 1, i % 2 ? 'grey' : 'res']);
+        for (i = 0; i < 2; i++) for (j = 0; j < 6; j++) a.push([9.0 + i * 1.5, -19.6 + j * 1.25, 1.1, 0.55, 0.45, 0, (i + j) % 3 ? 'grey' : 'mlcc']);
+        for (i = 0; i < 3; i++) a.push([-0.9 + i * 1.3, 2.4, 1.0, 0.5, 0.4, 0, 'grey']);
+        for (i = 0; i < 4; i++) a.push([-1.4 + (i > 1 ? 0.5 : 0), 4.2 + i * 0.95, 1.2, 0.6, 0.5, 0, i === 1 ? 'mlcc' : 'grey']);
+        for (i = 0; i < 13; i++) a.push([3.2 + i * 1.05, zA - 2.75, 0.9, 0.5, 0.4, 1, i % 4 === 1 ? 'mlcc' : 'grey']);
+        for (i = 0; i < 2; i++) for (j = 0; j < 2; j++) a.push([-9.0 + i * 0.9, 9.4 + j * 1.2, 1.0, 0.5, 0.4, 1, 'grey']);
+        for (i = 0; i < 4; i++) a.push([-12.4 + i * 1.2, 12.3, 0.9, 0.5, 0.4, 1, 'grey']);
+        for (i = 0; i < 2; i++) for (j = 0; j < 2; j++) a.push([9.4 + i * 0.9, -2.3 + j * 1.2, 1.0, 0.5, 0.4, 1, 'grey']);
+        parts(yC, 1, a);
+      })();
+      holes.forEach(function (p) {                                                             // black Phillips screws
+        sc(2.1, 1.4, RM.screwBlk, p[0], yC + 0.7, p[1]); sb(2.3, 0.06, 0.5, RM.hole, p[0], yC + 1.4, p[1]); sb(0.5, 0.06, 2.3, RM.hole, p[0], yC + 1.4, p[1]);
+      });
+      flush();
+
+      // ---- Dupont connectors on the 84 header holes: two switchable groups (Options panel)
+      var gMain = g, HL = 14, HW = 2.5, TIP = 0.7, WR = 0.5, RB = 8, LB = HL - TIP;
+      function dtex(w, h, draw) {
+        var q = 40, cv = document.createElement('canvas'); cv.width = Math.round(w * q); cv.height = Math.round(h * q);
+        var c = cv.getContext('2d'); c.scale(q, q); draw(c); var t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+      }
+      function plastic(c, w, h) {
+        var gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#0b0c0e'); gr.addColorStop(0.14, '#1d1e22'); gr.addColorStop(0.5, '#25272b'); gr.addColorStop(0.86, '#1b1c20'); gr.addColorStop(1, '#0a0b0d');
+        c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      }
+      var mWin = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.05, map: dtex(HW, LB, function (c) {
+        plastic(c, HW, LB);
+        c.fillStyle = '#030304'; c.fillRect(0.55, 0.7, 1.4, 3.1);                             // latch window
+        var gr = c.createLinearGradient(0.75, 0, 1.75, 0); gr.addColorStop(0, '#6f7378'); gr.addColorStop(0.45, '#c3c6ca'); gr.addColorStop(1, '#7a7e83');
+        c.fillStyle = gr; c.fillRect(0.75, 1.0, 1.0, 2.3);                                    // terminal spring
+        c.fillStyle = '#55585c'; c.fillRect(0.75, 2.1, 1.0, 0.12);
+        c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(0.2, 4.5, 2.1, 0.07);              // mould line
+        c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(0, LB - 0.3, HW, 0.3);
+      }) });
+      var mEnd = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05, map: dtex(HW, HW, function (c) { plastic(c, HW, HW); c.fillStyle = '#020203'; c.fillRect(0.45, 0.45, 1.6, 1.6); }) });
+      var mPl = rstd(0x1b1c20, 0.45, 0.05), mTip = rstd(0x1b1c20, 0.45, 0.05, { flatShading: true });
+      var bodyGeo = new THREE.BoxGeometry(HW, HW, LB); bodyGeo.translate(0, 0, TIP + LB / 2);
+      var tipGeo = new THREE.CylinderGeometry(HW / Math.SQRT2, (HW - 0.6) / Math.SQRT2, TIP, 4, 1); tipGeo.rotateY(Math.PI / 4); tipGeo.rotateX(Math.PI / 2); tipGeo.translate(0, 0, TIP / 2);
+      function curveGeo(pts) { return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }), false, 'centripetal'), 28, WR, 8, false); }
+      var raWire = curveGeo([[0, 0, HL - 0.8], [0, 0, HL + 3], [0, -0.4, HL + 5.5], [0, -1.3, HL + 8]]);   // lead cut 8 mm behind the housing (the rear ones would otherwise run into the tail standoffs)
+      var upPts = [[0, 0, HL - 0.8], [0, 0, HL + 1]];
+      for (k = 1; k <= 6; k++) { var an = k * Math.PI / 12; upPts.push([0, RB * (1 - Math.cos(an)), HL + 1 + RB * Math.sin(an)]); }
+      upPts.push([0, RB + 6, HL + 1 + RB]);
+      var upWire = curveGeo(upPts);
+      var WCOL = [0x7a4a2a, 0xc62828, 0xe8731a, 0xe6c200, 0x2e9e44, 0x1f5fd6, 0x8e44ad, 0x8d9196, 0xe9e9e4, 0x1a1b1d].map(function (c) { return rstd(c, 0.55, 0.05); });
+      // one housing: mating end at (x, y, z), body along dir ('+z' | '-z' | '-x' | 'up'); roll turns the latch window (and the upright lead's bend) about the body axis
+      function dup(x, y, z, dir, roll, ci, upright) {
+        var h = new THREE.Group(), b = new THREE.Group();
+        b.add(shadowed(new THREE.Mesh(bodyGeo, [mPl, mPl, mWin, mPl, mEnd, mPl]))); b.add(shadowed(new THREE.Mesh(tipGeo, mTip)));
+        b.add(shadowed(new THREE.Mesh(upright ? upWire : raWire, WCOL[ci % 10])));
+        b.rotation.z = roll || 0; h.add(b); h.position.set(x, y, z);
+        if (dir === '-z') h.rotation.y = Math.PI; else if (dir === '-x') h.rotation.y = -Math.PI / 2; else if (dir === 'up') h.rotation.x = -Math.PI / 2;
+        g.add(h);
+      }
+      // header blocks: [pins, rows, first pin along the edge, outermost row, alongX, out]
+      var BLOCKS = [[3, 2, colX(0), zF1, true, -1, 0], [5, 1, colX(3), zF1, true, -1, 3], [5, 2, colX(8), zF1, true, -1, 8],
+                    [13, 3, colX(0), zC, true, 1, 0], [6, 3, LZ[0], colX(0), false, -1, 0], [2, 3, SZ[0], colX(0), false, -1, 0]];
+      var SERVO = [9, 1, 3];                                                                   // G black, VS red, signal yellow
+      // right-angle
+      g = WCON.ra = new THREE.Group();
+      BLOCKS.forEach(function (b) {
+        raBlockR(b[0], b[1], b[2], b[3], b[4], b[5], yC);
+        for (var r = 0; r < b[1]; r++) for (var q = 0; q < b[0]; q++) {
+          var a = b[2] + q * P, mate = b[3] + b[5] * 3.65, y = yC + 1.5 + r * P;
+          if (b[4]) dup(a, y, mate, b[5] > 0 ? '+z' : '-z', 0, b[6] + q + r * 3, false); else dup(mate, y, a, '-x', 0, SERVO[r], false);
+        }
+      });
+      flush();
+      // upright (straight headers)
+      g = WCON.up = new THREE.Group();
+      BLOCKS.forEach(function (b) {
+        for (var r = 0; r < b[1]; r++) {
+          var e = b[3] - b[5] * r * P, len = b[0] * P - 0.04, ac = b[2] + (b[0] - 1) * P / 2;
+          box(b[4] ? len : 2.5, hd.base, b[4] ? 2.5 : len, M.hdrBase, b[4] ? ac : e, yC + hd.base / 2, b[4] ? e : ac);
+          for (var q = 0; q < b[0]; q++) {
+            var a = b[2] + q * P;
+            sc(0.5, 0.3, RM.tin, b[4] ? a : e, yC + 0.15, b[4] ? e : a);
+            if (b[4]) dup(a, yC + hd.base, e, 'up', b[5] > 0 ? Math.PI : 0, b[6] + q + r * 3, true); else dup(e, yC + hd.base, a, 'up', Math.PI / 2, SERVO[r], true);
             headerCount++;
           }
         }
-        var P = hd.pitch;
-        var colX = function (i) { return -0.8 + (i - 6) * P; };      // 13 columns, centred 0.8 mm left of the pattern centre (manual diagram)
-        var zRow1 = zFront + 1.9, zRow2 = zRow1 + P;                 // front rows
-        header(13, colX(0), zRow1, true);                            // G VS S1 CS1 CS2 MISO MOSI SCK Rx8 Tx8 VBAT2 AirS RSSI
-        header(3, colX(0), zRow2, true);                             // G VS S2
-        header(5, colX(8), zRow2, true);                             // BUZZ G VFC 5V CUR2
-        var zRearRow3 = zRear - 2.3, zRearRow1 = zRearRow3 - 2 * P;  // rear rows
-        header(13, colX(0), zRearRow1, true); header(13, colX(0), zRearRow2(), true); header(13, colX(0), zRearRow3, true);
-        function zRearRow2() { return zRearRow3 - P; }
-        // left servo block: S3..S8 (6 rows) between the mount holes, S9..S10 (2 rows) just aft of the rear-left mount hole
-        for (var c = 0; c < 3; c++) {
-          header(6, colX(c), -3.1, false);                           // rows at -3.1 .. +9.6
-          header(2, colX(c), zRearRow1 - 2 * P + 0.5, false);        // S9, S10
-        }
-
-        // --- other top-side parts, placed clear of the headers --------------------------
-        var sd = shadowed(new THREE.Mesh(new THREE.BoxGeometry(12, 1.9, 15), M.usb)); sd.position.set(0.5, yC + 0.95, zFront + 13.5); g.add(sd);   // microSD holder
-        var sdLip = new THREE.Mesh(new THREE.BoxGeometry(12.2, 1.2, 1.0), M.chip); sdLip.position.set(0.5, yC + 0.6, zFront + 6.3); g.add(sdLip);
-        var arrow = new THREE.Mesh(new THREE.ConeGeometry(1.6, 3, 3), M.usb); arrow.rotation.x = -Math.PI / 2; arrow.position.set(3, yC + 0.1, 5); g.add(arrow);   // forward chevron
-        var jVtx = shadowed(new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.9, 8.5), M.jst)); jVtx.position.set(fc.W / 2 - 2.4, yC + 1.45, -4); g.add(jVtx);        // JST-SH VTX
-        var jUsb = jVtx.clone(); jUsb.position.z = 6.5; g.add(jUsb);                                                                                          // JST-SH to USB board
-        var c1 = shadowed(new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.1, 3.2), M.chipSm)); c1.position.set(5, yC + 0.55, 13); g.add(c1);
-        var c2 = c1.clone(); c2.position.set(-5, yC + 0.55, 15.5); g.add(c2);
-        var c3 = shadowed(new THREE.Mesh(new THREE.BoxGeometry(3, 1.0, 2.2), M.chipSm)); c3.position.set(9, yC + 0.5, -12); g.add(c3);
-        var led = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, 0.7), new THREE.MeshStandardMaterial({ color: 0x2255ff, emissive: 0x1133cc, emissiveIntensity: 0.6 })); led.position.set(13.5, yC + 0.25, 11.5); g.add(led);
-        var led2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, 0.7), new THREE.MeshStandardMaterial({ color: 0x33dd55, emissive: 0x11aa33, emissiveIntensity: 0.6 })); led2.position.set(13.5, yC + 0.25, 13.5); g.add(led2);
-        // top bolts
-        [[h, h], [-h, h], [h, -h], [-h, -h]].forEach(function (p) {
-          var bh = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.6, 12), M.nylon));
-          bh.position.set(p[0], yC + 0.8, p[1]); g.add(bh);
-        });
-
-        g.position.y = yBase;
-        quad.add(g);
-        window.__headerPins = headerCount;
-        FCS.wing = g;
-      })();
-    })({ hdr: { pitch: 2.54, base: 2.5, pin: 0.64, above: 1.5, below: 3 }, fc: { L: 54, W: 36, H: 13, pcbT: 1.6, mountH: 3, offZ: 4 } });
-    // ---- Lucid H7 V2 + PDB and ARKV6X + PAB (copied from quad5_render.html), Cube Orange+, AET-H743-Basic and BLITZ Wing H743 (fc_blocks.py)
+      });
+      flush();
+      g = gMain;
+      WCON.ra.visible = WCON.up.visible = false;
+      WFIT.board = yC; WFIT.none = yC + 2.95; WFIT.ra = yC + 1.5 + 2 * P + HW / 2; WFIT.upH = yC + hd.base + HL; WFIT.upW = WFIT.upH + 1 + RB + WR;   // heights above the deck
+      window.__fcTopY = yBase + yC;
+      finish(LABEL, yC, L / 2, new THREE.Vector3(0, yC, 0));
+      g.position.z = OFF;   // board centre 4 mm aft of the 30.5 pattern (pattern on the frame's stack centre)
+    })();
+    FCS.wing = window.__fcGroup;
     // Triumph Lucid H7 (V2, non-Wing) + PDB
     (function () {
 
@@ -1899,12 +2170,13 @@
 
     // one callout per FC option, on the top centre of its group
     ref4.updateMatrixWorld(true);
-    var FCL = { wing: ['Triumph Lucid H7 Wing (FC + PDB)', '54 x 36 x 13 mm; plate v2, right-angle headers only'], h7: ['Triumph Lucid H7 V2 (non-Wing) + PDB', '36 x 36 mm FC over a separate PDB; plate v2'], ark: ['ARKV6X + PAB carrier', '74 x 43.5 mm on a 2 mm adapter plate, 15 mm aft'], cube: ['Cube Orange+ (standard carrier)', 'does not fit: 31.4 mm tall, 25 mm stack'], aet: ['AET-H743-Basic (power + FC + BT boards)', '49 x 36 x 17 mm on foam tape, centred; not NDAA (PRC)'], blitz: ['iFlight BLITZ Wing H743 (power + FC + cover boards)', '52 x 36.9 x 16.8 mm, 35 g; plate v2, centred; not NDAA (PRC)'] };
+    var FCL = { wing: ['Triumph Lucid H7 Wing (FC + PDB)', '54 x 36 x 13 mm; plate v2 (30.5 M3 press nuts)'], h7: ['Triumph Lucid H7 V2 (non-Wing) + PDB', '36 x 36 mm FC over a separate PDB; plate v2'], ark: ['ARKV6X + PAB carrier', '74 x 43.5 mm on a 2 mm adapter plate, 15 mm aft'], cube: ['Cube Orange+ (standard carrier)', 'does not fit: 31.4 mm tall, 25 mm stack'], aet: ['AET-H743-Basic (power + FC + BT boards)', '49 x 36 x 17 mm on foam tape, centred; not NDAA (PRC)'], blitz: ['iFlight BLITZ Wing H743 (power + FC + cover boards)', '52 x 36.9 x 16.8 mm, 35 g; plate v2, centred; not NDAA (PRC)'] };
     Object.keys(FCL).forEach(function (k) {
       var g = FCS[k], b = new THREE.Box3().setFromObject(g), p = new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2);
       g.worldToLocal(p); var o = new THREE.Object3D(); o.position.copy(p); g.add(o);
       OPTC.push({ id: 'fc-' + k, a: [0, 0, 0], t: FCL[k][0], s: FCL[k][1], o: o, hide: k === 'cube' ? null : { top: 1 } });
     });
+    FCS.wing.add(WCON.ra); FCS.wing.add(WCON.up);   // Dupont connector groups: added after the callout anchors so the label stays on the board
 
     // ---- Companion computers (onboard.py): Pi Zero 2 W, Pi 5, Arduino UNO Q on the top plate
     (function () {
@@ -2268,17 +2540,19 @@
   document.getElementById('bTheme').onclick = function () { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); };
 
   // Options panel (tools/render/gen_ref4_options.py; same behaviour as the 5-inch page, tools/render/onboard.py SEL_JS).
-  // Hash on load: #fc-matek|wing|h7|ark|cube|aet|blitz, #pc-opi|zero|pi5|uno|none. Defaults (Matek, Orange Pi) = the as-built drone.
+  // Hash on load: #fc-matek|wing|h7|ark|cube|aet|blitz, #pc-opi|zero|pi5|uno|none, #wc-none|ra|up (Wing connectors), #so-25|30|35|40|45 (standoffs). Defaults (Matek, Orange Pi) = the as-built drone.
   (function () {
-    var NOTE = {"fc": {"matek": [true, ""], "wing": [true, "Wing: needs bottom plate v2 (30.5 M3 press nuts); four standoffs only (no middle pair). Right-angle headers only: vertical pins reach 26.0 mm, the stack is 25 mm."], "h7": [true, "H7 V2: needs bottom plate v2 and a separate PDB (drawn). Pins 19.1 mm fit; upright Dupont housings (27.1 mm) do not."], "ark": [true, "ARK: needs bottom plate v2 and a 2 mm adapter plate; four standoffs only (no middle pair); carrier sits 15 mm aft. PDB not drawn."], "aet": [true, "AET: four standoffs only (no middle pair), board in the middle of the drone on 4 mm foam pads on the stock bottom plate (it has no frame-mount holes). 0.6 mm over the EP2 receiver. Top 21.0 mm, the stack is 25 mm.", "Not NDAA: made in PRC (Suzhou AeroEggTech). Battery and ESC power are solder pads."], "blitz": [true, "Blitz: four standoffs only (no middle pair), board in the middle of the drone on bottom plate v2 (30.5 M3 press nuts) and 2 mm spacers. Stack 16.8 mm tall (iFlight drawing): 0.1 mm over the EP2 receiver, about 1 mm under the XIAO. Right-angle pins only.", "Not NDAA: made in PRC (iFlight). Battery and ESC power are solder pads."], "cube": [false, "Cube: does not fit. 31.4 mm tall, the stack is 25 mm. Drawn on the top plate: it takes the companion computer's place and runs into the camera antenna."]}, "pc": {"opi": [true, ""], "zero": [true, "Pi Zero 2 W: velcro pad where the Orange Pi sits."], "pi5": [false, "Pi 5: does not fit. The two antenna tubes at the front-left pass through it and its corners are 4 mm inside the prop discs."], "uno": [true, "UNO Q: on two crossbars; rear corners reach the prop discs in plan, 15 mm above them."], "none": [true, ""]}};
+    var NOTE = {"fc": {"matek": [true, ""], "wing": [true, "Wing: needs bottom plate v2 (30.5 M3 press nuts); four standoffs only (no middle pair). Board top 17.5 mm."], "h7": [true, "H7 V2: needs bottom plate v2 and a separate PDB (drawn). Pins 19.1 mm fit; upright Dupont housings (27.1 mm) do not."], "ark": [true, "ARK: needs bottom plate v2 and a 2 mm adapter plate; four standoffs only (no middle pair); carrier sits 15 mm aft. PDB not drawn."], "aet": [true, "AET: four standoffs only (no middle pair), board in the middle of the drone on 4 mm foam pads on the stock bottom plate (it has no frame-mount holes). 0.6 mm over the EP2 receiver. Top 21.0 mm, the stack is 25 mm.", "Not NDAA: made in PRC (Suzhou AeroEggTech). Battery and ESC power are solder pads."], "blitz": [true, "Blitz: four standoffs only (no middle pair), board in the middle of the drone on bottom plate v2 (30.5 M3 press nuts) and 2 mm spacers. Stack 16.8 mm tall (iFlight drawing): 0.1 mm over the EP2 receiver, about 1 mm under the XIAO. Right-angle pins only.", "Not NDAA: made in PRC (iFlight). Battery and ESC power are solder pads."], "cube": [false, "Cube: does not fit. 31.4 mm tall, the stack is 25 mm. Drawn on the top plate: it takes the companion computer's place and runs into the camera antenna."]}, "pc": {"opi": [true, ""], "zero": [true, "Pi Zero 2 W: velcro pad where the Orange Pi sits."], "pi5": [false, "Pi 5: does not fit. The two antenna tubes at the front-left pass through it and its corners are 4 mm inside the prop discs."], "uno": [true, "UNO Q: on two crossbars; rear corners reach the prop discs in plan, 15 mm above them."], "none": [true, ""]}};
     var fcKeys = ['matek', 'wing', 'h7', 'ark', 'cube', 'aet', 'blitz'], pcKeys = ['opi', 'zero', 'pi5', 'uno', 'none'];
     function tok(p, def, ok) { var m = hash.match(new RegExp('(?:^|[#&,;])' + p + '-([a-z0-9]+)')); return m && ok.indexOf(m[1]) >= 0 ? m[1] : def; }
-    OPT.fc = tok('fc', 'matek', fcKeys); OPT.pc = tok('pc', 'opi', pcKeys);
+    var wcKeys = ['none', 'ra', 'up'], SO = UF.standoffH;
+    OPT.fc = tok('fc', 'matek', fcKeys); OPT.pc = tok('pc', 'opi', pcKeys); OPT.wc = tok('wc', 'none', wcKeys);
     var noteEl = document.getElementById('optsN'), bc = document.getElementById('bCase');
     function apply() {
       var fc = OPT.fc, pc = OPT.pc, mk = fc === 'matek', v2 = fc === 'wing' || fc === 'h7' || fc === 'ark' || fc === 'blitz', fwd = fc === 'wing' || fc === 'ark', four = fc === 'aet' || fc === 'blitz';   // AET / BLITZ (designer, 2026-11-25): four standoffs only (nose and tail pairs), board in the middle
       fcGroup.visible = GM.visible = mk;                         // Matek, its USB-C extender and every lead that ends on it
       Object.keys(FCS).forEach(function (k) { FCS[k].visible = k === fc; });
+      var wc = OPT.wc; WCON.ra.visible = wc === 'ra'; WCON.up.visible = wc === 'up';   // Dupont connectors on the Wing
       botStock.visible = !v2; botV2.visible = v2;                // bottom plate v2 (30.5 press nuts) with the 30.5 mm boards
       MIDS.forEach(function (m) { m.visible = false; }); MIDALT.visible = false;   // designer, 2026-11-26: four standoffs (nose and tail pairs) for EVERY option; no middle pair, as built or forward
       var espRear = four || fc === 'cube'; XT.visible = !espRear; XR.visible = espRear;   // ESP32: rear of the bottom plate where that area is free, else as built under the top plate
@@ -2289,25 +2563,45 @@
       if (bc) { bc.disabled = !PIG.visible; bc.title = PIG.visible ? '' : 'Orange Pi Zero 3W only'; }
       document.querySelectorAll('#opts input[name="fc"]').forEach(function (i) { i.checked = i.value === fc; });
       document.querySelectorAll('#opts input[name="pc"]').forEach(function (i) { i.checked = i.value === pc; i.disabled = top; });
+      document.querySelectorAll('#opts input[name="wc"]').forEach(function (i) { i.checked = i.value === wc; i.disabled = fc !== 'wing'; });
+      document.querySelectorAll('#opts input[name="so"]').forEach(function (i) { i.checked = +i.value === SO; });
       if (noteEl) {
         noteEl.textContent = '';
         [NOTE.fc[fc], top ? [true, 'Companion computer not shown with the Cube.'] : NOTE.pc[pc]].forEach(function (n) {
           if (!n[1]) return; var p = document.createElement('p'); p.textContent = n[1]; if (!n[0]) p.className = 'nofit'; noteEl.appendChild(p);
           if (n[2]) { var r = document.createElement('p'); r.textContent = n[2]; r.className = 'nofit'; noteEl.appendChild(r); }   // fits, but breaks a project rule
         });
+        function line(t, bad) { var p = document.createElement('p'); p.textContent = t; if (bad) p.className = 'nofit'; noteEl.appendChild(p); }
+        function mm(v) { return v.toFixed(1) + ' mm'; }
+        if (fc === 'wing') {   // connector fit against the selected standoffs (heights above the bottom-plate deck, wing_real.py WFIT)
+          if (wc === 'none') line('No headers fitted (as shipped): top ' + mm(WFIT.none) + ', ' + mm(SO - WFIT.none) + ' under the top plate.');
+          if (wc === 'ra') { var dr = SO - WFIT.ra; line('Right-angle Dupont, three tiers: top ' + mm(WFIT.ra) + (dr >= 0 ? ', ' + mm(dr) + ' under the top plate.' : ': ' + mm(-dr) + ' too tall for ' + SO + ' mm standoffs (30 mm fit).'), dr < 0); }
+          if (wc === 'up') {
+            var dh = SO - WFIT.upH, dw = SO - WFIT.upW;
+            line('Upright Dupont: housing top ' + mm(WFIT.upH) + ', wire top ' + mm(WFIT.upW) + ' (8 mm bend radius). ' +
+              (dw >= 0 ? 'Fits: ' + mm(dw) + ' under the top plate.' : dh >= 0 ? 'Housings fit (' + mm(dh) + ' spare) but the wires need ' + mm(-dw) + ' more: 45 mm standoffs.' : 'Housings ' + mm(-dh) + ' too tall for ' + SO + ' mm standoffs: 45 mm standoffs.'), dw < 0);
+          }
+        }
+        if (SO !== SO_BUILT) line('Standoffs drawn at ' + SO + ' mm (as built: ' + SO_BUILT + ' mm). ' + (fc === 'wing' ? '' : 'The fit notes above are for the ' + SO_BUILT + ' mm stack.'));
         if (!mk) { var w = document.createElement('p'); w.textContent = 'Wiring and the USB-C extender are drawn for the Matek only.'; noteEl.appendChild(w); }
       }
     }
     function hashSync() {
       try {
-        var t = (location.hash || '').replace(/^#/, '').split(/[,&;]/).filter(function (x) { return x && !/^(fc|pc)-/i.test(x); });
+        var t = (location.hash || '').replace(/^#/, '').split(/[,&;]/).filter(function (x) { return x && !/^(fc|pc|wc|so)-/i.test(x); });
         if (OPT.fc !== 'matek') t.push('fc-' + OPT.fc);
         if (OPT.pc !== 'opi') t.push('pc-' + OPT.pc);
+        if (OPT.wc !== 'none') t.push('wc-' + OPT.wc);
+        if (SO !== SO_BUILT) t.push('so-' + SO);
         history.replaceState(null, '', t.length ? '#' + t.join(',') : location.pathname + location.search);
       } catch (e) {}
     }
     document.querySelectorAll('#opts input[type="radio"]').forEach(function (i) {
-      i.addEventListener('change', function () { if (!i.checked) return; OPT[i.name] = i.value; apply(); hashSync(); });
+      i.addEventListener('change', function () {
+        if (!i.checked) return;
+        if (i.name === 'so') { SO = +i.value; hashSync(); location.reload(); return; }   // the frame is built for one height: reload with #so-N
+        OPT[i.name] = i.value; apply(); hashSync();
+      });
     });
     var op = document.getElementById('opts'), ot = document.getElementById('optsT'), ct = document.getElementById('ctrls');
     function place() { if (op && ct) op.style.top = Math.round(ct.getBoundingClientRect().bottom + 8) + 'px'; }
@@ -2319,8 +2613,10 @@
     place(); window.addEventListener('resize', place);
     apply();
     window.__optGroups = { fc: FCS, pc: COMP, root: ref4, deck: uBottomTop, top: uTop, esp: { top: XT, rear: XR } };   // for fit checks from the console / test scripts
-    window.__toggles = { get: function () { return { fc: OPT.fc, pc: OPT.pc }; },
-      set: function (fc, pc) { if (fc != null && fcKeys.indexOf(fc) >= 0) OPT.fc = fc; if (pc != null && pcKeys.indexOf(pc) >= 0) OPT.pc = pc; apply(); } };
+    window.__toggles = { get: function () { return { fc: OPT.fc, pc: OPT.pc, wc: OPT.wc, so: SO }; },
+      set: function (fc, pc, wc) { if (fc != null && fcKeys.indexOf(fc) >= 0) OPT.fc = fc; if (pc != null && pcKeys.indexOf(pc) >= 0) OPT.pc = pc; if (wc != null && wcKeys.indexOf(wc) >= 0) OPT.wc = wc; apply(); } };
+    window.__wingFit = WFIT;
+    window.__optGroups.view = function (th, ph, r, x, y, z) { ctl.theta = th; ctl.phi = ph; ctl.radius = r; ctl.target.set(x, y, z); applyCamera(); };   // close-up camera for test scripts
   })();
 
 
