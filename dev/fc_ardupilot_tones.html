@@ -102,9 +102,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <section><h2>How to read this page, and its limits</h2>
 <ul>
 <li>Source files: <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/ToneAlarm.cpp" target="_blank" rel="noopener">ToneAlarm.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/ToneAlarm.h" target="_blank" rel="noopener">ToneAlarm.h</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/MMLPlayer.cpp" target="_blank" rel="noopener">MMLPlayer.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/MMLPlayer.h" target="_blank" rel="noopener">MMLPlayer.h</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/Buzzer.cpp" target="_blank" rel="noopener">Buzzer.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/Buzzer.h" target="_blank" rel="noopener">Buzzer.h</a>. Flag and event names are from <code>AP_Notify.h</code> at the same commit.</li>
-<li>Passive tunes: the page's player is a port of <code>MMLPlayer::next_action()</code> (tempo, default length, octave, <code>&lt;</code> <code>&gt;</code>, dots, rests, <code>MN</code>/<code>ML</code>/<code>MS</code>, <code>MF</code>/<code>MB</code>, sharps and flats, <code>V</code>). Each note is a square wave at the frequency the firmware computes. Durations shown are the arithmetic from the string; the firmware steps on a 1 kHz timer, so each note or rest can run up to 1 ms longer on the board.</li>
-<li>Active beeps: the pitch here is 3000 Hz. That is an assumption. A self-drive buzzer sounds at whatever its own oscillator is built for, commonly somewhere between 2.7 and 4 kHz, and the firmware has no say in it. The timing is from the source: 32 bits, 100 ms per bit, read left to right, 3.2 s in all.</li>
-<li>Loudness is not modelled. A real piezo is much louder near its resonance than away from it, so quiet-looking low notes can be nearly inaudible on the bench. <code>NTF_BUZZ_VOLUME</code> is taken as 100.</li>
+<li>Passive tunes: the page's player is a port of <code>MMLPlayer::next_action()</code> (tempo, default length, octave, <code>&lt;</code> <code>&gt;</code>, dots, rests, <code>MN</code>/<code>ML</code>/<code>MS</code>, <code>MF</code>/<code>MB</code>, sharps and flats, <code>V</code>). Each note is a square wave at the frequency the firmware computes, then shaped to sound like a small piezo: weak below about 700 Hz and peaked near 3.2 kHz, so low notes come out thin and buzzy. That shaping is a model, not a measurement of a particular part. Durations shown are the arithmetic from the string; the firmware steps on a 1 kHz timer, so each note or rest can run up to 1 ms longer on the board.</li>
+<li>Active beeps: the pitch here is 2300 Hz, the datasheet figure for the 12 mm 5 V magnetic buzzer usually sold for flight controllers (2300 +/- 300 Hz; some parts are 2400 or 2700 Hz). The firmware has no say in it. The tone is not pure: the buzzer's own oscillator kicks the diaphragm with a pulse, so the page adds strong second and third harmonics, a slight pitch rise as each beep starts and a short ring-down. The harmonic mix is a model, not a recording of a particular part. The timing is from the source: 32 bits, 100 ms per bit, read left to right, 3.2 s in all.</li>
+<li>Absolute loudness is not modelled. <code>NTF_BUZZ_VOLUME</code> is taken as 100.</li>
 <li>Looping tunes (7 of the 32 in the table): if another tune cuts in, the looping one resumes 2 s after the interrupting tune started. Rows marked "loops" play here until you press Stop.</li>
 <li>Active patterns do not interrupt each other: once one starts, nothing else can start for 3.3 s, except the arming-refused beep. Rows marked "repeats" are re-issued every 3.3 s while their flag stays set.</li>
 <li>Several events share one sound. That is how the source is written, not a gap in this page.</li>
@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <script>
 (function(){
 'use strict';
-var DATA = {"tones":{"AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK":{"mml":"MFT200L4\u003c\u003c\u003cB#A#2","cont":false},"AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK":{"mml":"MFT100L4\u003eB#A#2P8B#A#2","cont":false},"AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK":{"mml":"MFT200L4\u003cB#","cont":false},"AP_NOTIFY_TONE_LOUD_NEU_FEEDBACK":{"mml":"MFT100L4\u003eB#","cont":false},"AP_NOTIFY_TONE_QUIET_POS_FEEDBACK":{"mml":"MFT200L4\u003cA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_POS_FEEDBACK":{"mml":"MFT100L4\u003eA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_READY_OR_FINISHED":{"mml":"MFT100L4\u003eG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED":{"mml":"MFT200L4\u003cG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED":{"mml":"MFT100L4\u003eA#A#A#A#","cont":false},"AP_NOTIFY_TONE_QUIET_ARMING_WARNING":{"mml":"MNT75L1O2G","cont":false},"AP_NOTIFY_TONE_LOUD_WP_COMPLETE":{"mml":"MFT200L8G\u003eC3","cont":false},"AP_NOTIFY_TONE_LOUD_LAND_WARNING_CTS":{"mml":"MBT200L2A-G-A-G-A-G-","cont":true},"AP_NOTIFY_TONE_LOUD_VEHICLE_LOST_CTS":{"mml":"MBT200\u003eA#1","cont":true},"AP_NOTIFY_TONE_LOUD_BATTERY_ALERT_CTS":{"mml":"MBP1T255\u003eA#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8","cont":true},"AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS":{"mml":"MBNT255\u003cC16P2","cont":true},"AP_NOTIFY_TONE_WAITING_FOR_THROW":{"mml":"MBNT90L4O2A#O3DFN0N0N0","cont":true},"AP_NOTIFY_TONE_LOUD_1":{"mml":"MFT100L8\u003eB","cont":false},"AP_NOTIFY_TONE_LOUD_2":{"mml":"MFT100L8\u003eBB","cont":false},"AP_NOTIFY_TONE_LOUD_3":{"mml":"MFT100L8\u003eBBB","cont":false},"AP_NOTIFY_TONE_LOUD_4":{"mml":"MFT100L8\u003eBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_5":{"mml":"MFT100L8\u003eBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_6":{"mml":"MFT100L8\u003eBBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_7":{"mml":"MFT100L8\u003eBBBBBBB","cont":false},"AP_NOTIFY_TONE_TUNING_START":{"mml":"MFT100L20\u003eC#D#","cont":false},"AP_NOTIFY_TONE_TUNING_SAVE":{"mml":"MFT100L10DBDB\u003e","cont":false},"AP_NOTIFY_TONE_TUNING_ERROR":{"mml":"MFT100L10\u003eBBBBBBBB","cont":false},"AP_NOTIFY_TONE_LEAK_DETECTED":{"mml":"MBT255L8\u003eA+AA-","cont":true},"AP_NOTIFY_TONE_QUIET_SHUTDOWN":{"mml":"MFMST200L32O3ceP32cdP32ceP32c\u003cc\u003ec\u003ccccP8L32\u003ec\u003ec\u003cP32\u003cc\u003cc","cont":false},"AP_NOTIFY_TONE_QUIET_NOT_READY_OR_NOT_FINISHED":{"mml":"MFT200L4\u003cB#4A#6G#6","cont":false},"AP_NOTIFY_TONE_STARTUP":{"mml":"MFT240L8O4aO5dcO4aO5dcO4aO5dcL16dcdcdcdc","cont":false},"AP_NOTIFY_TONE_NO_SDCARD":{"mml":"MNBGG","cont":false},"AP_NOTIFY_TONE_EKF_ALERT":{"mml":"MBP1T255\u003eA#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8","cont":true}},"patterns":{"SINGLE_BUZZ":"10000000000000000000000000000000","DOUBLE_BUZZ":"10100000000000000000000000000000","ARMING_BUZZ":"11111111111111111111111111111100","BARO_BUZZ":"10101010100000000000000000000000","EKF_BAD":"11101101010000000000000000000000","INIT_GYRO":"10010010010010010010000000000000","PRE_ARM_GOOD":"10101011111111110000000000000000"},"stepMs":100,"repeatMs":3300,"resumeMs":2000,"activeHz":3000};
+var DATA = {"tones":{"AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK":{"mml":"MFT200L4\u003c\u003c\u003cB#A#2","cont":false},"AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK":{"mml":"MFT100L4\u003eB#A#2P8B#A#2","cont":false},"AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK":{"mml":"MFT200L4\u003cB#","cont":false},"AP_NOTIFY_TONE_LOUD_NEU_FEEDBACK":{"mml":"MFT100L4\u003eB#","cont":false},"AP_NOTIFY_TONE_QUIET_POS_FEEDBACK":{"mml":"MFT200L4\u003cA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_POS_FEEDBACK":{"mml":"MFT100L4\u003eA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_READY_OR_FINISHED":{"mml":"MFT100L4\u003eG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED":{"mml":"MFT200L4\u003cG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED":{"mml":"MFT100L4\u003eA#A#A#A#","cont":false},"AP_NOTIFY_TONE_QUIET_ARMING_WARNING":{"mml":"MNT75L1O2G","cont":false},"AP_NOTIFY_TONE_LOUD_WP_COMPLETE":{"mml":"MFT200L8G\u003eC3","cont":false},"AP_NOTIFY_TONE_LOUD_LAND_WARNING_CTS":{"mml":"MBT200L2A-G-A-G-A-G-","cont":true},"AP_NOTIFY_TONE_LOUD_VEHICLE_LOST_CTS":{"mml":"MBT200\u003eA#1","cont":true},"AP_NOTIFY_TONE_LOUD_BATTERY_ALERT_CTS":{"mml":"MBP1T255\u003eA#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8","cont":true},"AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS":{"mml":"MBNT255\u003cC16P2","cont":true},"AP_NOTIFY_TONE_WAITING_FOR_THROW":{"mml":"MBNT90L4O2A#O3DFN0N0N0","cont":true},"AP_NOTIFY_TONE_LOUD_1":{"mml":"MFT100L8\u003eB","cont":false},"AP_NOTIFY_TONE_LOUD_2":{"mml":"MFT100L8\u003eBB","cont":false},"AP_NOTIFY_TONE_LOUD_3":{"mml":"MFT100L8\u003eBBB","cont":false},"AP_NOTIFY_TONE_LOUD_4":{"mml":"MFT100L8\u003eBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_5":{"mml":"MFT100L8\u003eBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_6":{"mml":"MFT100L8\u003eBBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_7":{"mml":"MFT100L8\u003eBBBBBBB","cont":false},"AP_NOTIFY_TONE_TUNING_START":{"mml":"MFT100L20\u003eC#D#","cont":false},"AP_NOTIFY_TONE_TUNING_SAVE":{"mml":"MFT100L10DBDB\u003e","cont":false},"AP_NOTIFY_TONE_TUNING_ERROR":{"mml":"MFT100L10\u003eBBBBBBBB","cont":false},"AP_NOTIFY_TONE_LEAK_DETECTED":{"mml":"MBT255L8\u003eA+AA-","cont":true},"AP_NOTIFY_TONE_QUIET_SHUTDOWN":{"mml":"MFMST200L32O3ceP32cdP32ceP32c\u003cc\u003ec\u003ccccP8L32\u003ec\u003ec\u003cP32\u003cc\u003cc","cont":false},"AP_NOTIFY_TONE_QUIET_NOT_READY_OR_NOT_FINISHED":{"mml":"MFT200L4\u003cB#4A#6G#6","cont":false},"AP_NOTIFY_TONE_STARTUP":{"mml":"MFT240L8O4aO5dcO4aO5dcO4aO5dcL16dcdcdcdc","cont":false},"AP_NOTIFY_TONE_NO_SDCARD":{"mml":"MNBGG","cont":false},"AP_NOTIFY_TONE_EKF_ALERT":{"mml":"MBP1T255\u003eA#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8","cont":true}},"patterns":{"SINGLE_BUZZ":"10000000000000000000000000000000","DOUBLE_BUZZ":"10100000000000000000000000000000","ARMING_BUZZ":"11111111111111111111111111111100","BARO_BUZZ":"10101010100000000000000000000000","EKF_BAD":"11101101010000000000000000000000","INIT_GYRO":"10010010010010010010000000000000","PRE_ARM_GOOD":"10101011111111110000000000000000"},"stepMs":100,"repeatMs":3300,"resumeMs":2000,"activeHz":2300};
 var RAMP = 0.003;          // gain ramp at each edge, seconds (click suppression)
 var LEVEL = 0.25;          // square waves are loud: headroom below full scale
 
@@ -216,8 +216,8 @@ function planPattern(bits, repeat){
     else i++;
   }
   var tl = {segs:segs, len:bits.length*step};
-  if (repeat) return {wave:'square', intro:{segs:[],len:0}, introLen:0, loop:tl, period:DATA.repeatMs/1000};
-  return {wave:'square', intro:tl, introLen:tl.len, loop:null, period:0};
+  if (repeat) return {wave:'buzz', intro:{segs:[],len:0}, introLen:0, loop:tl, period:DATA.repeatMs/1000};
+  return {wave:'buzz', intro:tl, introLen:tl.len, loop:null, period:0};
 }
 function planLen(p){ return p.loop ? Infinity : p.introLen; }
 
@@ -236,17 +236,54 @@ function segsBetween(plan, a, b){
   return out;
 }
 
+/* ---- transducer models (approximations, not measurements) ----
+   Active: magnetic self-drive buzzer. Its transistor oscillator kicks the diaphragm with a
+   one-sided pulse, so the sound has strong even and odd harmonics, not a pure tone. The pitch
+   starts a little low and settles as the oscillation builds, and the diaphragm rings down briefly.
+   Passive: the firmware's square wave heard through a small piezo, which is weak at low
+   frequencies and peaks around 3 kHz, so low notes come out thin and buzzy. */
+function buzzWave(ctx){
+  if (!ctx._buzzWave) {
+    var im = new Float32Array([0, 1, 0.60, 0.42, 0.24, 0.16, 0.09, 0.05]), re = new Float32Array(im.length);
+    ctx._buzzWave = ctx.createPeriodicWave(re, im);
+  }
+  return ctx._buzzWave;
+}
+function voiceIn(ctx, bus, kind){
+  if (!bus._v) bus._v = {};
+  if (bus._v[kind]) return bus._v[kind];
+  var out = ctx.createGain(), head;
+  if (kind === 'buzz') {
+    var pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = DATA.activeHz; pk.Q.value = 5; pk.gain.value = 6;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 9000; lp.Q.value = 0.7;
+    pk.connect(lp); lp.connect(out); out.gain.value = 0.9; head = pk;
+  } else {
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700; hp.Q.value = 0.7;
+    var res = ctx.createBiquadFilter(); res.type = 'peaking'; res.frequency.value = 3200; res.Q.value = 1.6; res.gain.value = 10;
+    var top = ctx.createBiquadFilter(); top.type = 'lowpass'; top.frequency.value = 10000; top.Q.value = 0.7;
+    hp.connect(res); res.connect(top); top.connect(out); out.gain.value = 0.55; head = hp;
+  }
+  out.connect(bus);
+  bus._v[kind] = head;
+  return head;
+}
+
 /* one oscillator per note, gated by its own gain node with short ramps; used live and offline */
 function scheduleWindow(ctx, bus, plan, t0, a, b, keep){
-  var segs = segsBetween(plan, a, b);
+  var segs = segsBetween(plan, a, b), buzz = plan.wave === 'buzz', dest = voiceIn(ctx, bus, buzz ? 'buzz' : 'piezo');
   segs.forEach(function(s){
-    var o = ctx.createOscillator(), g = ctx.createGain(), st = t0 + s.t, r = Math.min(RAMP, s.dur/4), v = s.vol*LEVEL;
-    o.type = plan.wave; o.frequency.value = s.freq;
+    var o = ctx.createOscillator(), g = ctx.createGain(), st = t0 + s.t, v = s.vol*LEVEL;
+    var att = Math.min(buzz ? 0.006 : RAMP, s.dur/4), rel = Math.min(buzz ? 0.008 : RAMP, s.dur/4);
+    if (buzz) {
+      o.setPeriodicWave(buzzWave(ctx));
+      o.frequency.setValueAtTime(s.freq*0.965, st);
+      o.frequency.exponentialRampToValueAtTime(s.freq, st + Math.min(0.03, s.dur/2));
+    } else { o.type = 'square'; o.frequency.value = s.freq; }
     g.gain.setValueAtTime(0, st);
-    g.gain.linearRampToValueAtTime(v, st + r);
-    g.gain.setValueAtTime(v, st + s.dur - r);
+    g.gain.linearRampToValueAtTime(v, st + att);
+    g.gain.setValueAtTime(v, st + s.dur - rel);
     g.gain.linearRampToValueAtTime(0, st + s.dur);
-    o.connect(g); g.connect(bus);
+    o.connect(g); g.connect(dest);
     o.start(st); o.stop(st + s.dur + 0.01);
     if (keep) keep.push(o);
   });
