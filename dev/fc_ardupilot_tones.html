@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArduPilot buzzer sounds: passive tunes vs active beeps</title>
+<meta name="gallery-title" content="ArduPilot buzzer sounds: passive tunes vs active beeps">
+<style>
+:root{--bg:#fbfbf9;--panel:#ffffff;--ink:#1c2024;--muted:#5b6470;--line:#d9dde2;--head:#eef1f4;--accent:#1f5fa8;--on-accent:#ffffff;
+--code:#eef1f4;--p-ink:#0f4a25;--p-bg:#e3f4e6;--a-ink:#7a4a00;--a-bg:#fdf0d0;--none:#8a1c1c;--live:#b3261e;--bit-off:#d9dde2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171a;--panel:#1b1f23;--ink:#e6e8eb;--muted:#a0a8b2;--line:#333a42;--head:#232930;--accent:#7fb2ee;--on-accent:#0d1115;
+--code:#262c33;--p-ink:#a8e6b8;--p-bg:#163822;--a-ink:#f3d58a;--a-bg:#44340f;--none:#f5b5b5;--live:#ff8a80;--bit-off:#333a42}}
+:root[data-theme="dark"]{--bg:#14171a;--panel:#1b1f23;--ink:#e6e8eb;--muted:#a0a8b2;--line:#333a42;--head:#232930;--accent:#7fb2ee;--on-accent:#0d1115;
+--code:#262c33;--p-ink:#a8e6b8;--p-bg:#163822;--a-ink:#f3d58a;--a-bg:#44340f;--none:#f5b5b5;--live:#ff8a80;--bit-off:#333a42}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.15rem;margin:30px 0 8px;padding-top:10px;border-top:2px solid var(--line)}
+p{margin:8px 0;max-width:90ch}
+ul{margin:8px 0;padding-left:22px;max-width:100ch}
+li{margin:4px 0}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 4px;border-radius:3px;font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+#themeBtn{flex:none;font-size:.85rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 4px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.bar label{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.bar input[type=range]{width:140px;accent-color:var(--accent)}
+#now{flex:1 1 180px;min-width:0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+#now.live{color:var(--live);font-weight:600}
+button.play,#stopAll,#customPlay{min-width:58px;padding:5px 12px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer}
+#stopAll{background:var(--panel);color:var(--ink);border-color:var(--line)}
+button.play.live{background:var(--live);border-color:var(--live)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rows{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.1fr);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>div{padding:9px 11px;min-width:0;border-right:1px solid var(--line)}
+.row>div:last-child{border-right:0}
+.row.head{background:var(--head);font-weight:600;font-size:.88rem;border-radius:6px 6px 0 0}
+.name{font-weight:600}
+.id,.src,.raw{display:block;font:0.78rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+.id{background:transparent;padding:0;color:var(--muted);margin-top:2px}
+.src{color:var(--muted);margin-top:6px}
+.raw{margin-top:2px;padding:3px 6px}
+.note,.then{font-size:.82rem;color:var(--muted);margin-top:5px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.stat{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.loop{font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:10px}
+.cell.p .loop{background:var(--p-bg);color:var(--p-ink)}
+.cell.a .loop{background:var(--a-bg);color:var(--a-ink)}
+.lab{display:none;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.nos{color:var(--none);font-size:.9rem}
+.strip{display:grid;grid-template-columns:repeat(32,1fr);gap:1px;height:9px;margin-top:5px;max-width:330px}
+.strip i{background:var(--bit-off);border-radius:1px}
+.strip i.on{background:var(--a-ink)}
+.custom{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.custom input{flex:1 1 260px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+#customStat{font-size:.85rem;color:var(--muted)}
+@media (max-width:720px){
+ body{font-size:14px}h1{font-size:1.25rem}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .row.head{display:none}
+ .row>div{border-right:0;padding:7px 10px}
+ .row>.cell{border-top:1px dashed var(--line)}
+ .lab{display:block}
+ .bar input[type=range]{width:110px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><h1>ArduPilot buzzer sounds: passive tunes vs active beeps</h1></div><button id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button></header>
+<p>A passive piezo is driven from a timer pin, so the firmware sets the pitch of every note and can play tunes. An active buzzer has its own oscillator and hangs off a plain on/off pin, so the firmware can only switch it: one fixed pitch, beep patterns only. To tell which a board has, open its <code>hwdef.dat</code>: a timer pin tagged <code>ALARM</code> means tunes, a GPIO line tagged <code>BUZZER</code> means beeps only. Example: the TBS Lucid H7 Wing has <code>PC2 BUZZER OUTPUT GPIO(32) LOW</code> and no ALARM pin, so it beeps and nothing more.</p>
+<p>Which boards have which: <a href="fc_ardupilot_list.html">ArduPilot autopilot list (connectors and buzzer tunes)</a>.</p>
+<p>Source: ArduPilot master, commit <code>5e0714da7e</code> (2026-12-11), read 2026-12-11. Tune strings and bit patterns below are copied from that source by script, not typed in. 50 events: 45 make a sound on a passive piezo, 9 on an active buzzer.</p>
+
+<div class="bar" role="group" aria-label="Playback">
+<label for="vol">Volume <input id="vol" type="range" min="0" max="100" value="50"></label>
+<button id="stopAll" type="button">Stop</button>
+<span id="now" role="status" aria-live="polite">Idle. Sound starts only when you press a Play button.</span>
+</div>
+
+<section class="grp"><h2>Boot</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Just booted, storage found</div><code class="id">AP_ToneAlarm::init()</code><div class="note">Buzzer::init() makes no sound.</div></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="1" data-tone="AP_NOTIFY_TONE_STARTUP" aria-label="Play passive tune: Just booted, storage found">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_STARTUP</span><code class="raw">MFT240L8O4aO5dcO4aO5dcO4aO5dcL16dcdcdcdc</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Just booted, no SD card</div><code class="id">AP_ToneAlarm::init(), storage directory missing</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="2" data-tone="AP_NOTIFY_TONE_NO_SDCARD" aria-label="Play passive tune: Just booted, no SD card">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_NO_SDCARD</span><code class="raw">MNBGG</code><div class="note">Played instead of the startup tune.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Gyro calibration finished at startup</div><code class="id">flags.gyro_calibrated changes</code><div class="note">First sound an active buzzer makes after power-up.</div></div><div class="cell p none"><span class="lab">Passive</span><div class="nos">No sound on a passive piezo</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="3" data-pat="INIT_GYRO" aria-label="Play active pattern: Gyro calibration finished at startup">Play</button><span class="stat" data-stat></span></div><span class="src">INIT_GYRO</span><code class="raw bits">10010010010010010010000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div><div class="row"><div class="ev"><div class="name">Ready to arm: pre-arm checks now pass</div><code class="id">flags.pre_arm_check 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="4" data-tone="AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED" aria-label="Play passive tune: Ready to arm: pre-arm checks now pass">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED</span><code class="raw">MFT200L4&lt;G#6A#6B#4</code></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="4" data-pat="PRE_ARM_GOOD" aria-label="Play active pattern: Ready to arm: pre-arm checks now pass">Play</button><span class="stat" data-stat></span></div><span class="src">PRE_ARM_GOOD</span><code class="raw bits">10101011111111110000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><div class="note">Once per boot: the driver never clears its own flag.</div></div></div><div class="row"><div class="ev"><div class="name">Pre-arm checks stop passing</div><code class="id">flags.pre_arm_check 1 to 0</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="5" data-tone="AP_NOTIFY_TONE_QUIET_NOT_READY_OR_NOT_FINISHED" aria-label="Play passive tune: Pre-arm checks stop passing">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NOT_READY_OR_NOT_FINISHED</span><code class="raw">MFT200L4&lt;B#4A#6G#6</code><div class="note">Only if the ready tune has already played.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Arming</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Armed</div><code class="id">flags.armed 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="6" data-tone="AP_NOTIFY_TONE_QUIET_ARMING_WARNING" aria-label="Play passive tune: Armed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_ARMING_WARNING</span><code class="raw">MNT75L1O2G</code></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="6" data-pat="ARMING_BUZZ" aria-label="Play active pattern: Armed">Play</button><span class="stat" data-stat></span></div><span class="src">ARMING_BUZZ</span><code class="raw bits">11111111111111111111111111111100</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div></div><div class="row"><div class="ev"><div class="name">Disarmed</div><code class="id">flags.armed 1 to 0</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="7" data-tone="AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK" aria-label="Play passive tune: Disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK</span><code class="raw">MFT200L4&lt;B#</code><div class="note">Also ends any looping tone, unless a leak is flagged.</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="7" data-pat="SINGLE_BUZZ" aria-label="Play active pattern: Disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">SINGLE_BUZZ</span><code class="raw bits">10000000000000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div><div class="row"><div class="ev"><div class="name">Arming refused</div><code class="id">events.arming_failed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="8" data-tone="AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK" aria-label="Play passive tune: Arming refused">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK</span><code class="raw">MFT200L4&lt;&lt;&lt;B#A#2</code></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="8" data-pat="SINGLE_BUZZ" aria-label="Play active pattern: Arming refused">Play</button><span class="stat" data-stat></span></div><span class="src">SINGLE_BUZZ</span><code class="raw bits">10000000000000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><div class="note">The only pattern allowed to cut into one that is still playing.</div></div></div></div></section>
+<section class="grp"><h2>Failsafes</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Battery failsafe</div><code class="id">flags.failsafe_battery 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="9" data-tone="AP_NOTIFY_TONE_LOUD_BATTERY_ALERT_CTS" aria-label="Play passive tune: Battery failsafe">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_BATTERY_ALERT_CTS</span><code class="raw">MBP1T255&gt;A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8</code><div class="note">Loops. Nothing stops it when the failsafe clears; stop_cont_tone() runs on disarm.</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="9" data-pat="SINGLE_BUZZ" data-repeat="1" aria-label="Play active pattern: Battery failsafe">Play</button><span class="loop">repeats</span><span class="stat" data-stat></span></div><span class="src">SINGLE_BUZZ</span><code class="raw bits">10000000000000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><div class="note">Re-issued every 3.3 s while the flag is set.</div></div></div><div class="row"><div class="ev"><div class="name">Radio or GCS failsafe starts, disarmed</div><code class="id">flags.failsafe_radio / flags.failsafe_gcs 0 to 1, not armed</code><div class="note">Armed: no tone from this flag; see the next row.</div></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="10" data-tone="AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK" aria-label="Play passive tune: Radio or GCS failsafe starts, disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK</span><code class="raw">MFT200L4&lt;&lt;&lt;B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Failsafe forces a flight mode change</div><code class="id">events.failsafe_mode_change</code><div class="note">This is what an armed radio or GCS failsafe sounds like.</div></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="11" data-tone="AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED" aria-label="Play passive tune: Failsafe forces a flight mode change">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED</span><code class="raw">MFT100L4&gt;A#A#A#A#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Radio or GCS failsafe clears, armed</div><code class="id">flags.failsafe_radio / flags.failsafe_gcs 1 to 0, armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="12" data-tone="AP_NOTIFY_TONE_LOUD_POS_FEEDBACK" aria-label="Play passive tune: Radio or GCS failsafe clears, armed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_POS_FEEDBACK</span><code class="raw">MFT100L4&gt;A#B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Radio or GCS failsafe clears, disarmed</div><code class="id">flags.failsafe_radio / flags.failsafe_gcs 1 to 0, not armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="13" data-tone="AP_NOTIFY_TONE_QUIET_POS_FEEDBACK" aria-label="Play passive tune: Radio or GCS failsafe clears, disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_POS_FEEDBACK</span><code class="raw">MFT200L4&lt;A#B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Parachute release</div><code class="id">flags.parachute_release 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="14" data-tone="AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED" aria-label="Play passive tune: Parachute release">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED</span><code class="raw">MFT100L4&gt;A#A#A#A#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Leak detected (submarine)</div><code class="id">flags.leak_detected 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="15" data-tone="AP_NOTIFY_TONE_LEAK_DETECTED" aria-label="Play passive tune: Leak detected (submarine)">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LEAK_DETECTED</span><code class="raw">MBT255L8&gt;A+AA-</code><div class="note">Loops until the flag clears. Disarming does not stop it.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>GPS and EKF</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">EKF failsafe</div><code class="id">flags.failsafe_ekf 0 to 1</code><div class="note">The active driver watches a different flag; see the next row.</div></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="16" data-tone="AP_NOTIFY_TONE_EKF_ALERT" aria-label="Play passive tune: EKF failsafe">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_EKF_ALERT</span><code class="raw">MBP1T255&gt;A#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8</code><div class="note">Loops. Nothing stops it when the failsafe clears; stop_cont_tone() runs on disarm.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">EKF reports a bad position</div><code class="id">flags.ekf_bad 0 to 1</code></div><div class="cell p none"><span class="lab">Passive</span><div class="nos">No sound on a passive piezo</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="17" data-pat="EKF_BAD" aria-label="Play active pattern: EKF reports a bad position">Play</button><span class="stat" data-stat></span></div><span class="src">EKF_BAD</span><code class="raw bits">11101101010000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div><div class="row"><div class="ev"><div class="name">GPS fix gained or lost</div><code class="id">flags.gps_status</code><div class="note">Neither driver reads this flag. GPS state is shown on the LEDs only.</div></div><div class="cell p none"><span class="lab">Passive</span><div class="nos">No sound on a passive piezo</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">GPS glitch</div><code class="id">flags.gps_glitching</code><div class="note">Neither driver reads this flag.</div></div><div class="cell p none"><span class="lab">Passive</span><div class="nos">No sound on a passive piezo</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Flight mode</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Mode change accepted, armed</div><code class="id">events.user_mode_change, armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="20" data-tone="AP_NOTIFY_TONE_LOUD_NEU_FEEDBACK" aria-label="Play passive tune: Mode change accepted, armed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_NEU_FEEDBACK</span><code class="raw">MFT100L4&gt;B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Mode change accepted, disarmed</div><code class="id">events.user_mode_change, not armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="21" data-tone="AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK" aria-label="Play passive tune: Mode change accepted, disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK</span><code class="raw">MFT200L4&lt;B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Mode change refused, armed</div><code class="id">events.user_mode_change_failed, armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="22" data-tone="AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK" aria-label="Play passive tune: Mode change refused, armed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK</span><code class="raw">MFT100L4&gt;B#A#2P8B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Mode change refused, disarmed</div><code class="id">events.user_mode_change_failed, not armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="23" data-tone="AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK" aria-label="Play passive tune: Mode change refused, disarmed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK</span><code class="raw">MFT200L4&lt;&lt;&lt;B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Mission and tuning</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Waypoint reached</div><code class="id">events.waypoint_complete</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="24" data-tone="AP_NOTIFY_TONE_LOUD_WP_COMPLETE" aria-label="Play passive tune: Waypoint reached">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_WP_COMPLETE</span><code class="raw">MFT200L8G&gt;C3</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Mission complete or autotune complete</div><code class="id">events.mission_complete / events.autotune_complete, armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="25" data-tone="AP_NOTIFY_TONE_LOUD_READY_OR_FINISHED" aria-label="Play passive tune: Mission complete or autotune complete">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_READY_OR_FINISHED</span><code class="raw">MFT100L4&gt;G#6A#6B#4</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Autotune failed</div><code class="id">events.autotune_failed, armed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="26" data-tone="AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK" aria-label="Play passive tune: Autotune failed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK</span><code class="raw">MFT100L4&gt;B#A#2P8B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning started</div><code class="id">events.tune_started</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="27" data-tone="AP_NOTIFY_TONE_TUNING_START" aria-label="Play passive tune: In-flight tuning started">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_TUNING_START</span><code class="raw">MFT100L20&gt;C#D#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 1 of the set</div><code class="id">events.tune_next = 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="28" data-tone="AP_NOTIFY_TONE_LOUD_1" aria-label="Play passive tune: In-flight tuning: parameter 1 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_1</span><code class="raw">MFT100L8&gt;B</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 2 of the set</div><code class="id">events.tune_next = 2</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="29" data-tone="AP_NOTIFY_TONE_LOUD_2" aria-label="Play passive tune: In-flight tuning: parameter 2 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_2</span><code class="raw">MFT100L8&gt;BB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 3 of the set</div><code class="id">events.tune_next = 3</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="30" data-tone="AP_NOTIFY_TONE_LOUD_3" aria-label="Play passive tune: In-flight tuning: parameter 3 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_3</span><code class="raw">MFT100L8&gt;BBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 4 of the set</div><code class="id">events.tune_next = 4</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="31" data-tone="AP_NOTIFY_TONE_LOUD_4" aria-label="Play passive tune: In-flight tuning: parameter 4 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_4</span><code class="raw">MFT100L8&gt;BBBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 5 of the set</div><code class="id">events.tune_next = 5</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="32" data-tone="AP_NOTIFY_TONE_LOUD_5" aria-label="Play passive tune: In-flight tuning: parameter 5 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_5</span><code class="raw">MFT100L8&gt;BBBBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 6 of the set</div><code class="id">events.tune_next = 6</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="33" data-tone="AP_NOTIFY_TONE_LOUD_6" aria-label="Play passive tune: In-flight tuning: parameter 6 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_6</span><code class="raw">MFT100L8&gt;BBBBBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning: parameter 7 of the set</div><code class="id">events.tune_next = 7</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="34" data-tone="AP_NOTIFY_TONE_LOUD_7" aria-label="Play passive tune: In-flight tuning: parameter 7 of the set">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_7</span><code class="raw">MFT100L8&gt;BBBBBBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning saved</div><code class="id">events.tune_save</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="35" data-tone="AP_NOTIFY_TONE_TUNING_SAVE" aria-label="Play passive tune: In-flight tuning saved">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_TUNING_SAVE</span><code class="raw">MFT100L10DBDB&gt;</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">In-flight tuning error</div><code class="id">events.tune_error</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="36" data-tone="AP_NOTIFY_TONE_TUNING_ERROR" aria-label="Play passive tune: In-flight tuning error">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_TUNING_ERROR</span><code class="raw">MFT100L10&gt;BBBBBBBB</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Calibration</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Compass calibration request accepted</div><code class="id">events.initiated_compass_cal</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="37" data-tone="AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK" aria-label="Play passive tune: Compass calibration request accepted">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK</span><code class="raw">MFT200L4&lt;B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Compass calibration running</div><code class="id">flags.compass_cal_running 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="38" data-tone="AP_NOTIFY_TONE_QUIET_POS_FEEDBACK" data-then="AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS" aria-label="Play passive tune: Compass calibration running">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_POS_FEEDBACK</span><code class="raw">MFT200L4&lt;A#B#</code><div class="then">then, 2 s after the start, looping:</div><span class="src">AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS</span><code class="raw">MBNT255&lt;C16P2</code><div class="note">The looping tone is requested first, cut off at once by the feedback tone, and resumed 2 s later. It loops until calibration ends. No other tones play meanwhile.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Compass calibration saved</div><code class="id">events.compass_cal_saved</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="39" data-tone="AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED" aria-label="Play passive tune: Compass calibration saved">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED</span><code class="raw">MFT200L4&lt;G#6A#6B#4</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Compass calibration failed</div><code class="id">events.compass_cal_failed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="40" data-tone="AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK" aria-label="Play passive tune: Compass calibration failed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK</span><code class="raw">MFT200L4&lt;&lt;&lt;B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Compass calibration cancelled</div><code class="id">events.compass_cal_canceled</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="41" data-tone="AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK" aria-label="Play passive tune: Compass calibration cancelled">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK</span><code class="raw">MFT200L4&lt;B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Temperature calibration started</div><code class="id">events.initiated_temp_cal</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="42" data-tone="AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK" aria-label="Play passive tune: Temperature calibration started">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK</span><code class="raw">MFT200L4&lt;B#</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Temperature calibration running</div><code class="id">flags.temp_cal_running 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="43" data-tone="AP_NOTIFY_TONE_QUIET_POS_FEEDBACK" data-then="AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS" aria-label="Play passive tune: Temperature calibration running">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_POS_FEEDBACK</span><code class="raw">MFT200L4&lt;A#B#</code><div class="then">then, 2 s after the start, looping:</div><span class="src">AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS</span><code class="raw">MBNT255&lt;C16P2</code><div class="note">Same sequence as compass calibration.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Temperature calibration saved</div><code class="id">events.temp_cal_saved</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="44" data-tone="AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED" aria-label="Play passive tune: Temperature calibration saved">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED</span><code class="raw">MFT200L4&lt;G#6A#6B#4</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Temperature calibration failed</div><code class="id">events.temp_cal_failed</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="45" data-tone="AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK" aria-label="Play passive tune: Temperature calibration failed">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK</span><code class="raw">MFT200L4&lt;&lt;&lt;B#A#2</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Lost vehicle, throw, shutdown</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Lost-vehicle alarm</div><code class="id">flags.vehicle_lost</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="46" data-tone="AP_NOTIFY_TONE_LOUD_VEHICLE_LOST_CTS" aria-label="Play passive tune: Lost-vehicle alarm">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_VEHICLE_LOST_CTS</span><code class="raw">MBT200&gt;A#1</code><div class="note">Loops until the flag clears.</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="46" data-pat="DOUBLE_BUZZ" data-repeat="1" aria-label="Play active pattern: Lost-vehicle alarm">Play</button><span class="loop">repeats</span><span class="stat" data-stat></span></div><span class="src">DOUBLE_BUZZ</span><code class="raw bits">10100000000000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><div class="note">Re-issued every 3.3 s while the flag is set.</div></div></div><div class="row"><div class="ev"><div class="name">Waiting for a throw launch</div><code class="id">flags.waiting_for_throw 0 to 1</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="47" data-tone="AP_NOTIFY_TONE_WAITING_FOR_THROW" aria-label="Play passive tune: Waiting for a throw launch">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_WAITING_FOR_THROW</span><code class="raw">MBNT90L4O2A#O3DFN0N0N0</code><div class="note">Loops until the flag clears.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Shutdown (smart battery powering off)</div><code class="id">flags.powering_off</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="48" data-tone="AP_NOTIFY_TONE_QUIET_SHUTDOWN" aria-label="Play passive tune: Shutdown (smart battery powering off)">Play</button><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_QUIET_SHUTDOWN</span><code class="raw">MFMST200L32O3ceP32cdP32ceP32c&lt;c&gt;c&lt;cccP8L32&gt;c&gt;c&lt;P32&lt;c&lt;c</code></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div></div></section>
+<section class="grp"><h2>Defined in the source, not triggered</h2><div class="rows"><div class="row head" aria-hidden="true"><div>Event</div><div>Passive piezo (ALARM pin): tune</div><div>Active buzzer (BUZZER pin): beeps</div></div><div class="row"><div class="ev"><div class="name">Landing warning</div><code class="id">no reference in ToneAlarm.cpp</code></div><div class="cell p"><span class="lab">Passive</span><div class="ctl"><button type="button" class="play" data-kind="p" data-row="49" data-tone="AP_NOTIFY_TONE_LOUD_LAND_WARNING_CTS" aria-label="Play passive tune: Landing warning">Play</button><span class="loop">loops</span><span class="stat" data-stat></span></div><span class="src">AP_NOTIFY_TONE_LOUD_LAND_WARNING_CTS</span><code class="raw">MBT200L2A-G-A-G-A-G-</code><div class="note">In the table, marked looping, never requested by the driver.</div></div><div class="cell a none"><span class="lab">Active</span><div class="nos">No sound on an active buzzer</div></div></div><div class="row"><div class="ev"><div class="name">Barometer buzz</div><code class="id">no reference in Buzzer.cpp</code></div><div class="cell p none"><span class="lab">Passive</span><div class="nos">No sound on a passive piezo</div></div><div class="cell a"><span class="lab">Active</span><div class="ctl"><button type="button" class="play" data-kind="a" data-row="50" data-pat="BARO_BUZZ" aria-label="Play active pattern: Barometer buzz">Play</button><span class="stat" data-stat></span></div><span class="src">BARO_BUZZ</span><code class="raw bits">10101010100000000000000000000000</code><div class="strip" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div><div class="note">In the header, never requested by the driver.</div></div></div></div></section>
+
+<section><h2>Try a tune string</h2>
+<p>A ground station can send any tune string to a passive piezo with the MAVLink <code>PLAY_TUNE</code> message (<code>AP_Notify::handle_play_tune</code>). An active buzzer ignores it. Edit the string and press Play; it runs through the same parser as the rows above.</p>
+<div class="custom"><input id="customMml" type="text" value="MFT240L8O4aO5dcO4aO5dc" spellcheck="false" autocomplete="off" aria-label="Tune string"><button id="customPlay" type="button">Play</button><span id="customStat" role="status"></span></div>
+</section>
+
+<section><h2>How to read this page, and its limits</h2>
+<ul>
+<li>Source files: <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/ToneAlarm.cpp" target="_blank" rel="noopener">ToneAlarm.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/ToneAlarm.h" target="_blank" rel="noopener">ToneAlarm.h</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/MMLPlayer.cpp" target="_blank" rel="noopener">MMLPlayer.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/MMLPlayer.h" target="_blank" rel="noopener">MMLPlayer.h</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/Buzzer.cpp" target="_blank" rel="noopener">Buzzer.cpp</a>, <a href="https://github.com/ArduPilot/ardupilot/blob/5e0714da7e4412cfc6b2333963697df169b90634/libraries/AP_Notify/Buzzer.h" target="_blank" rel="noopener">Buzzer.h</a>. Flag and event names are from <code>AP_Notify.h</code> at the same commit.</li>
+<li>Passive tunes: the page's player is a port of <code>MMLPlayer::next_action()</code> (tempo, default length, octave, <code>&lt;</code> <code>&gt;</code>, dots, rests, <code>MN</code>/<code>ML</code>/<code>MS</code>, <code>MF</code>/<code>MB</code>, sharps and flats, <code>V</code>). Each note is a square wave at the frequency the firmware computes. Durations shown are the arithmetic from the string; the firmware steps on a 1 kHz timer, so each note or rest can run up to 1 ms longer on the board.</li>
+<li>Active beeps: the pitch here is 3000 Hz. That is an assumption. A self-drive buzzer sounds at whatever its own oscillator is built for, commonly somewhere between 2.7 and 4 kHz, and the firmware has no say in it. The timing is from the source: 32 bits, 100 ms per bit, read left to right, 3.2 s in all.</li>
+<li>Loudness is not modelled. A real piezo is much louder near its resonance than away from it, so quiet-looking low notes can be nearly inaudible on the bench. <code>NTF_BUZZ_VOLUME</code> is taken as 100.</li>
+<li>Looping tunes (7 of the 32 in the table): if another tune cuts in, the looping one resumes 2 s after the interrupting tune started. Rows marked "loops" play here until you press Stop.</li>
+<li>Active patterns do not interrupt each other: once one starts, nothing else can start for 3.3 s, except the arming-refused beep. Rows marked "repeats" are re-issued every 3.3 s while their flag stays set.</li>
+<li>Several events share one sound. That is how the source is written, not a gap in this page.</li>
+<li>Not covered: DroneCAN buzzers (the tune player also sends each note to them as a beep command) and DShot motor beeps. What you hear there depends on the CAN device or the ESC.</li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var DATA = {"tones":{"AP_NOTIFY_TONE_QUIET_NEG_FEEDBACK":{"mml":"MFT200L4\u003c\u003c\u003cB#A#2","cont":false},"AP_NOTIFY_TONE_LOUD_NEG_FEEDBACK":{"mml":"MFT100L4\u003eB#A#2P8B#A#2","cont":false},"AP_NOTIFY_TONE_QUIET_NEU_FEEDBACK":{"mml":"MFT200L4\u003cB#","cont":false},"AP_NOTIFY_TONE_LOUD_NEU_FEEDBACK":{"mml":"MFT100L4\u003eB#","cont":false},"AP_NOTIFY_TONE_QUIET_POS_FEEDBACK":{"mml":"MFT200L4\u003cA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_POS_FEEDBACK":{"mml":"MFT100L4\u003eA#B#","cont":false},"AP_NOTIFY_TONE_LOUD_READY_OR_FINISHED":{"mml":"MFT100L4\u003eG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_QUIET_READY_OR_FINISHED":{"mml":"MFT200L4\u003cG#6A#6B#4","cont":false},"AP_NOTIFY_TONE_LOUD_ATTENTION_NEEDED":{"mml":"MFT100L4\u003eA#A#A#A#","cont":false},"AP_NOTIFY_TONE_QUIET_ARMING_WARNING":{"mml":"MNT75L1O2G","cont":false},"AP_NOTIFY_TONE_LOUD_WP_COMPLETE":{"mml":"MFT200L8G\u003eC3","cont":false},"AP_NOTIFY_TONE_LOUD_LAND_WARNING_CTS":{"mml":"MBT200L2A-G-A-G-A-G-","cont":true},"AP_NOTIFY_TONE_LOUD_VEHICLE_LOST_CTS":{"mml":"MBT200\u003eA#1","cont":true},"AP_NOTIFY_TONE_LOUD_BATTERY_ALERT_CTS":{"mml":"MBP1T255\u003eA#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8A#8","cont":true},"AP_NOTIFY_TONE_QUIET_CALIBRATING_CTS":{"mml":"MBNT255\u003cC16P2","cont":true},"AP_NOTIFY_TONE_WAITING_FOR_THROW":{"mml":"MBNT90L4O2A#O3DFN0N0N0","cont":true},"AP_NOTIFY_TONE_LOUD_1":{"mml":"MFT100L8\u003eB","cont":false},"AP_NOTIFY_TONE_LOUD_2":{"mml":"MFT100L8\u003eBB","cont":false},"AP_NOTIFY_TONE_LOUD_3":{"mml":"MFT100L8\u003eBBB","cont":false},"AP_NOTIFY_TONE_LOUD_4":{"mml":"MFT100L8\u003eBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_5":{"mml":"MFT100L8\u003eBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_6":{"mml":"MFT100L8\u003eBBBBBB","cont":false},"AP_NOTIFY_TONE_LOUD_7":{"mml":"MFT100L8\u003eBBBBBBB","cont":false},"AP_NOTIFY_TONE_TUNING_START":{"mml":"MFT100L20\u003eC#D#","cont":false},"AP_NOTIFY_TONE_TUNING_SAVE":{"mml":"MFT100L10DBDB\u003e","cont":false},"AP_NOTIFY_TONE_TUNING_ERROR":{"mml":"MFT100L10\u003eBBBBBBBB","cont":false},"AP_NOTIFY_TONE_LEAK_DETECTED":{"mml":"MBT255L8\u003eA+AA-","cont":true},"AP_NOTIFY_TONE_QUIET_SHUTDOWN":{"mml":"MFMST200L32O3ceP32cdP32ceP32c\u003cc\u003ec\u003ccccP8L32\u003ec\u003ec\u003cP32\u003cc\u003cc","cont":false},"AP_NOTIFY_TONE_QUIET_NOT_READY_OR_NOT_FINISHED":{"mml":"MFT200L4\u003cB#4A#6G#6","cont":false},"AP_NOTIFY_TONE_STARTUP":{"mml":"MFT240L8O4aO5dcO4aO5dcO4aO5dcL16dcdcdcdc","cont":false},"AP_NOTIFY_TONE_NO_SDCARD":{"mml":"MNBGG","cont":false},"AP_NOTIFY_TONE_EKF_ALERT":{"mml":"MBP1T255\u003eA#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8P8A#8A#8A#8A#8","cont":true}},"patterns":{"SINGLE_BUZZ":"10000000000000000000000000000000","DOUBLE_BUZZ":"10100000000000000000000000000000","ARMING_BUZZ":"11111111111111111111111111111100","BARO_BUZZ":"10101010100000000000000000000000","EKF_BAD":"11101101010000000000000000000000","INIT_GYRO":"10010010010010010010000000000000","PRE_ARM_GOOD":"10101011111111110000000000000000"},"stepMs":100,"repeatMs":3300,"resumeMs":2000,"activeHz":3000};
+var RAMP = 0.003;          // gain ramp at each edge, seconds (click suppression)
+var LEVEL = 0.25;          // square waves are loud: headroom below full scale
+
+/* ---- MML parser: port of MMLPlayer::prepare_to_play_string() and MMLPlayer::next_action() ----
+   One pass over the string from the reset state. Returns the actions in order
+   (note or rest, each with a duration in seconds) and whether the string ends with repeat set (MB). */
+function mmlParse(str){
+  var s = String(str), next = 0;
+  var tempo = 120, defLen = 4, mode = 0 /*0 normal, 1 legato, 2 staccato*/, octave = 4, volume = 255, silence = 0, repeat = false;
+  var acts = [], err = null, NOTE_TAB = [9,11,0,2,4,5,7];
+  function nextChar(){ while (next < s.length && /\s/.test(s.charAt(next))) next++; return next < s.length ? s.charAt(next).toUpperCase() : '\0'; }
+  function isDigit(c){ return c >= '0' && c <= '9'; }
+  function nextNumber(){ var ret = 0; while (isDigit(nextChar())) { ret = Math.min(ret*10 + (nextChar().charCodeAt(0) - 48), 65535); next++; } return ret; }
+  function nextDots(){ var n = 0; while (nextChar() === '.') { n++; next++; } return n; }
+  function restDuration(len, dots){ var whole = 240/tempo; if (len === 0) len = 1; var p = whole/len, ext = p*0.5; while (dots--) { p += ext; ext *= 0.5; } return p; }
+  function stop(why){ err = why; }
+  var guard = 0;
+  outer: while (guard++ < 5000) {
+    if (silence > 0) { acts.push({rest:true, dur:silence}); silence = 0; continue; }
+    var note = 0, noteLength = 0;
+    while (note === 0) {
+      var c = nextChar();
+      if (c === '\0') break outer;            // end of string: repeat or stop, decided by the caller
+      next++;
+      switch (c) {
+      case 'V': volume = Math.min(nextNumber(), 255); break;
+      case 'L': defLen = nextNumber(); if (defLen === 0) { stop('L0'); break outer; } break;
+      case 'O': octave = Math.min(nextNumber(), 6); break;
+      case '<': if (octave > 0) octave--; break;
+      case '>': if (octave < 6) octave++; break;
+      case 'M':
+        c = nextChar();
+        if (c === '\0') { stop('M at end'); break outer; }
+        next++;
+        if (c === 'N') mode = 0; else if (c === 'L') mode = 1; else if (c === 'S') mode = 2;
+        else if (c === 'F') repeat = false; else if (c === 'B') repeat = true;
+        else { stop('bad M' + c); break outer; }
+        break;
+      case 'R': case 'P':
+        var num = nextNumber(), d0 = nextDots();
+        acts.push({rest:true, dur:restDuration(num, d0)});
+        continue outer;
+      case 'T':
+        var t = nextNumber();
+        if (t < 32 || t > 255) { stop('tempo ' + t); break outer; }
+        tempo = t; break;
+      case 'N':
+        note = nextNumber(); noteLength = defLen;
+        if (note > 84) { stop('N' + note); break outer; }
+        if (note === 0) { var d1 = nextDots(); acts.push({rest:true, dur:restDuration(defLen, d1)}); continue outer; }
+        break;
+      case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': case 'G':
+        note = NOTE_TAB[c.charCodeAt(0) - 65] + octave*12 + 1;
+        c = nextChar();
+        if (c === '#' || c === '+') { if (note < 84) note++; next++; }
+        else if (c === '-') { if (note > 1) note--; next++; }
+        noteLength = nextNumber();
+        if (noteLength === 0) noteLength = defLen;
+        break;
+      default: stop('bad char ' + c); break outer;
+      }
+    }
+    if (tempo === 0 || noteLength === 0) { stop('div0'); break; }
+    var period = 240/tempo/noteLength;
+    silence = mode === 0 ? period/8 : mode === 2 ? period/4 : 0;
+    period -= silence;
+    var ext = period*0.5, dots = nextDots();
+    while (dots--) { period += ext; ext *= 0.5; }
+    var freq = 880*Math.exp(Math.log(2)*(note - 46)/12);
+    freq = Math.min(22000, Math.max(10, freq));
+    acts.push({rest:false, dur:period, freq:freq, vol:Math.min(1, Math.max(0, volume/255)), note:note});
+  }
+  return {acts:acts, repeat:!err && repeat, err:err};
+}
+
+/* actions -> segments on a timeline: {segs:[{t,dur,freq,vol}], len} */
+function timeline(acts){
+  var t = 0, segs = [];
+  acts.forEach(function(a){ if (!a.rest) segs.push({t:t, dur:a.dur, freq:a.freq, vol:a.vol}); t += a.dur; });
+  return {segs:segs, len:t};
+}
+
+/* A plan is what both buzzer types reduce to: an intro played once, then optionally a loop.
+   {wave, intro:{segs,len}, introLen, loop:{segs,len}|null, period} ; total length is Infinity when it loops. */
+function planTune(mml, thenMml){
+  var a = mmlParse(mml), ta = timeline(a.acts);
+  if (thenMml) {
+    var b = timeline(mmlParse(thenMml).acts);
+    return {wave:'square', intro:ta, introLen:Math.max(ta.len, DATA.resumeMs/1000), loop:b, period:b.len, parsed:a};
+  }
+  if (a.repeat && ta.len > 0) return {wave:'square', intro:{segs:[],len:0}, introLen:0, loop:ta, period:ta.len, parsed:a};
+  return {wave:'square', intro:ta, introLen:ta.len, loop:null, period:0, parsed:a};
+}
+function planPattern(bits, repeat){
+  var step = DATA.stepMs/1000, segs = [], i = 0;
+  while (i < bits.length) {
+    if (bits.charAt(i) === '1') { var j = i; while (j < bits.length && bits.charAt(j) === '1') j++; segs.push({t:i*step, dur:(j-i)*step, freq:DATA.activeHz, vol:1}); i = j; }
+    else i++;
+  }
+  var tl = {segs:segs, len:bits.length*step};
+  if (repeat) return {wave:'square', intro:{segs:[],len:0}, introLen:0, loop:tl, period:DATA.repeatMs/1000};
+  return {wave:'square', intro:tl, introLen:tl.len, loop:null, period:0};
+}
+function planLen(p){ return p.loop ? Infinity : p.introLen; }
+
+/* every segment of the plan that starts in [a,b) seconds after the plan's start */
+function segsBetween(plan, a, b){
+  var out = [];
+  plan.intro.segs.forEach(function(s){ if (s.t >= a && s.t < b) out.push(s); });
+  if (plan.loop && plan.period > 0 && b > plan.introLen) {
+    var k = Math.max(0, Math.floor((a - plan.introLen)/plan.period));
+    for (;; k++) {
+      var base = plan.introLen + k*plan.period;
+      if (base >= b) break;
+      plan.loop.segs.forEach(function(s){ var t = base + s.t; if (t >= a && t < b) out.push({t:t, dur:s.dur, freq:s.freq, vol:s.vol}); });
+    }
+  }
+  return out;
+}
+
+/* one oscillator per note, gated by its own gain node with short ramps; used live and offline */
+function scheduleWindow(ctx, bus, plan, t0, a, b, keep){
+  var segs = segsBetween(plan, a, b);
+  segs.forEach(function(s){
+    var o = ctx.createOscillator(), g = ctx.createGain(), st = t0 + s.t, r = Math.min(RAMP, s.dur/4), v = s.vol*LEVEL;
+    o.type = plan.wave; o.frequency.value = s.freq;
+    g.gain.setValueAtTime(0, st);
+    g.gain.linearRampToValueAtTime(v, st + r);
+    g.gain.setValueAtTime(v, st + s.dur - r);
+    g.gain.linearRampToValueAtTime(0, st + s.dur);
+    o.connect(g); g.connect(bus);
+    o.start(st); o.stop(st + s.dur + 0.01);
+    if (keep) keep.push(o);
+  });
+  return segs.length;
+}
+
+/* ---- live playback ---- */
+var ctx = null, master = null, cur = null, scheduledCount = 0;
+var volEl = document.getElementById('vol'), nowEl = document.getElementById('now');
+function volGain(){ var v = Number(volEl.value)/100; return v*v; }
+function ensureCtx(){
+  if (!ctx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { nowEl.textContent = 'This browser has no Web Audio support.'; return false; }
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = volGain(); master.connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+  return true;
+}
+function stopCur(){
+  if (!cur) return;
+  var c = cur; cur = null;
+  clearInterval(c.timer); clearTimeout(c.endTimer);
+  var t = ctx.currentTime;
+  try { c.bus.gain.cancelScheduledValues(t); c.bus.gain.setValueAtTime(c.bus.gain.value, t); c.bus.gain.linearRampToValueAtTime(0, t + 0.015); } catch (e) {}
+  setTimeout(function(){ c.nodes.forEach(function(o){ try { o.stop(); } catch (e) {} }); try { c.bus.disconnect(); } catch (e) {} }, 60);
+  if (c.btn) { c.btn.classList.remove('live'); c.btn.textContent = c.btnText; c.btn.setAttribute('aria-pressed', 'false'); }
+  nowEl.textContent = 'Idle'; nowEl.classList.remove('live');
+}
+function play(plan, btn, label){
+  if (!ensureCtx()) return;
+  stopCur();
+  var bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+  var c = {bus:bus, nodes:[], btn:btn, btnText:btn ? btn.textContent : '', t0:ctx.currentTime + 0.06, done:0};
+  var AHEAD = 0.5;
+  function pump(){
+    var upto = (ctx.currentTime - c.t0) + AHEAD;
+    if (upto <= c.done) return;
+    scheduledCount += scheduleWindow(ctx, bus, plan, c.t0, c.done, upto, c.nodes);
+    c.done = upto;
+    if (c.nodes.length > 400) c.nodes.splice(0, c.nodes.length - 200);
+  }
+  cur = c; pump();
+  c.timer = setInterval(pump, 100);
+  var len = planLen(plan);
+  if (isFinite(len)) c.endTimer = setTimeout(function(){ if (cur === c) stopCur(); }, (len + 0.15)*1000);
+  if (btn) { btn.classList.add('live'); btn.textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true'); }
+  nowEl.textContent = 'Playing: ' + label + (isFinite(len) ? '' : ' (looping, press Stop)'); nowEl.classList.add('live');
+}
+
+/* ---- offline render through the same scheduling code (used to check the page) ---- */
+function renderOffline(plan, seconds, rate){
+  var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  rate = rate || 44100;
+  var oc = new OC(1, Math.ceil(seconds*rate), rate), bus = oc.createGain();
+  bus.connect(oc.destination);
+  var n = scheduleWindow(oc, bus, plan, 0, 0, seconds, null);
+  return oc.startRendering().then(function(buf){
+    var d = buf.getChannelData(0), peak = 0, sum = 0, first = -1, last = -1, i, v;
+    for (i = 0; i < d.length; i++) { v = Math.abs(d[i]); if (v > peak) peak = v; sum += v*v; if (v > 1e-4) { if (first < 0) first = i; last = i; } }
+    return {segments:n, peak:peak, rms:Math.sqrt(sum/d.length), firstSound:first/rate, lastSound:last/rate, seconds:d.length/rate, rate:rate, data:d};
+  });
+}
+
+/* ---- wire up the rows ---- */
+function fmt(x){ return (Math.round(x*100)/100).toFixed(2) + ' s'; }
+function planFor(btn){
+  if (btn.dataset.kind === 'p') {
+    var t = DATA.tones[btn.dataset.tone], th = btn.dataset.then ? DATA.tones[btn.dataset.then] : null;
+    return planTune(t.mml, th ? th.mml : null);
+  }
+  return planPattern(DATA.patterns[btn.dataset.pat], btn.dataset.repeat === '1');
+}
+Array.prototype.forEach.call(document.querySelectorAll('button.play'), function(btn){
+  var plan = planFor(btn), stat = btn.parentNode.querySelector('[data-stat]'), txt;
+  if (btn.dataset.kind === 'p') {
+    var notes = plan.parsed.acts.filter(function(a){ return !a.rest; }).length;
+    if (btn.dataset.then) txt = notes + (notes === 1 ? ' note' : ' notes') + ', then ' + fmt(plan.period) + ' loop';
+    else if (plan.loop) txt = notes + (notes === 1 ? ' note' : ' notes') + ' per pass, ' + fmt(plan.period) + ' loop';
+    else txt = notes + (notes === 1 ? ' note, ' : ' notes, ') + fmt(plan.introLen);
+    if (plan.parsed.err) txt += ' (parser stopped: ' + plan.parsed.err + ')';
+  } else {
+    var on = plan.loop ? plan.loop.segs : plan.intro.segs, ms = 0;
+    on.forEach(function(s){ ms += s.dur; });
+    txt = on.length + (on.length === 1 ? ' beep, ' : ' beeps, ') + fmt(ms) + ' on' + (plan.loop ? ', every ' + fmt(plan.period) : '');
+  }
+  stat.textContent = txt;
+  btn.setAttribute('aria-pressed', 'false');
+  btn.addEventListener('click', function(){
+    if (cur && cur.btn === btn) { stopCur(); return; }
+    var name = btn.closest('.row').querySelector('.name').textContent;
+    play(planFor(btn), btn, name + (btn.dataset.kind === 'p' ? ' (passive tune)' : ' (active beeps)'));
+  });
+});
+document.getElementById('stopAll').addEventListener('click', stopCur);
+volEl.addEventListener('input', function(){ if (master) master.gain.setTargetAtTime(volGain(), ctx.currentTime, 0.01); });
+
+var cIn = document.getElementById('customMml'), cBtn = document.getElementById('customPlay'), cStat = document.getElementById('customStat');
+function customPlan(){ return planTune(cIn.value, null); }
+function customDescribe(){
+  var p = customPlan(), n = p.parsed.acts.filter(function(a){ return !a.rest; }).length;
+  cStat.textContent = n + (n === 1 ? ' note, ' : ' notes, ') + (p.loop ? fmt(p.period) + ' loop' : fmt(p.introLen)) + (p.parsed.err ? '. Parser stopped at: ' + p.parsed.err : '');
+  return p;
+}
+cIn.addEventListener('input', customDescribe); customDescribe();
+cBtn.addEventListener('click', function(){
+  if (cur && cur.btn === cBtn) { stopCur(); return; }
+  var p = customDescribe();
+  if (planLen(p) === 0) return;
+  play(p, cBtn, 'your tune string');
+});
+
+(function(){ var r = document.documentElement, b = document.getElementById('themeBtn');
+  b.addEventListener('click', function(){ var c = r.getAttribute('data-theme');
+    if (!c) c = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    r.setAttribute('data-theme', c === 'dark' ? 'light' : 'dark'); }); })();
+
+window.__tones = {data:DATA, mmlParse:mmlParse, timeline:timeline, planTune:planTune, planPattern:planPattern, planFor:planFor,
+  segsBetween:segsBetween, renderOffline:renderOffline,
+  state:function(){ return {ctx:ctx ? ctx.state : null, playing:!!cur, scheduled:scheduledCount, now:nowEl.textContent}; }};
+window.__rendered = true;
+})();
+</script>
+</body>
+</html>
