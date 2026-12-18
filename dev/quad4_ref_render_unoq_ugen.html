@@ -43,23 +43,24 @@
   <ol>
     <li><span class="sw" style="background:#16181b"></span><b>Frame</b> - MOD-L 4-inch (4&quot; Arm v1-1 + HD_CARGO plates, DXF), four M2 x 25 standoffs (nose and tail pairs); 180.0 mm wheelbase.</li>
     <li><span class="sw" style="background:#4f9d5d"></span><b>Arduino UNO Q (flight controller)</b> - 68.58 x 53.34 mm (datasheet), USB-C forward, on two carbon crossbars on the bottom plate, PCB underside 6.5 mm above the deck. Header tops 16.6 mm above the deck, 8.4 mm under the top plate.</li>
-    <li><span class="sw" style="background:#34373c"></span><b>ASUS UGen300 USB AI accelerator</b> - Hailo-10H, 8 GB LPDDR4, USB-C. 105 x 50 x 18 mm, 150 g (ASUS). On a hook-and-loop pad with two straps, across the top plate (long axis left-right).</li>
+    <li><span class="sw" style="background:#34373c"></span><b>ASUS UGen300 USB AI accelerator</b> - Hailo-10H, 8 GB LPDDR4, USB-C. 105 x 50 x 18 mm, 150 g (ASUS). Long axis fore-aft on the top plate, USB-C toward the nose, 7.5 mm right of centre, on a hook-and-loop pad with two straps. Least-bad lengthwise position: see Fit.</li>
     <li><span class="sw" style="background:#26282c"></span><b>USB-C to USB-C cable</b> - USBFirewire RR-CHCV-10GRNTP, 10 in (254 mm), up/down right-angle plug in the UNO Q, right/left right-angle plug in the UGen300; OD 4.8 mm, bend radius 20 mm.</li>
     <li><span class="sw" style="background:#2e9e9a"></span><b>Motors, props, ESCs</b> - XING2 1404, Gemfan 4024 (swept discs drawn), four single 20 A ESCs on the arms.</li>
     <li><span class="sw" style="background:#2b2d31"></span><b>Other</b> - GPS on the tail mast, camera at the nose, receiver rear-left, ESP32-C3 under the top plate, 2S battery under the cross plate.</li>
   </ol>
   <div class="va"><b>Fit</b><ul style="margin:4px 0 0 16px;padding:0">
-    <li><b>UGen300 between the plates</b>: not applicable: it is mounted on top of the top plate.</li>
-    <li><b>UGen300 vs prop discs</b>: in plan its ends reach 25.6 mm inside the front and rear discs; it sits 11.5 mm above the highest blade point. No contact, but it covers part of each prop&#x27;s inflow.</li>
-    <li><b>UGen300 vs GPS cup / mast</b>: 21.5 mm clear (box to box).</li>
-    <li><b>UGen300 vs antenna tubes and camera whip</b>: 2.5 mm clear (box to box).</li>
+    <li><b>UGen300 position</b>: body z -70.5..34.5 (nose overhang 8.5 mm past the top plate), x -17.7..32.7, underside 29.8 mm above the deck. Free length at this height between the camera whip and the GPS cup is about 93 mm; the unit is 105 mm.</li>
+    <li><b>UGen300 vs prop discs</b>: in plan the body and strap ends reach up to 10.8 mm inside the front and rear right discs, 8.7 mm or more above the highest blade point. No contact.</li>
+    <li><b>UGen300 vs GPS cup / mast</b>: cup 0.4 mm clear (rear edge just ahead of it), mast 7.0 mm clear.</li>
+    <li><b>UGen300 vs antennas</b>: front-left antenna tubes 0.8 / 1.8 mm clear (the 7.5 mm right shift). CLASH: the camera whip antenna (top 45.0 mm above the deck) runs 15.2 mm up into the body near the front end. Nose standoff heads 1.4 mm under the body.</li>
     <li><b>UNO Q vs prop discs</b>: parts at blade height (headers) 0.1 mm outside the discs in plan. Crossbar ends and PCB corners reach 2.9 mm inside the discs in plan, 3.2 mm below the lowest point of the prop model.</li>
     <li><b>UNO Q between the plates</b>: header tops 16.6 mm above the deck, 8.4 mm under the top plate with the 25 mm standoffs as built: fits.</li>
     <li><b>UNO Q vs receiver, ESP32, antennas</b>: receiver 1.3 mm, ESP32 6.4 mm, antenna tubes 15.0 mm (box to box).</li>
-    <li><b>Cable route</b>: UNO Q USB-C forward, plug turns the cable straight up through the nose opening of the top plate, then over to the UGen300. The plug&#x27;s strain relief overlaps the right nose prong of the top plate by 3.8 mm (FAIL: needs a 4 mm notch filed in the prong, or a slimmer plug).</li>
-    <li><b>Cable length</b>: drawn lead 93.8 mm; with both plugs the cable must be at least 150.2 mm long. 10 in (254 mm) cable: OK, 104 mm slack to stow. 5 in (127 mm) cable: TOO SHORT by 23 mm.</li>
-    <li><b>Cable bend</b>: route drawn with 21 mm bends; tightest bend measured on the drawn lead 20.7 mm radius (maker minimum 20 mm): OK.</li>
-    <li><b>Cable vs props, frame</b>: lead 14.8 mm from the nearest prop swept volume, 11.5 mm from the camera whip antenna; plug bodies clear of the standoffs, camera and receiver.</li>
+    <li><b>Cable route</b>: CLASH: the body covers the nose opening the cable needs. The UNO Q plug (cable straight up through the nose opening) reaches 1.6 mm into the body underside and 18.9 mm of the lead runs through the body before it comes out over the front end to the plug in the front face. The plug strain relief also overlaps the right nose prong of the top plate by 3.8 mm.</li>
+    <li><b>Cable length</b>: drawn lead 117.9 mm; with both plugs the cable must be at least 174.3 mm long. 10 in (254 mm) cable: OK, 80 mm slack to stow. 5 in (127 mm) cable: TOO SHORT by 47 mm.</li>
+    <li><b>Cable bend</b>: route drawn with 21 mm bends; tightest bend measured on the drawn lead 20.8 mm radius (maker minimum 20 mm): OK.</li>
+    <li><b>Cable vs props, frame</b>: lead 14.8 mm from the nearest prop swept volume, 10.7 mm from the camera whip antenna; plug bodies clear of the standoffs, camera and receiver.</li>
+    <li><b>Fixes (not drawn)</b>: A: raise the unit on 25 mm spacers over the pad (underside 54.8 mm, top 73.2 mm above the deck; GPS mast top is at 72.0 mm): checked, then clears the whip by 9.8 mm, the antenna tubes by 14.9 mm, the cup by 21.9 mm, and leaves room for the cable to bend forward under it (needs about 54 mm). B: keep it on the plate, shorten the camera whip to 15 mm or less (top under 28.8 mm), or move it at least 12 mm outboard of x 32.7; the cable still has no way past the body without A.</li>
   </ul></div>
   <div class="va"><b>Notes</b><ul style="margin:4px 0 0 16px;padding:0">
     <li>Assumes ArduPilot runs on the UNO Q (stated assumption, not checked). Flight wiring (ESC signal leads, receiver, GPS, battery power) is not drawn.</li>
@@ -613,8 +614,8 @@
   // >>> UNO Q + UGEN300 (generated by tools/render/gen_ref4_unoq_ugen.py; edit there)
   // Arduino UNO Q in the flight-controller position on the bottom plate (onboard.py model), ASUS UGen300 on top of the top plate,
   // USB-C cable between them. window.__fit exposes the groups and the cable numbers to the headless fit check.
-  var UNOQ = {}, UG = {"L": 105.0, "W": 50.0, "H": 18.0, "r": 4.0, "capL": 24.0, "portY": 9.0, "x": 0.0, "z": -15.0, "padT": 3.0, "padW": 22.0, "padL": 46.0, "strapW": 8.0, "strapX": [-12.0, 0.0], "color": 3422012, "capColor": 14014426, "callout": "105 x 50 x 18 mm, 150 g (ASUS); across the top plate"}, CAB = {"od": 4.8, "bendR": 20.0, "lenIn": 10, "lenMM": 254.0, "routeR": 21.0, "depth": 20.1, "along": 27.75, "thick": 6.4, "far": 6.1, "srLen": 9.0, "srR": 3.0, "srAt": 14.0, "udW": 12.25, "callout": "RR-CHCV-10GRNTP, 254 mm, OD 4.8 mm, bend R 20 mm", "way": function (a, b) {   // up out of the nose opening, forward-right above the prong, down and aft into the UGen300 plug
-      return [a, [a[0], a[1] + 24.65, a[2] - 0.5], [a[0] + 28.17, a[1] + 24.65, a[2] - 15.5], [b[0], b[1], b[2] - 25.35], b];
+  var UNOQ = {}, UG = {"L": 105.0, "W": 50.0, "H": 18.0, "r": 4.0, "capL": 24.0, "portY": 9.0, "x": 7.5, "z": -18.0, "padT": 3.0, "padW": 22.0, "padL": 46.0, "strapW": 8.0, "strapZ": [-20.0, 20.0], "color": 3422012, "capColor": 14014426, "callout": "105 x 50 x 18 mm, 150 g (ASUS); fore-aft on the top plate"}, CAB = {"od": 4.8, "bendR": 20.0, "lenIn": 10, "lenMM": 254.0, "routeR": 21.0, "depth": 20.1, "along": 27.75, "thick": 6.4, "far": 6.1, "srLen": 9.0, "srR": 3.0, "srAt": 14.0, "udW": 12.25, "callout": "RR-CHCV-10GRNTP, 254 mm, OD 4.8 mm, bend R 20 mm", "way": function (a, b) {   // up out of the nose opening (through the UGen300 body: the clash), over the front end, down into the plug
+      return [a, [a[0], a[1] + 38.65, a[2] - 3.5], [b[0] + 22.85, a[1] + 38.65, a[2] - 17.5], [b[0] + 20.85, b[1], b[2]], b];
     }}, XG = new THREE.Group(), UGG = new THREE.Group(), CABG = new THREE.Group();
   ref4.add(XG); ref4.add(UGG); ref4.add(CABG);
   (function () {
@@ -673,26 +674,26 @@
     UNOQ.usb = { x: (b.min.x + b.max.x) / 2, y: (b.min.y + b.max.y) / 2, z: b.min.z };   // board turned USB-C forward: mouth = front face
   })();
 
-  // ---- ASUS UGen300: 105 x 50 x 18 mm, long axis across the drone (x), USB-C in the +x end face; hook-and-loop pad and two straps
+  // ---- ASUS UGen300: 105 x 50 x 18 mm, long axis fore-aft (z), USB-C in the front (nose) end face; hook-and-loop pad and two straps
   (function () {
-    var body = std(UG.color, 0.42, 0.55), cap = std(UG.capColor, 0.7, 0.0), dark = std(0x0b0c0e, 0.6, 0.1);
+    var body = std(UG.color, 0.42, 0.55), cap = std(UG.capColor, 0.7, 0.0), dark = std(0x0b0c0e, 0.6, 0.1), rib = std(0xbfc2c6, 0.7, 0.0);
     var y0 = uTopFace + UG.padT;
-    box(UG.padL, UG.padT, UG.padW, M.velcro, UG.x, uTopFace, UG.z, UGG);
-    var mid = plate(roundedRectShape(UG.W, UG.L - 2 * UG.capL + 2, 0.6), UG.H, y0, body); mid.position.set(UG.x, y0, UG.z); UGG.add(mid);
-    [-1, 1].forEach(function (s) {   // end caps: rounded on the outer corners only (two pieces: a rounded box clipped by the body)
-      var c = plate(roundedRectShape(UG.W + 0.4, UG.capL, UG.r), UG.H + 0.4, y0 - 0.2, cap); c.position.set(UG.x + s * (UG.L / 2 - UG.capL / 2), y0 - 0.2, UG.z); UGG.add(c);
-      for (var k = 0; k < 9; k++) box(1.0, 0.3, UG.W - 6, std(0xbfc2c6, 0.7, 0.0), UG.x + s * (UG.L / 2 - 3 - k * 2.2), y0 + UG.H + 0.2, UG.z, UGG);   // ribs on the cap top (render)
+    box(UG.padW, UG.padT, UG.padL, M.velcro, UG.x, uTopFace, UG.z, UGG);
+    var mid = plate(roundedRectShape(UG.L - 2 * UG.capL + 2, UG.W, 0.6), UG.H, y0, body); mid.position.set(UG.x, y0, UG.z); mid.name = 'ugBody'; UGG.add(mid);
+    [-1, 1].forEach(function (s) {   // light-grey ribbed end caps (render)
+      var c = plate(roundedRectShape(UG.capL, UG.W + 0.4, UG.r), UG.H + 0.4, y0 - 0.2, cap); c.position.set(UG.x, y0 - 0.2, UG.z + s * (UG.L / 2 - UG.capL / 2)); c.name = 'ugBody'; UGG.add(c);
+      for (var k = 0; k < 9; k++) box(UG.W - 6, 0.3, 1.0, rib, UG.x, y0 + UG.H + 0.2, UG.z + s * (UG.L / 2 - 3 - k * 2.2), UGG);
     });
-    UG.usb = { x: UG.x + UG.L / 2 + 0.2, y: y0 + UG.portY, z: UG.z };
-    box(0.4, 3.2, 8.94, dark, UG.usb.x - 0.1, UG.usb.y - 1.6, UG.z, UGG);                 // receptacle mouth
-    UG.strapX.forEach(function (sx) {                                                          // straps: over the body, down its sides, under the top plate
-      box(UG.strapW, 1.0, UG.W + 2, M.strap, UG.x + sx, y0 + UG.H + 0.4, UG.z, UGG);
-      [-1, 1].forEach(function (s) { box(UG.strapW, UG.H + UG.padT + 1.4, 1.0, M.strap, UG.x + sx, uTopFace, UG.z + s * (UG.W / 2 + 1.5), UGG); });
+    UG.usb = { x: UG.x, y: y0 + UG.portY, z: UG.z - UG.L / 2 - 0.2 };
+    box(8.94, 3.2, 0.4, dark, UG.x, UG.usb.y - 1.6, UG.usb.z + 0.1, UGG);                 // receptacle mouth
+    UG.strapZ.forEach(function (sz) {                                                          // straps: over the body, down its sides, under the top plate
+      box(UG.W + 2, 1.0, UG.strapW, M.strap, UG.x, y0 + UG.H + 0.4, UG.z + sz, UGG);
+      [-1, 1].forEach(function (s) { box(1.0, UG.H + UG.padT + 1.4, UG.strapW, M.strap, UG.x + s * (UG.W / 2 + 1.5), uTopFace, UG.z + sz, UGG); });
     });
   })();
 
   // ---- Cable: up/down right-angle plug in the UNO Q (cable straight up through the nose opening of the top plate), right/left
-  // right-angle plug in the UGen300 (cable forward), lead through the waypoints; length and tightest bend measured on the drawn lead.
+  // right-angle plug in the UGen300 front face (cable to the right), lead through the waypoints; length and tightest bend measured on the drawn lead.
   (function () {
     var plugM = std(0x1b1c1f, 0.6, 0.05), lead = std(0x26282c, 0.65, 0.05);
     function cylY(r, y0, y1, x, z) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 16), plugM)); m.position.set(x, (y0 + y1) / 2, z); CABG.add(m); return m; }
@@ -702,10 +703,11 @@
     box(CAB.udW, CAB.far + mold, CAB.depth, plugM, A.x, A.y - CAB.far, A.z - CAB.depth / 2, CABG);
     cylY(CAB.srR, A.y + mold, A.y + mold + CAB.srLen, A.x, A.z - CAB.srAt);
     var a0 = [A.x, A.y + mold + CAB.srLen, A.z - CAB.srAt];
-    // UGen300 end: body outboard of the +x face, thin (6.4) vertically, cable leaving forward (-z)
-    box(CAB.depth, CAB.thick, CAB.far + mold, plugM, B.x + CAB.depth / 2, B.y - CAB.thick / 2, B.z + CAB.far - (CAB.far + mold) / 2, CABG);
-    cylZ(CAB.srR, B.z - mold, B.z - mold - CAB.srLen, B.x + CAB.srAt, B.y);
-    var b0 = [B.x + CAB.srAt, B.y, B.z - mold - CAB.srLen];
+    // UGen300 end: body forward of the front face, thin (6.4) vertically, cable leaving to the right (+x)
+    function cylX(r, x0, x1, y, z) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(x1 - x0), 16), plugM)); m.rotation.z = Math.PI / 2; m.position.set((x0 + x1) / 2, y, z); CABG.add(m); return m; }
+    box(CAB.far + mold, CAB.thick, CAB.depth, plugM, B.x - CAB.far + (CAB.far + mold) / 2, B.y - CAB.thick / 2, B.z - CAB.depth / 2, CABG);
+    cylX(CAB.srR, B.x + mold, B.x + mold + CAB.srLen, B.y, B.z - CAB.srAt);
+    var b0 = [B.x + mold + CAB.srLen, B.y, B.z - CAB.srAt];
     // route: corner points (CAB.way), each corner replaced by a circular arc of radius CAB.routeR, straights sampled every 1 mm
     var K = CAB.way(a0, b0).map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }), D = [K[0].clone()], Rr = CAB.routeR;
     function straight(p, q) { var n = Math.max(1, Math.ceil(p.distanceTo(q))); for (var s = 1; s <= n; s++) D.push(p.clone().lerp(q, s / n)); }
