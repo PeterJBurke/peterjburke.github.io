@@ -35,35 +35,25 @@
 <script src="lib/legend_panel.js"></script>
 <style id="homeCss">/* ui_chrome.py: Home button (link back to the gallery) */ #bHome { display:inline-block; background:var(--panel, var(--card, rgba(255,255,255,0.88))); color:var(--fg, var(--ink, inherit)); border:1px solid var(--line, #c3c8cf); border-radius:6px; padding:6px 10px; font:inherit; font-size:13px; line-height:normal; text-decoration:none; cursor:pointer; box-sizing:border-box; } #bHome:hover { border-color:var(--muted, #888); } #bHome.fixed { position:fixed; right:16px; top:16px; z-index:22; }</style>
 <script src="lib/callouts.js"></script>
+<style id="optsCss">/* onboard.py: Options panel (FC / companion radio buttons) */ #opts { position:fixed; right:16px; top:60px; z-index:3; background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:4px 10px 8px; font-size:12px; line-height:1.35; backdrop-filter:blur(4px); max-height:calc(100vh - 80px); overflow:auto; } #optsT { background:transparent; border:0; padding:3px 0; font-weight:600; font-size:12px; color:var(--fg); width:100%; text-align:left; } #optsT::after { content:" \2212"; color:var(--muted); } #opts.closed #optsT::after { content:" +"; } #opts.closed #optsB { display:none; } #opts fieldset { border:0; margin:4px 0 0; padding:0; min-width:0; } #opts legend { color:var(--muted); padding:0; margin:0 0 1px; font-size:11px; } #opts label { display:block; padding:1px 0; cursor:pointer; white-space:nowrap; } #opts input { margin:0 6px 0 0; vertical-align:-2px; } button:disabled { opacity:0.45; cursor:not-allowed; } #optsN { max-width:230px; margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; } #opts { max-width:min(260px, calc(100vw - 32px)); } #optsN { margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit, #fitL li.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; }</style>
 </head>
 <body>
 <div id="legend">
   <h1>4-inch quad: UNO Q flight controller + UGen300 AI accelerator</h1>
-  <div class="sub">MOD-L 4-inch frame. Arduino UNO Q in the flight-controller position on the bottom plate, ASUS UGen300 on top of the top plate, USB-C cable between them. Nose toward the orange arrow. Fit numbers measured in this 3D scene (headless check).</div>
+  <div class="sub">MOD-L 4-inch frame. Arduino UNO Q in the flight-controller position on the bottom plate, ASUS UGen300 on top of the top plate, USB-C cable between them. Nose toward the orange arrow. Options panel on the right; every fit line is measured in this 3D scene.</div>
   <ol>
-    <li><span class="sw" style="background:#16181b"></span><b>Frame</b> - MOD-L 4-inch (4&quot; Arm v1-1 + HD_CARGO plates, DXF), four M2 x 25 standoffs (nose and tail pairs); 180.0 mm wheelbase.</li>
-    <li><span class="sw" style="background:#4f9d5d"></span><b>Arduino UNO Q (flight controller)</b> - 68.58 x 53.34 mm (datasheet), USB-C forward, on two carbon crossbars on the bottom plate, PCB underside 6.5 mm above the deck. Header tops 16.6 mm above the deck, 8.4 mm under the top plate.</li>
-    <li><span class="sw" style="background:#34373c"></span><b>ASUS UGen300 USB AI accelerator</b> - Hailo-10H, 8 GB LPDDR4, USB-C. 105 x 50 x 18 mm, 150 g (ASUS). Long axis fore-aft on the top plate, USB-C toward the nose, 7.5 mm right of centre, on a hook-and-loop pad with two straps. Least-bad lengthwise position: see Fit.</li>
-    <li><span class="sw" style="background:#26282c"></span><b>USB-C to USB-C cable</b> - USBFirewire RR-CHCV-10GRNTP, 10 in (254 mm), up/down right-angle plug in the UNO Q, right/left right-angle plug in the UGen300; OD 4.8 mm, bend radius 20 mm.</li>
+    <li><span class="sw" style="background:#16181b"></span><b>Frame</b> - MOD-L 4-inch (4&quot; Arm v1-1 + HD_CARGO plates, DXF), four M2 standoffs (nose and tail pairs), 25 mm as built (Options: 25 to 45 mm); 180.0 mm wheelbase.</li>
+    <li><span class="sw" style="background:#4f9d5d"></span><b>Arduino UNO Q (flight controller)</b> - 68.58 x 53.34 mm (datasheet), USB-C forward, on two carbon crossbars on the bottom plate, PCB underside 6.5 mm above the deck. Options: shift aft 5 or 10 mm.</li>
+    <li><span class="sw" style="background:#34373c"></span><b>ASUS UGen300 USB AI accelerator</b> - Hailo-10H, 8 GB LPDDR4, USB-C. 105 x 50 x 18 mm, 150 g (ASUS). Long axis fore-aft on the top plate, centred left-right, USB-C toward the nose, on a hook-and-loop pad with two straps. Options: nylon spacers 10 to 30 mm, slide 13.5 mm aft.</li>
+    <li><span class="sw" style="background:#26282c"></span><b>USB-C to USB-C cable</b> - USBFirewire RR-CHCV-10GRNTP, 10 in (254 mm): up/down right-angle plug in the UNO Q (cable straight up through the nose opening of the top plate), right/left right-angle plug in the UGen300 front face; OD 4.8 mm, bend radius 20 mm. Drawn with 20.5 mm bends.</li>
     <li><span class="sw" style="background:#2e9e9a"></span><b>Motors, props, ESCs</b> - XING2 1404, Gemfan 4024 (swept discs drawn), four single 20 A ESCs on the arms.</li>
     <li><span class="sw" style="background:#2b2d31"></span><b>Other</b> - GPS on the tail mast, camera at the nose, receiver rear-left, ESP32-C3 under the top plate, 2S battery under the cross plate.</li>
   </ol>
-  <div class="va"><b>Fit</b><ul style="margin:4px 0 0 16px;padding:0">
-    <li><b>UGen300 position</b>: body z -70.5..34.5 (nose overhang 8.5 mm past the top plate), x -17.7..32.7, underside 29.8 mm above the deck. Free length at this height between the camera whip and the GPS cup is about 93 mm; the unit is 105 mm.</li>
-    <li><b>UGen300 vs prop discs</b>: in plan the body and strap ends reach up to 10.8 mm inside the front and rear right discs, 8.7 mm or more above the highest blade point. No contact.</li>
-    <li><b>UGen300 vs GPS cup / mast</b>: cup 0.4 mm clear (rear edge just ahead of it), mast 7.0 mm clear.</li>
-    <li><b>UGen300 vs antennas</b>: front-left antenna tubes 0.8 / 1.8 mm clear (the 7.5 mm right shift). CLASH: the camera whip antenna (top 45.0 mm above the deck) runs 15.2 mm up into the body near the front end. Nose standoff heads 1.4 mm under the body.</li>
-    <li><b>UNO Q vs prop discs</b>: parts at blade height (headers) 0.1 mm outside the discs in plan. Crossbar ends and PCB corners reach 2.9 mm inside the discs in plan, 3.2 mm below the lowest point of the prop model.</li>
-    <li><b>UNO Q between the plates</b>: header tops 16.6 mm above the deck, 8.4 mm under the top plate with the 25 mm standoffs as built: fits.</li>
-    <li><b>UNO Q vs receiver, ESP32, antennas</b>: receiver 1.3 mm, ESP32 6.4 mm, antenna tubes 15.0 mm (box to box).</li>
-    <li><b>Cable route</b>: CLASH: the body covers the nose opening the cable needs. The UNO Q plug (cable straight up through the nose opening) reaches 1.6 mm into the body underside and 18.9 mm of the lead runs through the body before it comes out over the front end to the plug in the front face. The plug strain relief also overlaps the right nose prong of the top plate by 3.8 mm.</li>
-    <li><b>Cable length</b>: drawn lead 117.9 mm; with both plugs the cable must be at least 174.3 mm long. 10 in (254 mm) cable: OK, 80 mm slack to stow. 5 in (127 mm) cable: TOO SHORT by 47 mm.</li>
-    <li><b>Cable bend</b>: route drawn with 21 mm bends; tightest bend measured on the drawn lead 20.8 mm radius (maker minimum 20 mm): OK.</li>
-    <li><b>Cable vs props, frame</b>: lead 14.8 mm from the nearest prop swept volume, 10.7 mm from the camera whip antenna; plug bodies clear of the standoffs, camera and receiver.</li>
-    <li><b>Fixes (not drawn)</b>: A: raise the unit on 25 mm spacers over the pad (underside 54.8 mm, top 73.2 mm above the deck; GPS mast top is at 72.0 mm): checked, then clears the whip by 9.8 mm, the antenna tubes by 14.9 mm, the cup by 21.9 mm, and leaves room for the cable to bend forward under it (needs about 54 mm). B: keep it on the plate, shorten the camera whip to 15 mm or less (top under 28.8 mm), or move it at least 12 mm outboard of x 32.7; the cable still has no way past the body without A.</li>
-  </ul></div>
+  <div class="va"><b>Fit</b> (this view, measured in the scene on load; red = clash)<ul id="fitL" style="margin:4px 0 0 16px;padding:0"></ul></div>
   <div class="va"><b>Notes</b><ul style="margin:4px 0 0 16px;padding:0">
     <li>Assumes ArduPilot runs on the UNO Q (stated assumption, not checked). Flight wiring (ESC signal leads, receiver, GPS, battery power) is not drawn.</li>
+    <li>UNO Q fore-aft: its header tops (16.6 mm above the deck) sit 0.1 mm outside the rear prop discs at blade height where it is drawn. Moving it aft 5 mm puts them 1.3 mm inside (10 mm: 2.4 mm), so it stays where it was; the Options panel shows both shifts.</li>
+    <li>UGen300 on the plate (pad only): the two front-left antenna tubes and the camera whip run into its body, and it covers the nose opening the cable needs. On 25 mm spacers everything above the top plate clears and the cable bends forward under it; the cable still overlaps the right nose prong of the top plate (about 4 mm notch needed).</li>
     <li>Hailo runtime on the UNO Q: not shown to work. HailoRT lists Ubuntu 22.04 / 24.04 on x86_64 and aarch64; the UNO Q runs Debian on a Qualcomm QRB2210 (4x Cortex-A53). Hailo staff: out-of-the-box support is limited to Ubuntu LTS. No report found of a UGen300 or any Hailo device on a UNO Q. Two open community reports of the UGen300 on ARM hosts (a Raspberry Pi 5 failing with HAILO_NOT_SUPPORTED; an ARM board without a usable hailo_usb_loader) have no answer.</li>
     <li>USB link: the UNO Q port is USB 3.1 Gen 1 (5 Gbit/s, Arduino user manual); the UGen300 is a 10 Gbit/s device, so at most 5 Gbit/s.</li>
     <li>Power: the UGen300 is bus-powered, 2.5 W typical (ASUS; no peak figure published). The UNO Q has one USB-C port, so the board must be powered from its header. Arduino documents disagree on whether the port then supplies 5 V to the device: powered from VIN it does not; fed 5 V on the 5V pin, users report it does. Arduino&#x27;s supported route is a powered USB-C hub. Not solved in this drawing.</li>
@@ -81,6 +71,35 @@
   <button id="bSide">Side view</button>
   <button id="bLabels">Labels on/off</button>
   <button id="bTheme">Light / dark</button>
+</div>
+<div id="opts">
+  <button id="optsT" type="button" aria-controls="optsB">Options</button>
+  <div id="optsB">
+  <fieldset><legend>Standoffs</legend>
+    <label><input type="radio" name="so" value="25"> 25 mm (as built)</label>
+    <label><input type="radio" name="so" value="30"> 30 mm</label>
+    <label><input type="radio" name="so" value="35"> 35 mm</label>
+    <label><input type="radio" name="so" value="40"> 40 mm</label>
+    <label><input type="radio" name="so" value="45"> 45 mm</label>
+  </fieldset>
+  <fieldset><legend>UGen300 mount</legend>
+    <label><input type="radio" name="ugh" value="0"> on the plate (pad only)</label>
+    <label><input type="radio" name="ugh" value="10"> 10 mm spacers</label>
+    <label><input type="radio" name="ugh" value="17"> 17 mm spacers</label>
+    <label><input type="radio" name="ugh" value="25"> 25 mm spacers</label>
+    <label><input type="radio" name="ugh" value="30"> 30 mm spacers</label>
+  </fieldset>
+  <fieldset><legend>UGen300 fore-aft</legend>
+    <label><input type="radio" name="ugz" value="0"> front at the nose (z -70.5)</label>
+    <label><input type="radio" name="ugz" value="13.5"> 13.5 mm aft</label>
+  </fieldset>
+  <fieldset><legend>UNO Q fore-aft</legend>
+    <label><input type="radio" name="unoz" value="0"> as drawn</label>
+    <label><input type="radio" name="unoz" value="5"> 5 mm aft</label>
+    <label><input type="radio" name="unoz" value="10"> 10 mm aft</label>
+  </fieldset>
+  <div id="optsN"></div>
+  </div>
 </div>
 <div id="callouts"><svg id="coSvg"></svg></div>
 
@@ -227,6 +246,12 @@
   var ref4 = new THREE.Group(); scene.add(ref4);
   var GM = new THREE.Group(), GMP = new THREE.Group(), MIDS = [], PIG = null; ref4.add(GM); ref4.add(GMP);   // gen_ref4_unoq_ugen.py: parts hidden on this page
   var UF = U.frame;
+  // Options (gen_ref4_unoq_ugen.py): read from the hash before anything is built; a change in the panel reloads the page with the new hash
+  // (as the options page does for #so-N). #so-25|30|35|40|45, #ugh-0|10|17|25|30, #ugz-0|13.5, #unoz-0|5|10.
+  var OPTS = {"so": [25, 30, 35, 40, 45], "ugh": [0, 10, 17, 25, 30], "ugz": [0, 13.5], "unoz": [0, 5, 10]}, OPT = { so: UF.standoffH, ugh: 0, ugz: 0, unoz: 0 }, SO_BUILT = UF.standoffH;
+  (function () { var h = (location.hash || '').toLowerCase();
+    Object.keys(OPTS).forEach(function (k) { var m = h.match(new RegExp('(?:^|[#&,;])' + k + '-([0-9.]+)')); if (m && OPTS[k].indexOf(+m[1]) >= 0) OPT[k] = +m[1]; });
+    UF.standoffH = OPT.so; })();
   var uBrace = 0, uArm = uBrace + UF.braceT, uBottom = uArm + UF.armT, uBottomTop = uBottom + UF.plateT;
   var uTop = uBottomTop + UF.standoffH, uTopFace = uTop + UF.plateT, uArmTop = uArm + UF.armT;
   ref4.position.set(0, U.batt.H + 0.6, 0);
@@ -614,9 +639,7 @@
   // >>> UNO Q + UGEN300 (generated by tools/render/gen_ref4_unoq_ugen.py; edit there)
   // Arduino UNO Q in the flight-controller position on the bottom plate (onboard.py model), ASUS UGen300 on top of the top plate,
   // USB-C cable between them. window.__fit exposes the groups and the cable numbers to the headless fit check.
-  var UNOQ = {}, UG = {"L": 105.0, "W": 50.0, "H": 18.0, "r": 4.0, "capL": 24.0, "portY": 9.0, "x": 7.5, "z": -18.0, "padT": 3.0, "padW": 22.0, "padL": 46.0, "strapW": 8.0, "strapZ": [-20.0, 20.0], "color": 3422012, "capColor": 14014426, "callout": "105 x 50 x 18 mm, 150 g (ASUS); fore-aft on the top plate"}, CAB = {"od": 4.8, "bendR": 20.0, "lenIn": 10, "lenMM": 254.0, "routeR": 21.0, "depth": 20.1, "along": 27.75, "thick": 6.4, "far": 6.1, "srLen": 9.0, "srR": 3.0, "srAt": 14.0, "udW": 12.25, "callout": "RR-CHCV-10GRNTP, 254 mm, OD 4.8 mm, bend R 20 mm", "way": function (a, b) {   // up out of the nose opening (through the UGen300 body: the clash), over the front end, down into the plug
-      return [a, [a[0], a[1] + 38.65, a[2] - 3.5], [b[0] + 22.85, a[1] + 38.65, a[2] - 17.5], [b[0] + 20.85, b[1], b[2]], b];
-    }}, XG = new THREE.Group(), UGG = new THREE.Group(), CABG = new THREE.Group();
+  var UNOQ = {}, UG = {"L": 105.0, "W": 50.0, "H": 18.0, "r": 4.0, "capL": 24.0, "portY": 9.0, "x": 0.0, "z": -18.0, "padT": 3.0, "padW": 22.0, "padL": 46.0, "strapW": 8.0, "strapZ": [-20.0, 20.0], "color": 3422012, "capColor": 14014426, "callout": "105 x 50 x 18 mm, 150 g (ASUS); fore-aft on the top plate"}, CAB = {"od": 4.8, "bendR": 20.0, "lenIn": 10, "lenMM": 254.0, "routeR": 20.5, "depth": 20.1, "along": 27.75, "thick": 6.4, "far": 6.1, "srLen": 9.0, "srR": 3.0, "srAt": 14.0, "udW": 12.25, "callout": "RR-CHCV-10GRNTP, 254 mm, OD 4.8 mm, bend R 20 mm"}, XG = new THREE.Group(), UGG = new THREE.Group(), CABG = new THREE.Group();
   ref4.add(XG); ref4.add(UGG); ref4.add(CABG);
   (function () {
     var OB = { cf: M.carbon, ny: std(0xe8e6df, 0.7, 0.0), br: std(0xb5a642, 0.4, 0.8) };
@@ -664,7 +687,7 @@
         UNOQ.board = unoB;
       })();
       unoAll.add(unoB); quad.add(unoAll);
-      unoB.rotation.y = Math.PI; unoB.position.set(0, H0 + 6.50, -29.50);   // USB-C edge forward at z -29.50, board z -29.50..39.08
+      unoB.rotation.y = Math.PI; unoB.position.set(0, H0 + 6.50, -29.50 + OPT.unoz);   // USB-C edge forward at z -29.50 (+ Options aft shift), board z -29.50..39.08
   })();
   ref4.updateMatrixWorld(true);
   var toUci = new THREE.Matrix4().copy(ref4.matrixWorld).invert();
@@ -674,42 +697,68 @@
     UNOQ.usb = { x: (b.min.x + b.max.x) / 2, y: (b.min.y + b.max.y) / 2, z: b.min.z };   // board turned USB-C forward: mouth = front face
   })();
 
-  // ---- ASUS UGen300: 105 x 50 x 18 mm, long axis fore-aft (z), USB-C in the front (nose) end face; hook-and-loop pad and two straps
+  // ---- ASUS UGen300: 105 x 50 x 18 mm, long axis fore-aft (z), USB-C in the front (nose) end face; hook-and-loop pad, optional spacers
+  // (Options: #ugh-N mm, four 6 mm nylon posts on the pad), optional slide aft (#ugz-N), two straps
   (function () {
-    var body = std(UG.color, 0.42, 0.55), cap = std(UG.capColor, 0.7, 0.0), dark = std(0x0b0c0e, 0.6, 0.1), rib = std(0xbfc2c6, 0.7, 0.0);
-    var y0 = uTopFace + UG.padT;
-    box(UG.padW, UG.padT, UG.padL, M.velcro, UG.x, uTopFace, UG.z, UGG);
-    var mid = plate(roundedRectShape(UG.L - 2 * UG.capL + 2, UG.W, 0.6), UG.H, y0, body); mid.position.set(UG.x, y0, UG.z); mid.name = 'ugBody'; UGG.add(mid);
+    var body = std(UG.color, 0.42, 0.55), cap = std(UG.capColor, 0.7, 0.0), dark = std(0x0b0c0e, 0.6, 0.1), rib = std(0xbfc2c6, 0.7, 0.0), ny = std(0xe8e6df, 0.7, 0.0);
+    var zc = UG.z + OPT.ugz, yP = uTopFace + UG.padT, y0 = yP + OPT.ugh;
+    UG.zc = zc; UG.y0 = y0;
+    box(UG.padW, UG.padT, UG.padL, M.velcro, UG.x, uTopFace, zc, UGG);
+    if (OPT.ugh > 0) [[-14, -40], [14, -40], [-10, 40], [10, 40]].forEach(function (p) { cyl(3, OPT.ugh, ny, UG.x + p[0], yP, zc + p[1], UGG, 12).name = 'ugPost'; });
+    var mid = plate(roundedRectShape(UG.L - 2 * UG.capL + 2, UG.W, 0.6), UG.H, y0, body); mid.position.set(UG.x, y0, zc); mid.name = 'ugBody'; UGG.add(mid);
     [-1, 1].forEach(function (s) {   // light-grey ribbed end caps (render)
-      var c = plate(roundedRectShape(UG.capL, UG.W + 0.4, UG.r), UG.H + 0.4, y0 - 0.2, cap); c.position.set(UG.x, y0 - 0.2, UG.z + s * (UG.L / 2 - UG.capL / 2)); c.name = 'ugBody'; UGG.add(c);
-      for (var k = 0; k < 9; k++) box(UG.W - 6, 0.3, 1.0, rib, UG.x, y0 + UG.H + 0.2, UG.z + s * (UG.L / 2 - 3 - k * 2.2), UGG);
+      var c = plate(roundedRectShape(UG.capL, UG.W + 0.4, UG.r), UG.H + 0.4, y0 - 0.2, cap); c.position.set(UG.x, y0 - 0.2, zc + s * (UG.L / 2 - UG.capL / 2)); c.name = 'ugBody'; UGG.add(c);
+      for (var k = 0; k < 9; k++) box(UG.W - 6, 0.3, 1.0, rib, UG.x, y0 + UG.H + 0.2, zc + s * (UG.L / 2 - 3 - k * 2.2), UGG);
     });
-    UG.usb = { x: UG.x, y: y0 + UG.portY, z: UG.z - UG.L / 2 - 0.2 };
+    UG.usb = { x: UG.x, y: y0 + UG.portY, z: zc - UG.L / 2 - 0.2 };
     box(8.94, 3.2, 0.4, dark, UG.x, UG.usb.y - 1.6, UG.usb.z + 0.1, UGG);                 // receptacle mouth
-    UG.strapZ.forEach(function (sz) {                                                          // straps: over the body, down its sides, under the top plate
-      box(UG.W + 2, 1.0, UG.strapW, M.strap, UG.x, y0 + UG.H + 0.4, UG.z + sz, UGG);
-      [-1, 1].forEach(function (s) { box(1.0, UG.H + UG.padT + 1.4, UG.strapW, M.strap, UG.x + s * (UG.W / 2 + 1.5), uTopFace, UG.z + sz, UGG); });
+    UG.strapZ.forEach(function (sz) {                                                          // straps: over the body, down its sides to the plate
+      box(UG.W + 2, 1.0, UG.strapW, M.strap, UG.x, y0 + UG.H + 0.4, zc + sz, UGG);
+      [-1, 1].forEach(function (s) { box(1.0, y0 + UG.H + 1.4 - uTopFace, UG.strapW, M.strap, UG.x + s * (UG.W / 2 + 1.5), uTopFace, zc + sz, UGG); });
     });
   })();
 
   // ---- Cable: up/down right-angle plug in the UNO Q (cable straight up through the nose opening of the top plate), right/left
-  // right-angle plug in the UGen300 front face (cable to the right), lead through the waypoints; length and tightest bend measured on the drawn lead.
+  // right-angle plug in the UGen300 front face (cable to the right). Route: "under" when the UGen300 sits high enough for the lead to
+  // bend forward under it (underside >= plug top + bend radius + lead radius), else "over" (up through the body: a clash, measured).
+  // Every corner is a circular arc of CAB.routeR; length and tightest bend measured on the drawn lead.
   (function () {
     var plugM = std(0x1b1c1f, 0.6, 0.05), lead = std(0x26282c, 0.65, 0.05);
     function cylY(r, y0, y1, x, z) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 16), plugM)); m.position.set(x, (y0 + y1) / 2, z); CABG.add(m); return m; }
-    function cylZ(r, z0, z1, x, y) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(z1 - z0), 16), plugM)); m.rotation.x = Math.PI / 2; m.position.set(x, y, (z0 + z1) / 2); CABG.add(m); return m; }
-    var A = UNOQ.usb, B = UG.usb, mold = CAB.along - CAB.far - CAB.srLen;
-    // UNO Q end: body forward of the mouth, from CAB.far below the tongue axis to the moulding top; strain relief up
-    box(CAB.udW, CAB.far + mold, CAB.depth, plugM, A.x, A.y - CAB.far, A.z - CAB.depth / 2, CABG);
-    cylY(CAB.srR, A.y + mold, A.y + mold + CAB.srLen, A.x, A.z - CAB.srAt);
-    var a0 = [A.x, A.y + mold + CAB.srLen, A.z - CAB.srAt];
-    // UGen300 end: body forward of the front face, thin (6.4) vertically, cable leaving to the right (+x)
     function cylX(r, x0, x1, y, z) { var m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(x1 - x0), 16), plugM)); m.rotation.z = Math.PI / 2; m.position.set((x0 + x1) / 2, y, z); CABG.add(m); return m; }
+    var A = UNOQ.usb, B = UG.usb, mold = CAB.along - CAB.far - CAB.srLen, Rr = CAB.routeR, rl = CAB.od / 2;
+    box(CAB.udW, CAB.far + mold, CAB.depth, plugM, A.x, A.y - CAB.far, A.z - CAB.depth / 2, CABG);
+    cylY(CAB.srR, A.y + mold, A.y + mold + CAB.srLen, A.x, A.z - CAB.srAt).name = 'srUno';
+    var a0 = [A.x, A.y + mold + CAB.srLen, A.z - CAB.srAt];
     box(CAB.far + mold, CAB.thick, CAB.depth, plugM, B.x - CAB.far + (CAB.far + mold) / 2, B.y - CAB.thick / 2, B.z - CAB.depth / 2, CABG);
     cylX(CAB.srR, B.x + mold, B.x + mold + CAB.srLen, B.y, B.z - CAB.srAt);
     var b0 = [B.x + mold + CAB.srLen, B.y, B.z - CAB.srAt];
-    // route: corner points (CAB.way), each corner replaced by a circular arc of radius CAB.routeR, straights sampled every 1 mm
-    var K = CAB.way(a0, b0).map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }), D = [K[0].clone()], Rr = CAB.routeR;
+    // route search: corner lists whose fillets (radius Rr) fit their segments; the shortest one is drawn
+    function fits(K) {
+      var n = K.length, seg = [], t = [0];
+      for (var i = 0; i < n - 1; i++) seg.push(Math.hypot(K[i + 1][0] - K[i][0], K[i + 1][1] - K[i][1], K[i + 1][2] - K[i][2]));
+      for (var i = 1; i < n - 1; i++) { var u = [0, 1, 2].map(function (c) { return (K[i - 1][c] - K[i][c]) / seg[i - 1]; }), v = [0, 1, 2].map(function (c) { return (K[i + 1][c] - K[i][c]) / seg[i]; });
+        var th = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))); if (th < 0.05) return -1; t.push(Rr / Math.tan(th / 2)); }
+      t.push(0); for (var i = 0; i < n - 1; i++) if (t[i] + t[i + 1] > seg[i] - 0.05) return -1;
+      return seg.reduce(function (x, y) { return x + y; }, 0);
+    }
+    var under = UG.y0 - 0.2 - rl - 0.1 >= a0[1] + Rr + 0.1, K = null, best = 1e9, c, L;
+    if (under) {
+      var Hl = a0[1] + Rr + 0.1;
+      for (var dz = 2 * Rr + 1; dz <= 2 * Rr + 30; dz += 1) for (var dx = Rr + 1; dx <= 60; dx += 1) {
+        c = [a0, [a0[0], Hl, a0[2]], [a0[0], Hl, b0[2] - dz], [b0[0] + dx, b0[1], b0[2] - dz], [b0[0] + dx, b0[1], b0[2]], b0]; L = fits(c); if (L > 0 && L < best) { best = L; K = c; } }
+    }
+    if (!K) {
+      under = false;
+      for (var Ho = Math.max(a0[1] + 38.65, b0[1] + 31); Ho <= Math.max(a0[1] + 38.65, b0[1] + 31) + 20; Ho += 2) for (var d1 = 0; d1 >= -6; d1 -= 2)
+        for (var xk = 10; xk <= 60; xk += 2.5) for (var zk = -45; zk <= 0; zk += 2.5) for (var D = Rr + 1; D <= 50; D += 2) {
+          c = [a0, [a0[0], Ho, a0[2] + d1], [b0[0] + xk, Ho, a0[2] + zk], [b0[0] + D, b0[1], b0[2]], b0]; L = fits(c); if (L > 0 && L < best) { best = L; K = c; } }
+    }
+    CAB.routeFound = !!K;
+    if (!K) K = [a0, [a0[0], a0[1] + 38.65, a0[2] - 3.5], [b0[0] + 22.85, a0[1] + 38.65, a0[2] - 17.5], [b0[0] + 20.85, b0[1], b0[2]], b0];   // fallback (bends will be tighter: measured)
+    CAB.route = under ? 'under' : 'over';
+    K = K.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); });
+    var D = [K[0].clone()];
     function straight(p, q) { var n = Math.max(1, Math.ceil(p.distanceTo(q))); for (var s = 1; s <= n; s++) D.push(p.clone().lerp(q, s / n)); }
     var last = K[0];
     for (var i = 1; i < K.length - 1; i++) {
@@ -722,19 +771,90 @@
     }
     straight(last, K[K.length - 1]);
     var curve = new THREE.CatmullRomCurve3(D, false, 'centripetal');
-    var tm = new THREE.Mesh(new THREE.TubeGeometry(curve, 240, CAB.od / 2, 12, false), lead); tm.castShadow = true; CABG.add(tm);
-    var N = 800, P = curve.getSpacedPoints(N), len = curve.getLength(), rMin = 1e9, at = null;
-    for (var i = 12; i <= N - 12; i++) {   // circumradius over a 2 x 12-step chord (about 2 x 1.4 mm)
+    var tm = new THREE.Mesh(new THREE.TubeGeometry(curve, 300, rl, 12, false), lead); tm.castShadow = true; CABG.add(tm);
+    var N = 1000, P = curve.getSpacedPoints(N), len = curve.getLength(), rMin = 1e9;
+    for (var i = 12; i <= N - 12; i++) {   // circumradius over a 2 x 12-step chord
       var a = P[i - 12], b = P[i], c = P[i + 12], ab = a.distanceTo(b), bc = b.distanceTo(c), ca = c.distanceTo(a);
       var cr = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).length();
-      var r = cr > 1e-9 ? ab * bc * ca / (2 * cr) : 1e9; if (r < rMin) { rMin = r; at = b; }
+      var r = cr > 1e-9 ? ab * bc * ca / (2 * cr) : 1e9; if (r < rMin) rMin = r;
     }
-    // overall length a real cable needs: lead + both plugs measured along the cable path (tongue axis to strain-relief end = CAB.along - CAB.far,
-    // plus the tongue in the receptacle, as the maker measures L)
-    CAB.m = { lead: len, need: len + 2 * (CAB.along - CAB.far) + 2 * 6.55, rMin: rMin, rMinAt: at ? [at.x, at.y - uBottomTop, at.z] : null,
-      pts: P.filter(function (p, k) { return k % 4 === 0; }).map(function (p) { return [p.x, p.y, p.z]; }) };
-    UNOQ.cableMid = P[Math.round(N * 0.55)];
+    // overall length a real cable needs: lead + both plugs along the cable path (tongue axis to strain-relief end) + the tongues
+    CAB.m = { lead: len, need: len + 2 * (CAB.along - CAB.far) + 2 * 6.55, rMin: rMin, pts: P.filter(function (p, k) { return k % 4 === 0; }).map(function (p) { return [p.x, p.y, p.z]; }) };
+    UNOQ.cableMid = P[Math.round(N * 0.5)];
   })();
+
+  // ---- Fit numbers, measured in this scene on every load (Options panel note, legend Fit list, window.__fit.res for the headless check)
+  function measureFit() {
+    ref4.updateMatrixWorld(true);
+    var inv = new THREE.Matrix4().copy(ref4.matrixWorld).invert(), deck = uBottomTop, rl = CAB.od / 2, Q = {};
+    function vis(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
+    function meshes(g) { var a = []; g.traverse(function (m) { if (m.isMesh && vis(m)) a.push(m); }); return a; }
+    function bb(m) { return new THREE.Box3().setFromObject(m).applyMatrix4(inv); }
+    function named(n) { var a = []; ref4.traverse(function (m) { if (m.isMesh && m.name === n && vis(m)) a.push(m); }); return a; }
+    function verts(list) { var out = []; list.forEach(function (m) { var p = m.geometry.attributes.position, v = new THREE.Vector3();
+      for (var i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).applyMatrix4(inv); out.push([v.x, v.y, v.z]); } }); return out; }
+    function boxGap(A, B) { var dx = Math.max(0, A.min.x - B.max.x, B.min.x - A.max.x), dy = Math.max(0, A.min.y - B.max.y, B.min.y - A.max.y), dz = Math.max(0, A.min.z - B.max.z, B.min.z - A.max.z);
+      var g = Math.sqrt(dx * dx + dy * dy + dz * dz); if (g > 0) return g;
+      return -Math.min(Math.min(A.max.x, B.max.x) - Math.max(A.min.x, B.min.x), Math.min(A.max.y, B.max.y) - Math.max(A.min.y, B.min.y), Math.min(A.max.z, B.max.z) - Math.max(A.min.z, B.min.z)); }
+    function gap(listA, listB) { var best = 1e9; listA.forEach(function (a) { var A = bb(a); listB.forEach(function (b) { best = Math.min(best, boxGap(A, bb(b))); }); }); return best; }
+    var P = window.__props, yMinB = Math.min.apply(null, P.map(function (p) { return p.yMin; })), yMaxB = Math.max.apply(null, P.map(function (p) { return p.yMax; }));
+    function disc(vs) { var inMax = -1e9, above = 1e9, below = 1e9;
+      vs.forEach(function (v) { P.forEach(function (p) { var pen = p.R - Math.hypot(v[0] - p.x, v[2] - p.z); if (pen > inMax) inMax = pen; if (pen > 0) { above = Math.min(above, v[1] - p.yMax); below = Math.min(below, p.yMin - v[1]); } }); });
+      return { inMax: inMax, above: above, below: below }; }
+    // UNO Q
+    var uv = verts(meshes(XG)), uTopY = Math.max.apply(null, uv.map(function (v) { return v[1]; }));
+    Q.unoTop = uTopY - deck; Q.unoTopGap = uTop - uTopY;
+    var hi = disc(uv.filter(function (v) { return v[1] >= yMinB; })), lo = disc(uv);
+    Q.unoBladeIn = hi.inMax;            // > 0: parts at blade height inside a disc (clash)
+    Q.unoPlanIn = lo.inMax; Q.unoBelow = lo.below;
+    Q.unoRx = gap(meshes(XG), named('rx')); Q.unoXiao = gap(meshes(XG), named('xiao'));
+    var stand = []; ref4.traverse(function (m) { if (m.isMesh && vis(m) && m.geometry.type === 'CylinderGeometry' && Math.abs(m.geometry.parameters.height - UF.standoffH) < 1e-6 && m.geometry.parameters.radiusTop === UF.standoffD / 2) stand.push(m); });
+    Q.unoStand = gap(meshes(XG), stand); Q.unoAnt = gap(meshes(XG), named('antTube'));
+    // UGen300 body against cylinders (surface points), props, standoff heads
+    var BB = new THREE.Box3(); named('ugBody').forEach(function (m) { BB.union(bb(m)); });
+    Q.ugBottom = BB.min.y - deck; Q.ugTop = BB.max.y - deck; Q.ugZ = [BB.min.z, BB.max.z]; Q.ugX = [BB.min.x, BB.max.x];
+    function cylPts(m) { var g = m.geometry.parameters, out = [], v = new THREE.Vector3();
+      for (var i = 0; i <= 24; i++) for (var k = 0; k < 24; k++) { var f = i / 24, r = g.radiusBottom + (g.radiusTop - g.radiusBottom) * f, a = k / 24 * 2 * Math.PI;
+        v.set(r * Math.cos(a), -g.height / 2 + g.height * f, r * Math.sin(a)).applyMatrix4(m.matrixWorld).applyMatrix4(inv); out.push(v.clone()); } return out; }
+    function vsBody(list) { var ins = [], dmin = 1e9; list.forEach(function (m) { cylPts(m).forEach(function (p) { if (BB.containsPoint(p)) ins.push(p); else dmin = Math.min(dmin, BB.distanceToPoint(p)); }); });
+      if (!ins.length) return { clear: dmin };
+      var yMx = Math.max.apply(null, ins.map(function (p) { return p.y; })), yMn = Math.min.apply(null, ins.map(function (p) { return p.y; }));
+      return { into: Math.min(yMx - BB.min.y, BB.max.y - yMn), top: yMx - deck }; }
+    var tubes = named('antTube'), heads = [];
+    ref4.traverse(function (m) { if (m.isMesh && vis(m) && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop === 1.8 && m.geometry.parameters.height === 1.4 && bb(m).min.y > uTop) heads.push(m); });
+    Q.vs = { tube1: vsBody([tubes[0]]), tube2: vsBody([tubes[1]]), whip: vsBody(named('camWhip')), cup: vsBody(named('gpsCup')), mast: vsBody(named('gpsMast')), heads: vsBody(heads) };
+    var posts = named('ugPost'); Q.postAnt = posts.length ? gap(posts, tubes.concat(named('camWhip'))) : null;
+    var gd = disc(verts(meshes(UGG))); Q.ugDiscIn = gd.inMax; Q.ugAbove = gd.above;
+    // cable
+    var pts = CAB.m.pts; Q.route = CAB.route; Q.lead = CAB.m.lead; Q.need = CAB.m.need; Q.rMin = CAB.m.rMin;
+    Q.leadInBody = 0; for (var i = 1; i < pts.length; i++) { var q = new THREE.Vector3(pts[i][0], pts[i][1], pts[i][2]); if (BB.distanceToPoint(q) < rl) Q.leadInBody += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); }
+    var sr = named('srUno')[0], sb = bb(sr); Q.srInBody = BB.intersectsBox(sb) ? sb.max.y - BB.min.y : -(BB.min.y - sb.max.y);
+    Q.cabProp = 1e9; pts.forEach(function (q) { P.forEach(function (p) { var d = Math.hypot(q[0] - p.x, q[2] - p.z), dy = q[1] < p.yMin ? p.yMin - q[1] : (q[1] > p.yMax ? q[1] - p.yMax : 0); Q.cabProp = Math.min(Q.cabProp, Math.hypot(Math.max(0, d - p.R), dy) - rl); }); });
+    // lead and plug strain relief against the top-plate outline (DXF data of this page), at plate height
+    var TP = MODL.top;
+    function pip(x, y, L) { var c = false; for (var i = 0, j = L.length - 1; i < L.length; j = i++) { var xi = L[i][0], yi = L[i][1], xj = L[j][0], yj = L[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+    function edge(x, y, L) { var best = 1e9; for (var i = 0, j = L.length - 1; i < L.length; j = i++) { var ax = L[j][0], ay = L[j][1], dx = L[i][0] - ax, dy = L[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(x - ax - t * dx, y - ay - t * dy)); } return best; }
+    function pen(x, z, r) { var y = -z, inside = pip(x, y, TP.loops[0]) && !TP.loops.slice(1).some(function (L) { return pip(x, y, L); }), d = Math.min.apply(null, TP.loops.map(function (L) { return edge(x, y, L); })); return inside ? d + r : r - d; }
+    var pr = -1e9; pts.forEach(function (q) { if (q[1] >= uTop - rl && q[1] <= uTopFace + rl) pr = Math.max(pr, pen(q[0], q[2], rl)); });
+    if (sb.max.y >= uTop && sb.min.y <= uTopFace) pr = Math.max(pr, pen((sb.min.x + sb.max.x) / 2, (sb.min.z + sb.max.z) / 2, (sb.max.x - sb.min.x) / 2));
+    Q.prong = pr;
+    // note lines [text, bad]
+    function mm(v) { return v.toFixed(1) + ' mm'; }
+    function cl(v, name) { return v.clear !== undefined ? [name + ' ' + mm(v.clear) + ' clear', false] : [name + ': CLASH, ' + mm(v.into) + ' into the body', true]; }
+    var L = [];
+    L.push(['UNO Q: ' + (Q.unoBladeIn > 0 ? 'CLASH, parts at blade height ' + mm(Q.unoBladeIn) + ' inside a prop disc' : 'parts at blade height ' + mm(-Q.unoBladeIn) + ' outside the prop discs') +
+      '; header tops ' + mm(Q.unoTop) + ' above the deck, ' + mm(Q.unoTopGap) + ' under the top plate; receiver ' + mm(Q.unoRx) + ', ESP32 ' + mm(Q.unoXiao) + ', tail standoffs ' + mm(Q.unoStand) + '.', Q.unoBladeIn > 0 || Q.unoTopGap < 0 || Q.unoRx < 0]);
+    L.push(['UGen300 underside ' + mm(Q.ugBottom) + ', top ' + mm(Q.ugTop) + ' above the deck; body z ' + Q.ugZ[0].toFixed(1) + '..' + Q.ugZ[1].toFixed(1) + '.', false]);
+    [cl(Q.vs.tube1, 'Front-left antenna tube'), cl(Q.vs.tube2, 'second antenna tube'), cl(Q.vs.whip, 'Camera whip'), cl(Q.vs.cup, 'GPS cup'), cl(Q.vs.mast, 'GPS mast'), cl(Q.vs.heads, 'Nose standoff heads')].forEach(function (x) { L.push(x); });
+    L.push(['UGen300 vs props: ' + (Q.ugDiscIn > 0 ? mm(Q.ugDiscIn) + ' inside the discs in plan, ' + mm(Q.ugAbove) + ' above the blades' : 'outside the discs') + '.', Q.ugDiscIn > 0 && Q.ugAbove < 0]);
+    L.push(['Cable (' + (Q.route === 'under' ? 'under the UGen300' : 'up through the UGen300 body') + '): lead ' + mm(Q.lead) + ', needs a ' + mm(Q.need) + ' cable; 10 in (254 mm): ' + (Q.need <= CAB.lenMM ? 'OK' : 'TOO SHORT by ' + mm(Q.need - CAB.lenMM)) + '; tightest bend ' + mm(Q.rMin) + (Q.rMin >= CAB.bendR ? ' (OK, min 20)' : ' (FAIL, min 20)') + '.', Q.need > CAB.lenMM || Q.rMin < CAB.bendR]);
+    if (Q.leadInBody > 0.5 || Q.srInBody > 0) L.push(['Cable: CLASH, ' + mm(Q.leadInBody) + ' of lead inside the UGen300 body' + (Q.srInBody > 0 ? ', plug ' + mm(Q.srInBody) + ' into its underside' : '') + '.', true]);
+    else L.push(['Cable clear of the UGen300 body (' + mm(-Q.srInBody) + ' under it at the plug).', false]);
+    L.push([Q.prong > 0 ? 'Cable: CLASH, ' + mm(Q.prong) + ' into the right nose prong of the top plate.' : 'Cable ' + mm(-Q.prong) + ' clear of the top plate.', Q.prong > 0]);
+    L.push(['Cable ' + mm(Q.cabProp) + ' from the nearest prop swept volume.', Q.cabProp < 0]);
+    Q.lines = L;
+    return Q;
+  }
   // <<< UNO Q + UGEN300
 
   // Canvas label sprite (house style), used for the scale bar.
@@ -824,7 +944,7 @@
     { id: 'rx', a: [-19, uBottomTop + 3.4, 26], t: 'Happymodel EP2 ELRS RX', s: 'rear-left, clear heat shrink', hide: { top: 1 } },
     { id: 'xiao', a: [XIAO.x + 10, uTop - 3, XIAO.z], t: 'Seeed XIAO ESP32-C3', s: 'telemetry bridge, under the top plate' },
     { id: 'uno', a: [-14, uBottomTop + 16, 10], t: 'Arduino UNO Q (flight controller)', s: '68.6 x 53.3 mm, on crossbars on the bottom plate', hide: { top: 1 } },
-    { id: 'ugen', a: [UG.x - 30, uTopFace + UG.padT + UG.H + 0.5, UG.z], t: 'ASUS UGen300 (Hailo-10H)', s: UG.callout },
+    { id: 'ugen', a: [UG.x - 20, UG.y0 + UG.H + 0.5, UG.zc], t: 'ASUS UGen300 (Hailo-10H)', s: UG.callout },
     { id: 'cab', a: [UNOQ.cableMid.x, UNOQ.cableMid.y, UNOQ.cableMid.z], t: 'USB-C to USB-C cable', s: CAB.callout },
     { id: 'esc', a: [escX, uArmTop + U.esc.H, -escZ], t: '20 A BLHeli_S ESC x4', s: 'on the arms under black tape' },
     { id: 'motor', a: [M1.x, uArmTop + 12, M1.z], t: 'iFlight XING2 1404 3800KV x4', s: '1 + 2 CCW, 3 + 4 CW' },
@@ -863,7 +983,7 @@
       var lim = bottom; for (var i = arr.length - 1; i >= 0; i--) { arr[i].ly = Math.min(arr[i].ly, lim - arr[i].h); lim = arr[i].ly - 8; }
     }
     var minX = L.reduce(function (m, c) { return Math.min(m, c.x); }, 1e9), maxX = R.reduce(function (m, c) { return Math.max(m, c.x); }, -1e9);
-    var lR = Math.max(minX - 40, leg.right + 14 + maxW(L)), rL = Math.min(maxX + 40, W - 16 - maxW(R));
+    var lR = Math.max(minX - 40, leg.right + 14 + maxW(L)), opEl = document.getElementById('opts'), opL = opEl && opEl.getClientRects().length ? opEl.getBoundingClientRect().left - 14 : W - 16, rL = Math.min(maxX + 40, opL - maxW(R));   // right column stays left of the Options panel
     place(L, 56); place(R, ctr.bottom + 12);
     L.forEach(function (c) { c.lx = lR - c.el.offsetWidth; c.ex = lR; });
     R.forEach(function (c) { c.lx = rL; c.ex = rL; });
@@ -941,7 +1061,35 @@
 
   fcGroup.visible = GM.visible = GMP.visible = false; PIG.visible = false; piCase.visible = false;   // as-built FC, its leads, Orange Pi
   MIDS.forEach(function (m) { m.visible = false; });                                                  // four standoffs: nose and tail pairs
-  window.__fit = { root: ref4, deck: uBottomTop, top: uTop, topFace: uTopFace, uno: XG, ugen: UGG, cable: CABG, cab: CAB, ug: UG, unoUsb: UNOQ.usb, props: window.__props };
+  window.__fit = { root: ref4, deck: uBottomTop, top: uTop, topFace: uTopFace, uno: XG, ugen: UGG, cable: CABG, cab: CAB, ug: UG, unoUsb: UNOQ.usb, props: window.__props, opt: OPT };
+  window.__fit.res = measureFit();
+
+  // Options panel (gen_ref4_unoq_ugen.py; markup and look as quad4_ref_render_options.html): radios show the hash state; a change rewrites
+  // the hash and reloads; the note lists the fit lines measured in this scene (window.__fit.res).
+  (function () {
+    var res = window.__fit.res, noteEl = document.getElementById('optsN'), fitL = document.getElementById('fitL');
+    if (noteEl) res.lines.forEach(function (n) { var p = document.createElement('p'); p.textContent = n[0]; if (n[1]) p.className = 'nofit'; noteEl.appendChild(p); });
+    if (fitL) res.lines.forEach(function (n) { var li = document.createElement('li'); li.textContent = n[0]; if (n[1]) li.className = 'nofit'; fitL.appendChild(li); });
+    document.querySelectorAll('#opts input[type="radio"]').forEach(function (i) { i.checked = +i.value === OPT[i.name]; });
+    function hashFor(o) {
+      var t = (location.hash || '').replace(/^#/, '').split(/[,&;]/).filter(function (x) { return x && !/^(so|ugh|ugz|unoz)-/i.test(x); });
+      if (o.so !== SO_BUILT) t.push('so-' + o.so); ['ugh', 'ugz', 'unoz'].forEach(function (k) { if (o[k]) t.push(k + '-' + o[k]); });
+      return t.length ? '#' + t.join(',') : '';
+    }
+    document.querySelectorAll('#opts input[type="radio"]').forEach(function (i) {
+      i.addEventListener('change', function () { if (!i.checked) return; var o = Object.assign({}, OPT); o[i.name] = +i.value;
+        history.replaceState(null, '', location.pathname + location.search + hashFor(o)); location.reload(); });
+    });
+    var op = document.getElementById('opts'), ot = document.getElementById('optsT'), ct = document.getElementById('ctrls');
+    function place() { if (op && ct) op.style.top = Math.round(ct.getBoundingClientRect().bottom + 8) + 'px'; }
+    if (op && ot) {
+      if (window.innerWidth < 700) op.classList.add('closed');
+      ot.onclick = function () { op.classList.toggle('closed'); ot.setAttribute('aria-expanded', op.classList.contains('closed') ? 'false' : 'true'); };
+      ot.setAttribute('aria-expanded', op.classList.contains('closed') ? 'false' : 'true');
+    }
+    place(); window.addEventListener('resize', place);
+    window.__toggles = { get: function () { return Object.assign({}, OPT); }, hash: hashFor };
+  })();
   var frames = 0;
   window.__pause = false;
   function loop() { requestAnimationFrame(loop); if (window.__pause) return; renderer.render(scene, camera); layoutCallouts(); if (++frames === 3) window.__rendered = true; }
