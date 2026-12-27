@@ -35,7 +35,7 @@
 <script src="lib/legend_panel.js"></script>
 <style id="homeCss">/* ui_chrome.py: Home button (link back to the gallery) */ #bHome { display:inline-block; background:var(--panel, var(--card, rgba(255,255,255,0.88))); color:var(--fg, var(--ink, inherit)); border:1px solid var(--line, #c3c8cf); border-radius:6px; padding:6px 10px; font:inherit; font-size:13px; line-height:normal; text-decoration:none; cursor:pointer; box-sizing:border-box; } #bHome:hover { border-color:var(--muted, #888); } #bHome.fixed { position:fixed; right:16px; top:16px; z-index:22; }</style>
 <script src="lib/callouts.js"></script>
-<style id="optsCss">/* onboard.py: Options panel (FC / companion radio buttons) */ #opts { position:fixed; right:16px; top:60px; z-index:3; background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:4px 10px 8px; font-size:12px; line-height:1.35; backdrop-filter:blur(4px); max-height:calc(100vh - 80px); overflow:auto; } #optsT { background:transparent; border:0; padding:3px 0; font-weight:600; font-size:12px; color:var(--fg); width:100%; text-align:left; } #optsT::after { content:" \2212"; color:var(--muted); } #opts.closed #optsT::after { content:" +"; } #opts.closed #optsB { display:none; } #opts fieldset { border:0; margin:4px 0 0; padding:0; min-width:0; } #opts legend { color:var(--muted); padding:0; margin:0 0 1px; font-size:11px; } #opts label { display:block; padding:1px 0; cursor:pointer; white-space:nowrap; } #opts input { margin:0 6px 0 0; vertical-align:-2px; } button:disabled { opacity:0.45; cursor:not-allowed; } #optsN { max-width:230px; margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; } #opts { max-width:min(300px, calc(100vw - 32px)); max-height:calc(100vh - 80px); overflow:auto; } #opts label { white-space:normal; display:block; padding-left:22px; text-indent:-22px; } #optsN { margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit, #fitL li.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; } #legend img.dwg { width:100%; background:#fff; border:1px solid var(--line); border-radius:4px; margin-top:4px; } #legend a { color:inherit; }</style>
+<style id="optsCss">/* onboard.py: Options panel (FC / companion radio buttons) */ #opts { position:fixed; right:16px; top:60px; z-index:3; background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:4px 10px 8px; font-size:12px; line-height:1.35; backdrop-filter:blur(4px); max-height:calc(100vh - 80px); overflow:auto; } #optsT { background:transparent; border:0; padding:3px 0; font-weight:600; font-size:12px; color:var(--fg); width:100%; text-align:left; } #optsT::after { content:" \2212"; color:var(--muted); } #opts.closed #optsT::after { content:" +"; } #opts.closed #optsB { display:none; } #opts fieldset { border:0; margin:4px 0 0; padding:0; min-width:0; } #opts legend { color:var(--muted); padding:0; margin:0 0 1px; font-size:11px; } #opts label { display:block; padding:1px 0; cursor:pointer; white-space:nowrap; } #opts input { margin:0 6px 0 0; vertical-align:-2px; } button:disabled { opacity:0.45; cursor:not-allowed; } #optsN { max-width:230px; margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; } #opts { max-width:min(300px, calc(100vw - 32px)); max-height:calc(100vh - 80px); overflow:auto; } #opts label { white-space:normal; display:block; padding-left:22px; text-indent:-22px; } #optsN { margin-top:6px; border-top:1px solid var(--line); padding-top:4px; white-space:normal; color:var(--muted); font-size:11.5px; } #optsN:empty { display:none; } #optsN p { margin:3px 0; } #optsN p.nofit, #fitL li.nofit { color:var(--warn); font-weight:600; } :root { --warn:#ff8a80; } :root[data-theme="light"] { --warn:#b3261e; } #legend img.dwg { width:100%; background:#fff; border:1px solid var(--line); border-radius:4px; margin-top:4px; } #legend a { color:inherit; } #opts .vr { display:flex; gap:10px; align-items:baseline; padding:1px 0; } #opts .vr span { flex:1; } #opts .vr label { display:inline; padding:0; text-indent:0; white-space:nowrap; }</style>
 </head>
 <body>
 <div id="legend">
@@ -59,6 +59,7 @@
     <li>No new holes: the base uses five existing free bottom-plate holes; the Wing is held by its own four stack-screw holes.</li>
     <li>The Wing and the carrier touch only the four grommets. Travel allowed on the rubber: 1.0 mm in any direction. Leave slack in every lead between the Wing and the frame.</li>
     <li>Margins used: 3 mm from rigid parts to a prop swept volume, 5 mm for wires.</li>
+    <li>Show on / off in the Options panel only hides parts in the view; the fit lines are always measured with every part in place.</li>
     <li>Receiver: moved to the tail of the bottom plate (the base covers its as-built place). Companion computer not drawn.</li>
     <li>Not drawn: ESC power leads from the VESC and G pads, ESC signal runs, the input capacitor, and the front and rear leads beyond 8 mm.</li>
     <li>Assumed: grommet neck 1.6 mm wide, brass sleeve 3.2 mm outside diameter, board thickness 1.6 mm, stack height 13 mm (maker&#x27;s figure), header row positions (manual drawing), thread of the Wing spacers M2, press-nut flange 4.6 x 0.8 mm, ESC positions on the arms.</li>
@@ -99,6 +100,12 @@
     <label><input type="radio" name="so" value="35"> 35 mm</label>
     <label><input type="radio" name="so" value="40"> 40 mm</label>
     <label><input type="radio" name="so" value="45"> 45 mm</label>
+  </fieldset>
+  <fieldset id="optsV"><legend>Show (view only; fit numbers unchanged)</legend>
+    <div class="vr"><span>Top carbon plate</span><label><input type="radio" name="v-tp" data-show="tp" value="on"> on</label><label><input type="radio" name="v-tp" data-show="tp" value="off"> off</label></div>
+    <div class="vr"><span>Flight controller (Wing)</span><label><input type="radio" name="v-fc" data-show="fc" value="on"> on</label><label><input type="radio" name="v-fc" data-show="fc" value="off"> off</label></div>
+    <div class="vr"><span>Top printed part (carrier)</span><label><input type="radio" name="v-car" data-show="car" value="on"> on</label><label><input type="radio" name="v-car" data-show="car" value="off"> off</label></div>
+    <div class="vr"><span>Bottom printed part (base)</span><label><input type="radio" name="v-base" data-show="base" value="on"> on</label><label><input type="radio" name="v-base" data-show="base" value="off"> off</label></div>
   </fieldset>
   <div id="optsN"></div>
   </div>
@@ -261,7 +268,7 @@
   // --- frame: cross plate under the arms, arms, HD_CARGO bottom plate (press nuts) on the arm roots, standoffs, HD_CARGO top plate ---
   ref4.add(plate(modlShape('cross'), UF.braceT, uBrace, M.carbonEdge));
   ref4.add(plate(modlShape('bottom'), UF.plateT, uBottom));
-  ref4.add(plate(modlShape('top'), UF.plateT, uTop));
+  var TOPPLATE = plate(modlShape('top'), UF.plateT, uTop); TOPPLATE.name = 'topPlate'; ref4.add(TOPPLATE);   // gen_ref4_wing_mount.py: show / hide
   (function () {
     var sg = new THREE.CylinderGeometry(UF.standoffD / 2, UF.standoffD / 2, UF.standoffH, 12), b = new THREE.CylinderGeometry(1.8, 1.8, 1.4, 12);
     UF.standoffs.forEach(function (p) {
@@ -1016,7 +1023,7 @@
       var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(part.mesh.i); geo.computeVertexNormals();
       var me = shadowed(new THREE.Mesh(geo, m)); g.add(me);
       var lp = []; part.edges.forEach(function (e) { for (var k = 0; k < e.length - 1; k++) { lp.push(e[k][0], uBottomTop + e[k][2], -e[k][1], e[k + 1][0], uBottomTop + e[k + 1][2], -e[k + 1][1]); } });
-      if (lp.length) { var lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); g.add(new THREE.LineSegments(lg, mat.edge)); }
+      if (lp.length) { var lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); var le = new THREE.LineSegments(lg, mat.edge); g.add(le); me.userData.edges = le; }
       return me; }
     function fcyl(r, z0, z1, m, x, y, g, name, seg) { var c = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, z1 - z0, seg || 20), m)); c.position.copy(S(x, y, (z0 + z1) / 2)); c.name = name || ''; g.add(c); return c; }
     cad(G.base, mat.base, XF).name = 'base';
@@ -1245,6 +1252,7 @@
     var cen = ref4.localToWorld(new THREE.Vector3(0, 20, 0)).project(camera), cx = (cen.x + 1) / 2 * W;
     var L = [], R = [];
     CALL.forEach(function (c) {
+      if (c.off) return;   // part hidden in the Options panel
       var p = ref4.localToWorld(c.v.clone()).project(camera);
       c.x = (p.x + 1) / 2 * W; c.y = (1 - p.y) / 2 * H; c.w = c.el.offsetWidth; c.h = c.el.offsetHeight;
       var hid = c.hide && c.hide[curView];
@@ -1346,13 +1354,13 @@
     var res = window.__fit.res, noteEl = document.getElementById('optsN'), fitL = document.getElementById('fitL');
     if (noteEl) res.lines.filter(function (n, i) { return n[1] || i === 1 || i === 2 || i === 3; }).forEach(function (n) { var p = document.createElement('p'); p.textContent = n[0]; if (n[1]) p.className = 'nofit'; noteEl.appendChild(p); });
     if (fitL) res.lines.forEach(function (n) { var li = document.createElement('li'); li.textContent = n[0]; if (n[1]) li.className = 'nofit'; fitL.appendChild(li); });
-    document.querySelectorAll('#opts input[type="radio"]').forEach(function (i) { i.checked = String(i.value) === String(OPT[i.name]); });
+    document.querySelectorAll('#opts input[type="radio"]:not([data-show])').forEach(function (i) { i.checked = String(i.value) === String(OPT[i.name]); });
     function hashFor(o) {
       var t = (location.hash || '').replace(/^#/, '').split(/[,&;]/).filter(function (x) { return x && !/^(so|c|p|w|ms)-/i.test(x); });
       if (o.c !== 'ra') t.push('c-' + o.c); if (o.p !== 'plan') t.push('p-' + o.p); if (o.w !== 't') t.push('w-' + o.w); if (o.ms !== 'out') t.push('ms-' + o.ms); if (+o.so !== SO_DEF) t.push('so-' + o.so);
       return t.length ? '#' + t.join(',') : '';
     }
-    document.querySelectorAll('#opts input[type="radio"]').forEach(function (i) {
+    document.querySelectorAll('#opts input[type="radio"]:not([data-show])').forEach(function (i) {
       i.addEventListener('change', function () { if (!i.checked) return; var o = Object.assign({}, OPT); o[i.name] = i.name === 'so' ? +i.value : i.value;
         history.replaceState(null, '', location.pathname + location.search + hashFor(o)); location.reload(); });
     });
@@ -1364,7 +1372,30 @@
       ot.setAttribute('aria-expanded', op.classList.contains('closed') ? 'false' : 'true');
     }
     place(); window.addEventListener('resize', place);
-    window.__toggles = { get: function () { return Object.assign({}, OPT); }, hash: hashFor };
+    // Show / hide (view only): applied after measureFit, so the fit lines are always those of the full assembly. No reload; the hash keeps the state.
+    var SHOW = {}, SHOW_KEYS = ["tp", "fc", "car", "base"];
+    function toks() { return (location.hash || '').replace(/^#/, '').split(/[,&;]/).filter(function (x) { return x; }); }
+    function setTok(drop, tok) { var t = toks().filter(function (x) { return !drop.test(x); }); if (tok) t.push(tok);
+      history.replaceState(null, '', location.pathname + location.search + (t.length ? '#' + t.join(',') : '')); }
+    SHOW_KEYS.forEach(function (k) { SHOW[k] = toks().every(function (x) { return x.toLowerCase() !== k + '-off'; }); });
+    function applyShow() {
+      TOPPLATE.visible = SHOW.tp;                                  // the plate only: its screws, the GPS mast and the ESP32 stay
+      WG.visible = XW.visible = XP.visible = SHOW.fc;              // both boards, parts, pins, housings, leads, the J4 cable, the battery pigtail
+      XM.visible = SHOW.car;                                       // carrier and the four screws that hold the Wing to it
+      XF.children.forEach(function (o) { if (o.name === 'base') { o.visible = SHOW.base; if (o.userData.edges) o.userData.edges.visible = SHOW.base; } });   // printed base only; bolts, studs, sleeves, grommets stay
+      CALL.forEach(function (c) {
+        c.off = ((c.id === 'wing' || c.id === 'pwr') && !SHOW.fc) || (c.id === 'car' && !SHOW.car) || (c.id === 'base' && !SHOW.base);
+        c.el.style.display = c.line.style.display = c.dot.style.display = c.off ? 'none' : '';
+        if (c.id === 'frame') c.v.y = SHOW.tp ? uTopFace : uBottomTop;   // frame label moves to the bottom plate when the top plate is hidden
+      });
+      document.querySelectorAll('#opts input[data-show]').forEach(function (i) { i.checked = (i.value === 'on') === SHOW[i.getAttribute('data-show')]; });
+    }
+    function setShow(k, on) { if (SHOW_KEYS.indexOf(k) < 0) return; SHOW[k] = !!on; setTok(new RegExp('^' + k + '-(on|off)$', 'i'), on ? null : k + '-off'); applyShow(); }
+    document.querySelectorAll('#opts input[data-show]').forEach(function (i) { i.addEventListener('change', function () { if (i.checked) setShow(i.getAttribute('data-show'), i.value === 'on'); }); });
+    applyShow();
+    // Labels on/off (lib/callouts.js keeps the state only on the html element): write it to the hash as well, so it survives the reload an option change makes.
+    window.__onLabels = function (on) { setTok(/^nolabels$/i, on ? null : 'nolabels'); };
+    window.__toggles = { get: function () { return Object.assign({}, OPT); }, hash: hashFor, show: function () { return Object.assign({}, SHOW); }, setShow: setShow };
   })();
   var frames = 0;
   window.__pause = false;
