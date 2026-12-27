@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNO Q quad wiring renders</title>
+<style>
+:root { --bg:#f7f8f9; --fg:#15181c; --muted:#5b636e; --card:#fff; --line:#dde1e5; --link:#1f5fa8; }
+:root[data-theme="dark"] { --bg:#1d2024; --fg:#e6e8eb; --muted:#9aa3ad; --card:#25292e; --line:#3a3f46; --link:#8cb8ff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+.wrap { max-width:1400px; margin:0 auto; padding:20px 16px 40px; }
+a { color:var(--link); }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+h1 { font-size:22px; margin:0; }
+h2 { font-size:17px; margin:0 0 4px; }
+p { margin:0 0 8px; max-width:75ch; }
+#theme { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; }
+figure { margin:20px 0 0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; min-width:0; }
+figure img { display:block; width:100%; height:auto; }
+figcaption { padding:12px 16px; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:20px; align-items:start; }
+.note { color:var(--muted); font-size:14px; margin-top:24px; }
+.note p { max-width:90ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../">&larr; Current gallery</a></p>
+<header><h1>UNO Q quad wiring</h1><button id="theme" type="button">Dark</button></header>
+<p>Computer renders, not photos, of a quadcopter that uses an Arduino UNO Q as its flight controller. Click a picture for full size.</p>
+<!--HERO-->
+<figure><a href="top-labelled.jpg"><img src="top-labelled-small.jpg" alt="Top view of the wiring with a label for each of the 30 connections"></a><figcaption><h2>Every connection, labelled</h2>Pin, signal, colour and status for each wire. "Proposed" means suggested, not confirmed on the real build. "Planned" means not built yet.</figcaption></figure>
+<figure><a href="top.jpg"><img src="top-small.jpg" alt="Top view of the UNO Q, sensors, GPS, receiver, buzzer, four ESCs, motors and battery"></a><figcaption><h2>Seen from above</h2>The same scene without labels.</figcaption></figure>
+<div class="two">
+<figure><a href="imu-closeup.jpg"><img src="imu-closeup-small.jpg" alt="BMI270 motion sensor board with six soldered wires"></a><figcaption><h2>Motion sensor (BMI270)</h2>GND black, 3V3 red, SDA white, SCL grey, ADR purple, CS blue.</figcaption></figure>
+<figure><a href="header-closeup.jpg"><img src="header-closeup-small.jpg" alt="Four-pin connector in pins D10 to D13 of the UNO Q"></a><figcaption><h2>Pins D10 to D13</h2>D10 blue, D11 white, D12 purple, D13 grey. Only the motion sensor is wired in this view.</figcaption></figure>
+</div>
+<div class="note">
+<p>The ESCs, motors, battery, capacitor and power board are generic stand-ins, and the power board is planned, not built. Some wire colours, the GPS plug, the ground splitter and the ESC connectors are assumptions. This is not a verified build guide.</p>
+<p>Board artwork is adapted from the <a href="https://docs.arduino.cc/hardware/uno-q/">Arduino UNO Q</a> design files and the SparkFun <a href="https://github.com/sparkfun/SparkFun_Qwiic_6DoF_BMI270">BMI270</a> and <a href="https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP581">BMP581</a> boards. These renders are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Names and logos belong to their owners; no endorsement is implied.</p>
+</div>
+</div>
+<script>
+{ const r=document.documentElement,b=document.getElementById('theme'),s=t=>{r.dataset.theme=t;b.textContent=t==='dark'?'Light':'Dark'};
+let t='light';try{t=localStorage.getItem('quad5-gallery-theme')==='dark'?'dark':'light'}catch(e){} s(t);
+b.onclick=()=>{const n=r.dataset.theme==='dark'?'light':'dark';s(n);try{localStorage.setItem('quad5-gallery-theme',n)}catch(e){}} }
+</script>
+</body>
+</html>
