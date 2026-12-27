@@ -48,7 +48,7 @@
     <li><span class="sw" style="background:#1f6fe0"></span><b>Battery</b> - Zeee 2S 2200 mAh (BOM) under the cross plate, drawn as a blue wrap with a white label band; strap not drawn.</li>
     <li><span class="sw" style="background:#2e9e9a"></span><b>Motors, props, ESCs</b> - XING2 1404 3800KV (gunmetal bell, teal top), Gemfan 4024 translucent blue (3 + 4 CW, 1 + 2 CCW), 20 A ESCs taped on the arms.</li>
     <li><span class="sw" style="background:#2b2d31"></span><b>Other</b> - M100-PRO GPS on a tail mast, AKK A11T camera at the nose, EP2 RX rear-left, XIAO ESP32-C3 under the top plate.</li>
-    <li><span class="sw" style="background:#1f7a3a"></span><b>Options</b> (panel, top right) - one flight controller and one companion computer at a time. As built: Matek F405-WMO and Orange Pi Zero 3W. The other boards are the 5-inch page's models placed on this frame. Lucid H7 Wing, Lucid H7 V2 + PDB and ARKV6X + PAB need the 5-inch quad bottom plate v2 (30.5 x 30.5 M3 press nuts, same HD_CARGO outline); Every option is drawn with four standoffs (nose and tail pairs; the as-built drone has six). Lucid H7 Wing: photo-based model (retailer photos of the Triumph US build, manual p.51), shipped without headers; Wing connectors option adds Dupont housings on right-angle headers (top 25.3 mm: needs 30 mm standoffs) or upright on straight headers (wire top 43.5 mm: needs 45 mm standoffs). Standoffs option: 25 mm as built, 30 to 45 mm. AeroEggTech AET-H743-Basic: stock plate, foam tape, four standoffs (no middle pair), board centred; not NDAA (PRC), battery / ESC power on solder pads. iFlight BLITZ Wing H743: plate v2, four standoffs (no middle pair), board centred, right-angle pins; 16.8 mm stack; not NDAA (PRC), battery / ESC power on solder pads. Cube Orange+ and Raspberry Pi 5 do not fit and are drawn to show why. Wiring and the USB-C extender are drawn for the Matek only. Option mounts are a proposal (ASSUMED).</li>
+    <li><span class="sw" style="background:#1f7a3a"></span><b>Options</b> (panel, top right) - one flight controller and one companion computer at a time. As built: Matek F405-WMO and Orange Pi Zero 3W. The other boards are the 5-inch page's models placed on this frame. Lucid H7 Wing, Lucid H7 V2 + PDB and ARKV6X + PAB need the 5-inch quad bottom plate v2 (30.5 x 30.5 M3 press nuts, same HD_CARGO outline); Every option is drawn with four standoffs (nose and tail pairs; the as-built drone has six). Lucid H7 Wing: photo-based model (retailer photos of the Triumph US build, manual p.51), shipped without headers; Wing connectors option adds Dupont housings on right-angle headers (top 25.3 mm: needs 30 mm standoffs) or upright on straight headers (wire top 43.5 mm: needs 45 mm standoffs). Standoffs option: 25 mm as built, 30 to 45 mm. AeroEggTech AET-H743-Basic: stock plate, foam tape, four standoffs (no middle pair), board centred; not NDAA (PRC), battery / ESC power on solder pads. iFlight BLITZ Wing H743: plate v2, four standoffs (no middle pair), board centred, right-angle pins; 16.8 mm stack; not NDAA (PRC), battery / ESC power on solder pads. Arduino UNO Q as flight controller (added 2026-12-27): stock plate, on two carbon crossbars, USB-C forward; assumes ArduPilot runs on it; power distribution not drawn; the same placement as on the <a href="quad4_ref_render_unoq_ugen.html">UNO Q + UGen300 page</a>. Cube Orange+ and Raspberry Pi 5 do not fit and are drawn to show why. Wiring and the USB-C extender are drawn for the Matek only. Option mounts are a proposal (ASSUMED).</li>
   </ol>
   <div class="va"><b>Verified:</b> frame outlines, holes, thicknesses (DXF/STL); FC envelope, MCU, pad names (Matek); Pi PCB size (Orange Pi); kit parts (BOM). <b>Assumed:</b> FC holes 18.1 x 12.0 mm and part positions (from Matek's layout image, +/-0.3 mm); Pi part positions, holes and riser; battery, ESC, GPS, RX sizes; wiring; the Pi FPC antenna (not in the photos).</div>
   <div class="scale">1 unit = 1 mm; grid 10 / 50 mm; 6 in bar (1 in = 25.4 mm) ahead of the nose, under the drone in the side view; exact on the grid, the perspective top view reads 4-9 percent large. Drag to orbit, wheel to zoom, right-drag to pan.</div>
@@ -73,6 +73,7 @@
     <label><input type="radio" name="fc" value="cube"> Cube Orange+ (does not fit)</label>
     <label><input type="radio" name="fc" value="aet"> AET-H743-Basic (not NDAA)</label>
     <label><input type="radio" name="fc" value="blitz"> iFlight BLITZ Wing H743 (not NDAA)</label>
+    <label><input type="radio" name="fc" value="unoq"> Arduino UNO Q</label>
   </fieldset>
   <fieldset><legend>Wing connectors</legend>
     <label><input type="radio" name="wc" value="none"> None (as shipped)</label>
@@ -306,7 +307,7 @@
       var rm = new THREE.MeshBasicMaterial({ color: 0x2f7fc4, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
       var d = new THREE.Mesh(new THREE.CircleGeometry(R, 96), dm), r = new THREE.Mesh(new THREE.RingGeometry(R - 0.6, R, 96), rm);
       [d, r].forEach(function (m) { m.rotation.x = -Math.PI / 2; m.position.set(mt.x, yMid, mt.z); m.renderOrder = 5; ref4.add(m); });
-      void cxz;
+      (window.__props = window.__props || []).push({ x: mt.x, z: mt.z, R: R, yMin: bb.min.y, yMax: bb.max.y });   // for fit checks
     })();
   });
 
@@ -2153,10 +2154,59 @@
       finish(LABEL, yT + 0.1, L / 2, new THREE.Vector3(0, yT + 0.1, 0));
     })();
     FCS.blitz = window.__fcGroup;
+    // Arduino UNO Q in the flight-controller position (onboard.py model, placement as gen_ref4_unoq_ugen.py)
+    (function () {
+      var OB = { cf: M.carbon, ny: std(0xe8e6df, 0.7, 0.0), br: std(0xb5a642, 0.4, 0.8) };
+      function addTo(g, m) { g.add(shadowed(m)); return m; }
+      var quad = new THREE.Group(), H0 = yDeck; ref4.add(quad);
+      // ---- Arduino UNO Q (ABX00162 / ABX00173): 68.58 x 53.34 mm, UNO outline and 4 x d3.2 holes, green PCB (drawn; designer 2026-11-09), female 2.54 mm headers
+      // 8.5 mm tall, USB-C on the short edge, QRB2210 + LPDDR4X + STM32U585, Wi-Fi module, 8 x 13 LED matrix; bottom JMISC / JMEDIA
+      // high-speed connectors (bottom parts under 2 mm). Weight about 30 g (retail listing; not on the official datasheet).
+      // Here: on the BOTTOM plate in the flight-controller position, long axis fore-aft, USB-C forward, on its two crossbars.
+      var unoAll = new THREE.Group(), unoB = new THREE.Group(), unoBars = new THREE.Group();
+      (function () {
+        var UM = { pcb: new THREE.MeshStandardMaterial({ color: 0x4f9d5d,   // green (designer 2026-11-09), lighter than the FC green 0x1f7a3a
+          roughness: 0.6, metalness: 0.1 }),
+          hdr: new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.85, metalness: 0.0 }),
+          soc: new THREE.MeshStandardMaterial({ color: 0x6f747b, roughness: 0.35, metalness: 0.7 }),
+          chip: new THREE.MeshStandardMaterial({ color: 0x24272c, roughness: 0.45, metalness: 0.2 }),
+          can: new THREE.MeshStandardMaterial({ color: 0xc4c8cd, roughness: 0.3, metalness: 0.85 }),
+          wht: new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.7, metalness: 0.0 }),
+          led: new THREE.MeshStandardMaterial({ color: 0xbfc4ca, roughness: 0.5, metalness: 0.2 }),
+          pin: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.35, metalness: 0.9 }) };
+        var BL = 68.58, BW = 53.34, T = 1.6;
+        // UNO coords (X along the long edge from the USB-C end, Y across) -> board group (x = 26.67 - Y, z = -X); group origin = USB-C edge centre
+        function P(X, Y) { return [BW / 2 - Y, -X]; }
+        function bx(w_Y, h, d_X, mat, X, Y, y) { var p = P(X, Y), m = new THREE.Mesh(new THREE.BoxGeometry(w_Y, h, d_X), mat); m.position.set(p[0], y, p[1]); addTo(unoB, m); return m; }
+        var s = new THREE.Shape(), c = 3.6, pts = [[0, 0], [BL - c, 0], [BL, c], [BL, BW - c], [BL - c, BW], [0, BW]];
+        pts.forEach(function (q, i) { var p = P(q[0], q[1]); if (i) s.lineTo(p[0], p[1]); else s.moveTo(p[0], p[1]); });   // shape y = world z (as plate())
+        var HOLES = [[13.97, 2.54], [15.24, 50.8], [66.04, 7.62], [66.04, 35.56]];
+        HOLES.forEach(function (h) { var p = P(h[0], h[1]), hp = new THREE.Path(); hp.absarc(p[0], p[1], 1.6, 0, Math.PI * 2, false); s.holes.push(hp); });
+        var geo = new THREE.ExtrudeGeometry(s, { depth: T, bevelEnabled: false, curveSegments: 16 }); geo.rotateX(-Math.PI / 2); geo.scale(1, 1, -1); geo.computeVertexNormals();
+        addTo(unoB, new THREE.Mesh(geo, UM.pcb));
+        var yC = T;
+        bx(2.54, 8.5, 18 * 2.54 + 1.3, UM.hdr, 17.5 + 9 * 2.54, 50.8, yC + 4.25);     // digital headers (10 + 8, top edge)
+        bx(2.54, 8.5, 14 * 2.54 + 1.3, UM.hdr, 26.7 + 7 * 2.54, 2.54, yC + 4.25);     // power 8 + analog 6 (bottom edge)
+        bx(9.0, 3.2, 7.4, UM.can, 2.7, 38.5, yC + 1.6);                               // USB-C on the short edge: 1 mm proud, centre 38.5 mm (datasheet drawing)
+        bx(12, 1.2, 12, UM.soc, 30, 31, yC + 0.6); bx(10, 1.0, 13, UM.chip, 30, 45, yC + 0.5);   // QRB2210, LPDDR4X
+        bx(7, 1.0, 7, UM.chip, 53, 42, yC + 0.5);                                     // STM32U585
+        bx(15, 2.0, 12, UM.can, 13, 14, yC + 1.0);                                    // Wi-Fi / BT module
+        bx(20, 0.8, 28, UM.led, 39, 13, yC + 0.4);                                    // 8 x 13 LED matrix
+        bx(5, 6, 12.7, UM.hdr, 16, 44, yC + 3); bx(5, 6, 7.6, UM.hdr, 62, 27, yC + 3); // JCTL 2x5, JSPI 2x3 (male)
+        bx(6, 3, 4.5, UM.wht, 64, 16, yC + 1.5); bx(6, 3.5, 6, UM.wht, 4, 47, yC + 1.75);   // Qwiic, power button
+        bx(30, 1.8, 6, UM.hdr, 34, 27, -0.9); bx(30, 1.8, 6, UM.hdr, 50, 27, -0.9);   // JMISC / JMEDIA (bottom, < 2 mm)
+        HOLES.forEach(function (h) { var p = P(h[0], h[1]), m = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 3, 6), OB.br); m.position.set(p[0], -1.5, p[1]); addTo(unoB, m); });
+        [14.6, 66.04].forEach(function (X) { var p = P(X, BW / 2), m = new THREE.Mesh(new THREE.BoxGeometry(54, 2, 6), OB.cf); m.position.set(0, -4, p[1]); addTo(unoBars, m); });
+        unoB.add(unoBars);
+      })();
+      unoAll.add(unoB); quad.add(unoAll);
+      unoB.rotation.y = Math.PI; unoB.position.set(0, H0 + 6.50, -29.50);   // USB-C edge forward at z -29.50, board z -29.50..39.08
+      FCS.unoq = quad;
+    })();
 
     // one callout per FC option, on the top centre of its group
     ref4.updateMatrixWorld(true);
-    var FCL = { wing: ['Triumph Lucid H7 Wing (FC + PDB)', '54 x 36 x 13 mm; top board 32.6 x 51.2 (from photo)'], h7: ['Triumph Lucid H7 V2 (non-Wing) + PDB', '36 x 36 mm FC over a separate PDB; plate v2'], ark: ['ARKV6X + PAB carrier', '74 x 43.5 mm on a 2 mm adapter plate, 15 mm aft'], cube: ['Cube Orange+ (standard carrier)', 'does not fit: 31.4 mm tall, 25 mm stack'], aet: ['AET-H743-Basic (power + FC + BT boards)', '49 x 36 x 17 mm on foam tape, centred; not NDAA (PRC)'], blitz: ['iFlight BLITZ Wing H743 (power + FC + cover boards)', '52 x 36.9 x 16.8 mm, 35 g; plate v2, centred; not NDAA (PRC)'] };
+    var FCL = { wing: ['Triumph Lucid H7 Wing (FC + PDB)', '54 x 36 x 13 mm; top board 32.6 x 51.2 (from photo)'], h7: ['Triumph Lucid H7 V2 (non-Wing) + PDB', '36 x 36 mm FC over a separate PDB; plate v2'], ark: ['ARKV6X + PAB carrier', '74 x 43.5 mm on a 2 mm adapter plate, 15 mm aft'], cube: ['Cube Orange+ (standard carrier)', 'does not fit: 31.4 mm tall, 25 mm stack'], aet: ['AET-H743-Basic (power + FC + BT boards)', '49 x 36 x 17 mm on foam tape, centred; not NDAA (PRC)'], unoq: ['Arduino UNO Q (flight controller)', '68.6 x 53.3 mm, on crossbars on the bottom plate, USB-C forward'], blitz: ['iFlight BLITZ Wing H743 (power + FC + cover boards)', '52 x 36.9 x 16.8 mm, 35 g; plate v2, centred; not NDAA (PRC)'] };
     Object.keys(FCL).forEach(function (k) {
       var g = FCS[k], b = new THREE.Box3().setFromObject(g), p = new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2);
       g.worldToLocal(p); var o = new THREE.Object3D(); o.position.copy(p); g.add(o);
@@ -2526,10 +2576,10 @@
   document.getElementById('bTheme').onclick = function () { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); };
 
   // Options panel (tools/render/gen_ref4_options.py; same behaviour as the 5-inch page, tools/render/onboard.py SEL_JS).
-  // Hash on load: #fc-matek|wing|h7|ark|cube|aet|blitz, #pc-opi|zero|pi5|uno|none, #wc-none|ra|up (Wing connectors), #so-25|30|35|40|45 (standoffs). Defaults (Matek, Orange Pi) = the as-built drone.
+  // Hash on load: #fc-matek|wing|h7|ark|cube|aet|blitz|unoq, #pc-opi|zero|pi5|uno|none, #wc-none|ra|up (Wing connectors), #so-25|30|35|40|45 (standoffs). Defaults (Matek, Orange Pi) = the as-built drone.
   (function () {
-    var NOTE = {"fc": {"matek": [true, ""], "wing": [true, "Wing: needs bottom plate v2 (30.5 M3 press nuts); four standoffs only (no middle pair). Board top 17.5 mm. Top face is the maker's product photo, flattened; it measures the top board at 32.6 x 51.2 mm and the four stack screws about 29 x 28 mm apart, not 30.5: measure the part before cutting plate v2."], "h7": [true, "H7 V2: needs bottom plate v2 and a separate PDB (drawn). Pins 19.1 mm fit; upright Dupont housings (27.1 mm) do not."], "ark": [true, "ARK: needs bottom plate v2 and a 2 mm adapter plate; four standoffs only (no middle pair); carrier sits 15 mm aft. PDB not drawn."], "aet": [true, "AET: four standoffs only (no middle pair), board in the middle of the drone on 4 mm foam pads on the stock bottom plate (it has no frame-mount holes). 0.6 mm over the EP2 receiver. Top 21.0 mm, the stack is 25 mm.", "Not NDAA: made in PRC (Suzhou AeroEggTech). Battery and ESC power are solder pads."], "blitz": [true, "Blitz: four standoffs only (no middle pair), board in the middle of the drone on bottom plate v2 (30.5 M3 press nuts) and 2 mm spacers. Stack 16.8 mm tall (iFlight drawing): 0.1 mm over the EP2 receiver, about 1 mm under the XIAO. Right-angle pins only.", "Not NDAA: made in PRC (iFlight). Battery and ESC power are solder pads."], "cube": [false, "Cube: does not fit. 31.4 mm tall, the stack is 25 mm. Drawn on the top plate: it takes the companion computer's place and runs into the camera antenna."]}, "pc": {"opi": [true, ""], "zero": [true, "Pi Zero 2 W: velcro pad where the Orange Pi sits."], "pi5": [false, "Pi 5: does not fit. The two antenna tubes at the front-left pass through it and its corners are 4 mm inside the prop discs."], "uno": [true, "UNO Q: on two crossbars; rear corners reach the prop discs in plan, 15 mm above them."], "none": [true, ""]}};
-    var fcKeys = ['matek', 'wing', 'h7', 'ark', 'cube', 'aet', 'blitz'], pcKeys = ['opi', 'zero', 'pi5', 'uno', 'none'];
+    var NOTE = {"fc": {"matek": [true, ""], "wing": [true, "Wing: needs bottom plate v2 (30.5 M3 press nuts); four standoffs only (no middle pair). Board top 17.5 mm. Top face is the maker's product photo, flattened; it measures the top board at 32.6 x 51.2 mm and the four stack screws about 29 x 28 mm apart, not 30.5: measure the part before cutting plate v2."], "h7": [true, "H7 V2: needs bottom plate v2 and a separate PDB (drawn). Pins 19.1 mm fit; upright Dupont housings (27.1 mm) do not."], "ark": [true, "ARK: needs bottom plate v2 and a 2 mm adapter plate; four standoffs only (no middle pair); carrier sits 15 mm aft. PDB not drawn."], "aet": [true, "AET: four standoffs only (no middle pair), board in the middle of the drone on 4 mm foam pads on the stock bottom plate (it has no frame-mount holes). 0.6 mm over the EP2 receiver. Top 21.0 mm, the stack is 25 mm.", "Not NDAA: made in PRC (Suzhou AeroEggTech). Battery and ESC power are solder pads."], "blitz": [true, "Blitz: four standoffs only (no middle pair), board in the middle of the drone on bottom plate v2 (30.5 M3 press nuts) and 2 mm spacers. Stack 16.8 mm tall (iFlight drawing): 0.1 mm over the EP2 receiver, about 1 mm under the XIAO. Right-angle pins only.", "Not NDAA: made in PRC (iFlight). Battery and ESC power are solder pads."], "unoq": [true, "UNO Q as flight controller: stock bottom plate, on two carbon crossbars, long axis fore-aft, USB-C forward; four standoffs only (no middle pair). Header tops 16.6 mm above the deck, 8.4 mm under the top plate with 25 mm standoffs; 0.1 mm outside the rear prop discs at blade height; receiver 1.3 mm and ESP32 6.4 mm away. It has its own Linux processor (QRB2210), so a separate companion computer is optional. Assumes ArduPilot runs on the UNO Q. Battery and ESC power distribution are not on the board and are not drawn."], "cube": [false, "Cube: does not fit. 31.4 mm tall, the stack is 25 mm. Drawn on the top plate: it takes the companion computer's place and runs into the camera antenna."]}, "pc": {"opi": [true, ""], "zero": [true, "Pi Zero 2 W: velcro pad where the Orange Pi sits."], "pi5": [false, "Pi 5: does not fit. The two antenna tubes at the front-left pass through it and its corners are 4 mm inside the prop discs."], "uno": [true, "UNO Q: on two crossbars; rear corners reach the prop discs in plan, 15 mm above them."], "none": [true, ""]}};
+    var fcKeys = ['matek', 'wing', 'h7', 'ark', 'cube', 'aet', 'blitz', 'unoq'], pcKeys = ['opi', 'zero', 'pi5', 'uno', 'none'];
     function tok(p, def, ok) { var m = hash.match(new RegExp('(?:^|[#&,;])' + p + '-([a-z0-9]+)')); return m && ok.indexOf(m[1]) >= 0 ? m[1] : def; }
     var wcKeys = ['none', 'ra', 'up'], SO = UF.standoffH;
     OPT.fc = tok('fc', 'matek', fcKeys); OPT.pc = tok('pc', 'opi', pcKeys); OPT.wc = tok('wc', 'none', wcKeys);
